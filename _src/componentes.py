@@ -179,7 +179,7 @@ FORM_HEAD = """<meta name="robots" content="noindex">
 .pf .opcao input{width:20px;height:20px;margin:.15rem 0 0;flex:none;accent-color:var(--indigo)}
 .pf .opcao:has(input:checked){border-color:var(--indigo);background:var(--indigo-tint)}
 .pf .consent{font-weight:400;font-size:.95rem;color:var(--ink-2)}
-.pf .optin{margin-top:.55rem}
+.pf .aviso-optin{color:var(--ink-2);font-size:.9rem;margin:.2rem 0 .9rem}
 .pf .erro{color:#C0392B;font-size:.92rem;font-weight:600;margin:0}
 .pf .erro:empty{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pf .erro{color:#FF8A7A}}
@@ -222,8 +222,7 @@ FORM_BODY = r"""
   <p class="pf-destaque">C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis e ilimitado.</p>
   <form id="f1" novalidate>
     <div class="campo"><label for="f-nome">Nome completo</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required><p class="erro" id="e-nome"></p></div>
-    <div class="campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required><p class="erro" id="e-whatsapp"></p>
-      <label class="opcao consent optin"><input type="checkbox" id="f-optin" name="optin_whatsapp"> <span id="t-optin">Quero receber a proposta e o acompanhamento da Antere pelo WhatsApp</span></label></div>
+    <div class="campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required><p class="erro" id="e-whatsapp"></p></div>
     <div class="campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required><span class="dica">A proposta chega neste e-mail.</span><p class="erro" id="e-email"></p>
       <div class="sugestao" id="sug-email" role="status" aria-live="polite" hidden><span>Você quis dizer <strong id="sug-texto"></strong>?</span><div class="acoes"><button class="btn btn-primary" type="button" id="sug-sim">Sim, trocar</button><button class="btn btn-ghost" type="button" id="sug-nao">Não, está certo</button></div></div></div>
     <div class="campo"><label for="f-cnpj">CNPJ</label><input id="f-cnpj" name="cnpj" type="text" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" required><p class="erro" id="e-cnpj"></p></div>
@@ -238,6 +237,7 @@ FORM_BODY = r"""
     <div class="campo"><label class="opcao consent"><input type="checkbox" id="f-lgpd" name="consentimento_lgpd" required> <span>Concordo com o uso dos meus dados para elaboração da proposta, conforme a LGPD e a <a href="https://legal.antere.com.br/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label><p class="erro" id="e-consentimento_lgpd"></p></div>
     <label class="hp" aria-hidden="true">Site<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     <p class="status" id="s1" role="status" aria-live="polite"></p>
+    <p class="aviso-optin" id="t-optin">Ao solicitar a proposta, você concorda em receber as comunicações da Antere sobre ela por e-mail e por WhatsApp. Para parar, responda SAIR a qualquer mensagem.</p>
     <div class="acoes"><button class="btn btn-primary" type="submit" id="b1">Continuar</button></div>
   </form>
   <p><a class="btn btn-ghost" data-wa="formulario_etapa1" href="https://wa.me/__NUM__" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
@@ -350,6 +350,10 @@ var FALHA='Não foi possível enviar agora. Tente de novo em instantes ou fale c
 /* AUT-52 (12/11/2026): a tela espera até 60 s ("Estamos preparando sua proposta"). Sem resposta no prazo, sem rede no meio do envio ou
    com erro do servidor, o pedido pode ter chegado: mostra "Recebemos seu pedido" e não deixa reenviar (evita lead em dobro).
    "Não foi possível enviar" só quando é certo que nada saiu (sem internet antes de enviar). 422 e 429 seguem como antes. */
+/* Opt-in embutido (27/11/2026, aprovado pelo Rodrigo): o envio da etapa 1 vale como aceite das comunicações sobre a proposta por e-mail
+   e por WhatsApp (texto junto do botão, #t-optin). Vai optin_whatsapp=true e o texto (compatível com o n8n de hoje) e a versão do texto;
+   data e hora ficam com o servidor. Trocar OPTIN_VERSAO sempre que o texto mudar. */
+var OPTIN_VERSAO='site-v2-2711';
 var ESPERA=60000,PREPARANDO='Estamos preparando sua proposta…',SEM_REDE='Você está sem internet. Confira a conexão e tente de novo.';
 function semRede(){return navigator.onLine===false}
 function recebido(){st={};salva();mostra('pf-fim');$('pf-fim').querySelector('h1').textContent='Recebemos seu pedido.';$('t-fim').textContent='Vamos falar com você em instantes.';$('pdvet-adicional').hidden=true}
@@ -384,7 +388,7 @@ var cad=null;
 // ---------- etapa 1
 var f1=$('f1'),b1=$('b1'),s1=$('s1');
 f1.addEventListener('submit',function(e){e.preventDefault();if(b1.disabled)return;limpaErros(f1);s1.textContent='';
- var c={nome:f1.nome.value.trim(),whatsapp:f1.whatsapp.value.trim(),email:f1.email.value.trim(),cnpj:dig(f1.cnpj.value),caixas:f1.caixas.value.trim(),produtos:marcados(f1,'produtos'),consentimento_lgpd:$('f-lgpd').checked,optin_whatsapp:$('f-optin').checked,optin_whatsapp_texto:$('t-optin').textContent,website:f1.website.value};
+ var c={nome:f1.nome.value.trim(),whatsapp:f1.whatsapp.value.trim(),email:f1.email.value.trim(),cnpj:dig(f1.cnpj.value),caixas:f1.caixas.value.trim(),produtos:marcados(f1,'produtos'),consentimento_lgpd:$('f-lgpd').checked,optin_whatsapp:true,optin_whatsapp_texto:$('t-optin').textContent,optin_versao:OPTIN_VERSAO,website:f1.website.value};
  var er=[];
  if(c.nome.length<2||!/[A-Za-zÀ-ÿ]/.test(c.nome))er.push({campo:'nome',erro:c.nome?'invalido':'obrigatorio'});
  if(!zapOk(c.whatsapp))er.push({campo:'whatsapp',erro:c.whatsapp?'invalido':'obrigatorio'});

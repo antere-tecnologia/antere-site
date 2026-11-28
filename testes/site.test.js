@@ -217,30 +217,30 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await ctx.close();
   });
 
-  await t('formulário: caixa de opt-in do WhatsApp (30/10, pedido da Operação): opcional, desmarcada, separada da LGPD, junto do WhatsApp; vai optin_whatsapp e o texto na etapa 1, nada na etapa 2', async () => {
-    const TXT = 'Quero receber a proposta e o acompanhamento da Antere pelo WhatsApp';
-    for (const marcar of [false, true]) {
-      const { ctx, reqs } = await contexto(b, { webhooks: etapa1Ok(EMP), viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
-      await p.goto(BASE + '/proposta.html?previa=1');
-      assert.strictEqual((await p.textContent('label:has(#f-optin)')).trim(), TXT);
-      assert.strictEqual(await p.isChecked('#f-optin'), false, 'começa desmarcada');
-      assert.strictEqual(await p.getAttribute('#f-optin', 'required'), null, 'não é obrigatória');
-      assert.ok(await p.evaluate(() => document.getElementById('f-optin').closest('.campo').contains(document.getElementById('f-whatsapp'))), 'fica junto do campo de WhatsApp');
-      assert.ok(await p.evaluate(() => document.getElementById('f-optin').closest('.campo') !== document.getElementById('f-lgpd').closest('.campo')), 'separada da LGPD');
-      assert.ok(!/obrigat/i.test(await p.evaluate(() => document.getElementById('f-optin').closest('.campo').textContent)));
-      assert.match(await p.textContent('label:has(#f-lgpd)'), /^\s*Concordo com o uso dos meus dados para elaboração da proposta, conforme a LGPD e a Política de Privacidade\.\s*$/, 'texto da LGPD mantido');
-      await preencheE1(p, ['tef']); if (marcar) await p.check('#f-optin');
-      await p.uncheck('#f-lgpd'); await p.click('#b1');
-      assert.strictEqual(reqs.length, 0, 'a LGPD continua obrigatória, com ou sem o opt-in'); assert.ok((await p.textContent('#e-consentimento_lgpd')).length > 0);
-      assert.strictEqual(await p.textContent('#e-whatsapp'), '');
-      await p.check('#f-lgpd'); await p.click('#b1'); await p.waitForSelector('#pf-e2:not([hidden])');
-      const c1 = reqs[0].corpo;
-      assert.strictEqual(c1.optin_whatsapp, marcar); assert.strictEqual(c1.optin_whatsapp_texto, TXT); assert.strictEqual(c1.consentimento_lgpd, true);
-      if (confereLib(c1)) { const v = lib.validarEtapa1(c1); assert.ok(v.ok, JSON.stringify(v)); if ('optin_whatsapp' in v.dados) assert.strictEqual(v.dados.optin_whatsapp, marcar ? 'sim' : '', 'regra optinDoLead da Operação'); }
-      await p.fill('#f-sistema', 'Linx'); await p.fill('#f-lojas', '1'); await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])');
-      assert.ok(!Object.keys(reqs[1].corpo).some(k => /optin/.test(k)), 'nada muda na etapa 2');
-      await ctx.close();
-    }
+  await t('formulário: opt-in embutido (27/11, aprovado pelo Rodrigo): sem caixa opcional; texto junto do botão; o envio manda optin_whatsapp=true, o texto e a versão; LGPD segue obrigatória; nada na etapa 2', async () => {
+    const TXT = 'Ao solicitar a proposta, você concorda em receber as comunicações da Antere sobre ela por e-mail e por WhatsApp. Para parar, responda SAIR a qualquer mensagem.';
+    const { ctx, reqs } = await contexto(b, { webhooks: etapa1Ok(EMP), viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
+    await p.goto(BASE + '/proposta.html?previa=1');
+    assert.strictEqual(await p.locator('#f-optin, input[name=optin_whatsapp]').count(), 0, 'a caixa opcional saiu');
+    assert.strictEqual(await p.textContent('#t-optin'), TXT);
+    assert.ok(await p.evaluate(() => { const t = document.getElementById('t-optin'), b = document.getElementById('b1'); return t.nextElementSibling === b.closest('.acoes') && t.closest('form').id === 'f1'; }), 'texto logo acima do botão Continuar');
+    const bt = await p.locator('#b1').boundingBox(), tx = await p.locator('#t-optin').boundingBox(); assert.ok(tx.y + tx.height <= bt.y && bt.y - (tx.y + tx.height) < 40, 'junto do botão');
+    assert.match(await p.textContent('label:has(#f-lgpd)'), /^\s*Concordo com o uso dos meus dados para elaboração da proposta, conforme a LGPD e a Política de Privacidade\.\s*$/, 'texto da LGPD mantido');
+    await preencheE1(p, ['tef']); await p.uncheck('#f-lgpd'); await p.click('#b1');
+    assert.strictEqual(reqs.length, 0, 'a LGPD continua obrigatória'); assert.ok((await p.textContent('#e-consentimento_lgpd')).length > 0);
+    await p.check('#f-lgpd'); await p.click('#b1'); await p.waitForSelector('#pf-e2:not([hidden])');
+    const c1 = reqs[0].corpo;
+    assert.strictEqual(c1.optin_whatsapp, true); assert.strictEqual(c1.optin_whatsapp_texto, TXT); assert.strictEqual(c1.optin_versao, 'site-v2-2711'); assert.strictEqual(c1.consentimento_lgpd, true);
+    if (confereLib(c1)) { const v = lib.validarEtapa1(c1); assert.ok(v.ok, JSON.stringify(v)); if ('optin_whatsapp' in v.dados) assert.strictEqual(v.dados.optin_whatsapp, 'sim', 'compatível com a regra de hoje do n8n'); }
+    await p.fill('#f-sistema', 'Linx'); await p.fill('#f-lojas', '1'); await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])');
+    assert.ok(!Object.keys(reqs[1].corpo).some(k => /optin/.test(k)), 'nada muda na etapa 2');
+    await ctx.close();
+  });
+  await t('política: opt-in embutido na seção 4 e como parar na seção 7 (textos aprovados em 27/11)', async () => {
+    const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8');
+    const s4 = pol.slice(pol.indexOf('<h2>4.'), pol.indexOf('<h2>5.')), s7 = pol.slice(pol.indexOf('<h2>7.'), pol.indexOf('<h2>8.'));
+    assert.ok(s4.includes('<li>Enviar, por e-mail e por WhatsApp, comunicações sobre a proposta que você pediu, como o envio, respostas a dúvidas, lembretes e acompanhamento até a sua decisão. Ao enviar o formulário de proposta, você concorda com essas comunicações; o aceite fica registrado com data, hora e a versão do texto exibido.</li>'));
+    assert.ok(s7.includes('<p>Para parar de receber essas comunicações, responda SAIR no WhatsApp, use o link Descadastrar dos e-mails ou escreva para comercial@antere.com.br. O pedido vale a partir do recebimento.</p>'));
   });
   await t('formulário: pelo menos um produto; só PDVet vai ao cadastro da PDVet; PDVet com outro produto vai à etapa 2; a etapa 2 mostra só os campos de cada produto', async () => {
     const { ctx, reqs } = await contexto(b, { webhooks: etapa1Ok(EMP) }); const p = await ctx.newPage();
@@ -679,7 +679,8 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.deepStrictEqual(itens, ['RD Station', 'Google (Google Sheets)', 'Meta (WhatsApp Business Platform)', 'Google (Google Ads)', 'Google (Gemini)', 'Resend', 'Chatwoot', 'Brevo e Emailable', 'Slack', 'Anthropic (Claude)', 'Netlify', 'Provedor de hospedagem (Cloudfy)']);
     for (const x of ['Chatwoot</strong> — plataforma de atendimento onde a nossa equipe conversa com você por WhatsApp e e-mail.', 'Brevo e Emailable</strong> — envio de e-mails de campanhas comerciais e verificação de endereços de e-mail.', 'Slack</strong> — avisos internos para a nossa equipe sobre o andamento do seu atendimento.', 'Anthropic (Claude)</strong> — assistentes de inteligência artificial usados pela nossa equipe na operação interna, como a organização de relatórios e o apoio ao atendimento.', 'Netlify</strong> — hospedagem do nosso site e dos formulários.', '<p>Quando você contrata um serviço de parceiros que atendemos, como a PayGo, o C6 Bank ou o PDVet, seus dados são compartilhados com eles para o cadastro, a ativação, a cobrança e a continuidade do serviço contratado.</p>']) assert.ok(s5.includes(x), x);
     // a data é a do dia em que a política foi publicada em legal.antere.com.br, depois da troca do DNS (04/11/2026, Brasília)
-    assert.match(pol, /Última atualização: 4 de novembro de 2026 —/); assert.ok(!pol.includes('__DATA_PUBLICACAO__'));
+    // 27/11: a política com o opt-in embutido usa a data do dia da publicação: o marcador é trocado na hora de gravar na main
+    assert.match(pol, /Última atualização: (4 de novembro de 2026|__DATA_PUBLICACAO__) —/);
   });
   await t('marca (10/11, Meta): "Antere é uma marca de … — CNPJ …" no rodapé das 8 páginas e das 3 legais; CNPJ válido e igual ao da documentação', async () => {
     const cnpj = MARCA.match(/CNPJ (\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})\.$/)[1], d = cnpj.replace(/\D/g, '').split('').map(Number);
