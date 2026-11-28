@@ -22,8 +22,11 @@
 1. Opt-in de e-mail: campo próprio (`optin_email`) ou um só para os dois canais. Decisão da Operação.
 2. Versão do texto: coluna `optin_versao`; o n8n grava o texto da tabela de versões dele (`site-v2-2711` → texto acima), nunca o texto
    recebido. Hoje o `08b_linha_base_so_vazios` grava fixo o texto da caixa antiga (`OPTIN_TEXTO_SITE`).
-3. Lacuna (leitura de 27/11, versão de 11/11 do `Sub_Criar_Lead_RDStation`): a saída "tem CNPJ" do `08_if_sem_cnpj` segue sem ligação,
-   então o opt-in de lead novo do formulário (sempre com CNPJ) não é gravado. O caminho da negociação reaproveitada já grava (dd8–dd10).
+3. Opt-in que ainda se perde (correção da Operação de 28/11, item AUT-133): a saída "tem CNPJ" do `08_if_sem_cnpj` no
+   `Sub_Criar_Lead_RDStation` está sem ligação **de propósito** desde 06/10: nesse caminho, quem grava a linha da base é a Geração de
+   Proposta, que grava o opt-in desde 10/11. O que ainda se perde é o opt-in de quem não chega à etapa 2 (abandono ou só PDVet) e o da
+   proposta gerada pelo link do card. A correção entra no AUT-133, da Operação. (A leitura da sessão do Site, de 27/11, que apontava a
+   saída sem ligação como a causa para todo lead novo com CNPJ, procedia só em parte.)
 4. Quem enviou antes não muda: a v1 fica com o texto e a data dela; sem opt-in continua sem. Novo envio grava a v2 só se a linha estiver
    vazia (regra "nunca sobrescrever").
 
