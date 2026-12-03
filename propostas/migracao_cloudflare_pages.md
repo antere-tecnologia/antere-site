@@ -165,3 +165,16 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   `f1e7879873f9bd2f2ad47c705a7164e3c5a95303`, sem commit novo, com o "sim" escrito do Rodrigo e exceção por escrito para a janela
   fechada dos detectores (nada toca no n8n). Antes: site no ar no deploy Netlify `6af285dcb4cfb040afd35be3` (`f1e7879`), builds
   parados. A montagem vai pelo "Build command" do painel do Cloudflare (o branch não leva script).
+- **Qui 03/12, 0h17, G2 (Rodrigo, com o Claude no Chrome):** projeto `antere-site` no Cloudflare Pages (Default account, sem o domínio
+  antere.com.br na conta, como previsto), produção `site-no-ar-f1e7879`, deploy do commit `f1e7879` (`09357d4b.antere-site.pages.dev`),
+  build command do roteiro, saída `dist-www`, prévias: None, app do GitHub só no `antere-site`, sem domínio personalizado, DNS ou cobrança.
+- **Qui 03/12, 0h17, conferência de `https://antere-site.pages.dev` (sessão do Site, só leitura), contra o `public/` de `f1e7879`:**
+  - 200 e conteúdo idêntico, byte a byte, no mesmo endereço: `/`, `/como-funciona.html`, `/solucoes.html`, `/calculadora.html`,
+    `/sobre.html`, `/contato.html`, `/proposta.html`, `/legal/privacidade.html`, `/legal/termos.html`, `/legal/exclusao-dados.html`,
+    `site-config.js`, `robots.txt`, `sitemap.xml` e `/assets/`.
+  - Sem `.html` (`/sobre`, `/calculadora`, `/proposta`, `/legal/privacidade`): 200. Com barra no fim (`/sobre/`): 308 para `/sobre`.
+  - Endereço inexistente: 404 com a página `404.html` idêntica.
+  - Cabeçalhos: `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin`, `x-frame-options: DENY`;
+    `/assets/` com `cache-control: public, max-age=31536000, immutable`.
+  - Única diferença: `/index.html` responde 308 para `/` (o Pages faz isso sozinho). O menu "Home" aponta para `index.html`, então
+    o clique passa por um redirecionamento e cai em `/`. E-mails e anúncios usam `/`, que responde 200. `/404.html` também vai para `/404`.
