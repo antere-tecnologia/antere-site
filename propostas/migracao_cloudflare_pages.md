@@ -178,3 +178,14 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
     `/assets/` com `cache-control: public, max-age=31536000, immutable`.
   - Única diferença: `/index.html` responde 308 para `/` (o Pages faz isso sozinho). O menu "Home" aponta para `index.html`, então
     o clique passa por um redirecionamento e cai em `/`. E-mails e anúncios usam `/`, que responde 200. `/404.html` também vai para `/404`.
+- **Qui 03/12, 7h10, G3 (Rodrigo, com o Claude no Chrome):** projeto `antere-legal` no Cloudflare Pages (Default account, repositório
+  `antere-site`), produção `site-no-ar-f1e7879`, deploy único do commit `f1e7879` (`18af637c.antere-legal.pages.dev`), build command do
+  roteiro, saída `dist-legal`, prévias: None, sem domínio personalizado, DNS ou cobrança. Decisão do Rodrigo: o `/index.html` do
+  `antere-site` fica com o salto para `/`, sem regra extra.
+- **Qui 03/12, 7h10, conferência de `https://antere-legal.pages.dev` (sessão do Site, só leitura), contra `public/legal/` de `f1e7879`:**
+  - `/` mostra a Política de Privacidade (200, idêntica byte a byte); `/privacidade.html`, `/termos.html` e `/exclusao-dados.html`
+    respondem 200 no mesmo endereço, idênticas; o link interno `./exclusao-dados.html` da política responde 200.
+  - Sem `.html` (`/privacidade`, `/termos`, `/exclusao-dados`): 200.
+  - Cabeçalhos: `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin`, `x-frame-options: DENY`.
+  - Endereço inexistente: 404 padrão do Cloudflare (o projeto legal não tem página 404 própria; hoje, no Netlify, o legal mostra o
+    404 do site). Nenhum endereço cadastrado (Meta, e-mails) aponta para página inexistente.
