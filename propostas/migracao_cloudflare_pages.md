@@ -158,3 +158,10 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
 - **17/11 (terça):** teste (d) nos endereços `.pages.dev`; ajustes no `cloudflare/montar.sh`, se precisar.
 - **18/11 (quarta):** véspera: foto da zona DNS, valores atuais anotados, TTL de `www`, `legal` e `@` em 600 s.
 - **19/11 (quinta), 21h:** domínios personalizados no Pages e troca na GoDaddy, na ordem legal, www, raiz.
+
+## Execução (registro da sessão do Site)
+
+- **Qua 02/12, 22h32 (relógio da sessão; 23h21 no relógio do Rodrigo), G1:** branch `site-no-ar-f1e7879` criado exatamente em
+  `f1e7879873f9bd2f2ad47c705a7164e3c5a95303`, sem commit novo, com o "sim" escrito do Rodrigo e exceção por escrito para a janela
+  fechada dos detectores (nada toca no n8n). Antes: site no ar no deploy Netlify `6af285dcb4cfb040afd35be3` (`f1e7879`), builds
+  parados. A montagem vai pelo "Build command" do painel do Cloudflare (o branch não leva script).
