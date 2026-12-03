@@ -189,3 +189,14 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   - Cabeçalhos: `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin`, `x-frame-options: DENY`.
   - Endereço inexistente: 404 padrão do Cloudflare (o projeto legal não tem página 404 própria; hoje, no Netlify, o legal mostra o
     404 do site). Nenhum endereço cadastrado (Meta, e-mails) aponta para página inexistente.
+- **Qui 03/12, 7h12, correção (Rodrigo):** no `antere-legal`, "Preview deployments" estava em "All non-Production branches" (não em
+  None, como registrado às 7h10); o Rodrigo mudou para None às 7h12. Nenhum preview tinha sido criado. O `antere-site` ele confere
+  hoje e avisa.
+- **Decisões do Rodrigo, qui 03/12, 7h15:**
+  - TTL de 600 s em `www` e `legal` na GoDaddy hoje, qui 03/12, às 21h02, com a foto da zona DNS e os valores atuais anotados antes
+    (1 gravação, com o "sim" dele).
+  - A raiz (`antere.com.br`) fica no Netlify na primeira noite, redirecionando para www; encaminhamento pela GoDaddy numa noite própria
+    logo depois da troca, testado com https.
+  - Troca: seg 07/12, a partir das 22h38 (das 21h02 às 22h21 a novo painel grava o AUT-94 e o Coletor_Ambiente); G1–G4 até 0h30.
+    Se o Google não tiver respondido até sex 04/12, a sessão do Site avisa para a decisão na conferência.
+  - O 404 padrão do Cloudflare no legal pode ficar.
