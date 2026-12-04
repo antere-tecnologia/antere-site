@@ -200,3 +200,13 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   - Troca: seg 07/12, a partir das 22h38 (das 21h02 às 22h21 a novo painel grava o AUT-94 e o Coletor_Ambiente); G1–G4 até 0h30.
     Se o Google não tiver respondido até sex 04/12, a sessão do Site avisa para a decisão na conferência.
   - O 404 padrão do Cloudflare no legal pode ficar.
+- **Qui 03/12, 8h40 (Rodrigo):** prévias do `antere-site` conferidas no Branch control: Preview branch em None (já estava salvo).
+  Os dois projetos estão com as prévias desligadas.
+- **Qui 03/12, 21h02:** TTL não feito (sem presença na sessão do Site; nada gravado na zona DNS).
+- **Decisões do Rodrigo, sex 04/12, 7h10:**
+  - TTL de 600 s em `www` e `legal` hoje, sex 04/12, às 21h20 (a restrição de sexta é para leitura em massa por causa da Cloudfy;
+    mudar só o TTL na GoDaddy está liberado), com foto da zona e valores atuais anotados antes; nada mais na zona.
+  - Troca de seg 07/12 pela forma B: a partir das 23h38, só depois de a Operação confirmar que a carga das 23h02 terminou
+    (G1 23h38 `legal` no Cloudflare, G2 23h40 CNAME `legal`, G3 23h47 `www` no Cloudflare, G4 23h49 CNAME `www`; conferências até 0h20).
+    Sem resposta do Google até seg 07/12, 21h, a troca vai para outra noite.
+  - Raiz (`antere.com.br`) pela GoDaddy: qui 10/12, às 21h02 (ter 08 e qua 09/12 estão com o banco).
