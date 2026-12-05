@@ -210,3 +210,5 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
     (G1 23h38 `legal` no Cloudflare, G2 23h40 CNAME `legal`, G3 23h47 `www` no Cloudflare, G4 23h49 CNAME `www`; conferências até 0h20).
     Sem resposta do Google até seg 07/12, 21h, a troca vai para outra noite.
   - Raiz (`antere.com.br`) pela GoDaddy: qui 10/12, às 21h02 (ter 08 e qua 09/12 estão com o banco).
+- **Sex 04/12, 21h20:** TTL não feito (sem presença na sessão do Site; nada gravado na zona DNS). Proposta do Rodrigo (sáb 05/12,
+  0h10): TTL no dom 06/12, às 13h, antes da Fase 0 do banco (15h02), com o mesmo roteiro.
