@@ -228,3 +228,6 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   da espera, não condição); se a resposta chegar negativa antes das 23h38, parar e avisar; a troca depende da confirmação da Operação
   do fim da carga das 23h02; a aba tokens do Formulario_Site_Proposta fica fora da noite da troca (a Operação marca depois do
   "ZZ TESTE"). Nenhuma espera em laço na sessão.
+- **Dom 06/12, nova gravação do TTL (Rodrigo):** `@` e `www` salvos de novo com 600 s, conferidos na tela da GoDaddy depois de salvar.
+  Consulta única às 14h04 (relógio da sessão): o servidor da GoDaddy (173.201.70.13) ainda respondeu **3600 s** para o `@`
+  (`75.2.60.5`). TTL do `@` ainda não publicado nos servidores da GoDaddy.
