@@ -239,3 +239,12 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   TTL personalizado de 600 s na GoDaddy, valores sem mudança, nenhuma outra linha alterada. Segundo o Rodrigo, as consultas
   anteriores (que mostraram 3600 s) foram feitas antes desta gravação. Consulta única de `@` e `www` direto na GoDaddy no início da
   conferência de seg 07/12, antes da troca; se o `www` ainda estiver em 3600 s, contar até 1 hora de propagação.
+- **Dom 06/12, troca do legal (antecipada, exceção de domingo; "sim" do Rodrigo às 14h42):**
+  - 14h38: consulta única direto na GoDaddy: CNAME `legal` → `antere-site.netlify.app`, TTL 600 s (valor da volta).
+    `antere-legal.pages.dev` idêntico a `f1e7879` nas 4 rotas. Diferença aceita pelo Rodrigo: no legal servido pelo Netlify,
+    o link da política para a exclusão de dados sai reescrito como `/legal/exclusao-dados` e dá 404; no Cloudflare ele fica
+    `./exclusao-dados.html` e abre com 200.
+  - G1 (Rodrigo): domínio `legal.antere.com.br` no projeto `antere-legal` (CNAME setup). G2 (Rodrigo): CNAME `legal` →
+    `antere-legal.pages.dev`, TTL 600 ("legal salvo").
+  - 14h58 (relógio da sessão): GoDaddy responde CNAME `legal` → `antere-legal.pages.dev` (600 s). `@` A, MX e TXT sem mudança.
+    HTTPS de `legal.antere.com.br` ainda sem certificado (falha no TLS): o Cloudflare ainda não emitiu. Aguardando "Active".
