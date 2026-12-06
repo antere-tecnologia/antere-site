@@ -291,3 +291,8 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
     monitor "Site proposta" do UptimeRobot (TEC-59), que é interno.
   - n8n, 57 workflows ativos, lidos um a um: nenhum link `antere.com.br/...` sem `www`. Só aparece a origem `https://antere.com.br`
     na lista de CORS do formulário de contato (`Site_Contato_Webhook`), que é interno e não atrapalha.
+- **Dom 06/12, 18h30, Rodrigo:** página da equipe com o Playbook conferida: o link oficial é
+  `https://www.antere.com.br/proposta.html?ref=...`, com `www`. **A raiz fica como está, sem volta.** Monitor "Site proposta" do
+  UptimeRobot trocado para `https://www.antere.com.br/proposta.html`.
+  - Regra de lotes lembrada pelo Rodrigo: a leitura dos 57 workflows do n8n, um a um, foi leitura em massa na API fora do horário.
+    Leitura em massa no n8n só no domingo depois de 01h, e nos dias úteis depois de 22h20, até 20 por minuto. Não repetir fora disso.
