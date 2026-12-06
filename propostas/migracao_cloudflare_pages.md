@@ -220,3 +220,11 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   | `legal` | CNAME | `antere-site.netlify.app` | 600 s (já estava) |
   Sem mudança: NS `ns25/ns26.domaincontrol.com`; MX `smtp.secureserver.net` (0) e `mailstore1.secureserver.net` (10); TXT do `@`
   (SPF `include:secureserver.net -all` e verificação do Facebook); TXT `_dmarc` (`p=quarantine`), todos com 3600 s.
+- **Dom 06/12, 14h05 (Rodrigo):** TTL de `@` e `www` mudado para 600 s na GoDaddy ("salvo na GoDaddy" confirmado depois), valores
+  sem mudança. **Conferência às 14h52 (hora do Rodrigo; o relógio da sessão marcava 14h02):** os servidores da GoDaddy ainda
+  responderam **3600 s** para o `@` (`75.2.60.5`); o `www` veio do cache público, sem leitura da GoDaddy; o `legal` segue com 600 s.
+  TTL do `@` não confirmado.
+- **Decisões do Rodrigo, dom 06/12:** a troca segue seg 07/12 a partir das 23h38, com ou sem resposta do Google (o teto era o limite
+  da espera, não condição); se a resposta chegar negativa antes das 23h38, parar e avisar; a troca depende da confirmação da Operação
+  do fim da carga das 23h02; a aba tokens do Formulario_Site_Proposta fica fora da noite da troca (a Operação marca depois do
+  "ZZ TESTE"). Nenhuma espera em laço na sessão.
