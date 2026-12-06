@@ -255,3 +255,9 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   - `/`, `/privacidade.html`, `/termos.html` e `/exclusao-dados.html`: 200, no mesmo endereço, idênticas byte a byte a `f1e7879`.
   - Cabeçalhos: `nosniff`, `strict-origin-when-cross-origin`, `DENY`. `http://legal.antere.com.br/privacidade.html` → 301 para https.
   - Lembrete das 15h40 cancelado (limite não foi necessário). O Netlify continua com `legal.antere.com.br` cadastrado (volta).
+- **Decisões do Rodrigo, dom 06/12, 15h47:**
+  - Raiz hoje às 16h38 (janela 16h38–16h41): encaminhamento 301 da GoDaddy, sem mascaramento, para `https://www.antere.com.br`;
+    depois, conferência de http/https da raiz e dos 24 registros (MX e TXT idênticos).
+  - Produção do Cloudflare de volta para a `main` (publica junto o `11e0a3e`): qui 10/12, às 21h02, com ou sem resposta do Google,
+    desde que o `www` esteja estável desde seg 07/12.
+  - Desligamento do Netlify: seg 21/12, às 21h02, se raiz e `www` saírem até 07/12.
