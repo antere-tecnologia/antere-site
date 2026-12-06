@@ -261,3 +261,8 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   - Produção do Cloudflare de volta para a `main` (publica junto o `11e0a3e`): qui 10/12, às 21h02, com ou sem resposta do Google,
     desde que o `www` esteja estável desde seg 07/12.
   - Desligamento do Netlify: seg 21/12, às 21h02, se raiz e `www` saírem até 07/12.
+- **Dom 06/12, 17h30 (Rodrigo presente na GoDaddy), consulta prévia da raiz (servidores da GoDaddy):** `@` A `75.2.60.5` com **600 s**
+  (TTL confirmado); `www` CNAME `antere-site.netlify.app` com **600 s** (confirmado); `legal` CNAME `antere-legal.pages.dev` 600 s;
+  sem AAAA no `@`; MX, TXT do `@`, `_dmarc`, `email`, `links`, `send` (MX e TXT), `resend._domainkey`, `contato` (Brevo),
+  `brevo1/brevo2._domainkey.contato`, `secureserver1/2._domainkey` e `_autodiscover._tcp` anotados para comparar depois.
+  Hoje: `https://antere.com.br` → 301 `https://www.antere.com.br/`; `http://antere.com.br` → 301 `https://antere.com.br/`.
