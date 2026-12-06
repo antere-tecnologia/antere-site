@@ -266,3 +266,18 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   sem AAAA no `@`; MX, TXT do `@`, `_dmarc`, `email`, `links`, `send` (MX e TXT), `resend._domainkey`, `contato` (Brevo),
   `brevo1/brevo2._domainkey.contato`, `secureserver1/2._domainkey` e `_autodiscover._tcp` anotados para comparar depois.
   Hoje: `https://antere.com.br` → 301 `https://www.antere.com.br/`; `http://antere.com.br` → 301 `https://antere.com.br/`.
+- **Dom 06/12, 18h02–18h11 (Rodrigo): raiz salva na GoDaddy.** Encaminhamento `antere.com.br` → `https://www.antere.com.br`,
+  permanente (301), sem mascaramento. `@` A agora `15.197.225.128` e `3.33.251.168`, TTL 1 h (substituiu `75.2.60.5`).
+  24 → 25 registros (só pelo A duplo). Nenhuma oferta aceita.
+  - Volta, se precisar: apagar o encaminhamento e recriar `@` A `75.2.60.5`, TTL 600.
+- **Dom 06/12, ~18h15 (sessão do Site, só leitura): conferência da raiz concluída.**
+  - `@` A: resolvedor sem cache (Cloudflare DNS) já responde `15.197.225.128` e `3.33.251.168`, 3600 s. Resolvedor do Google ainda
+    com `75.2.60.5` em cache (expira em poucos minutos; TTL antigo era 600 s).
+  - `http://antere.com.br/` e `https://antere.com.br/`, nos dois IPs: 301 → `https://www.antere.com.br/`. Certificado da raiz
+    `CN=antere.com.br`, emitido pela GoDaddy, válido até 27/02/2027. Seguindo o redirecionamento: 200 em `https://www.antere.com.br/`
+    (ainda Netlify).
+  - Caminhos na raiz (`/calculadora`, `/privacidade`, `/calculadora.html`) dão 404 no encaminhamento da GoDaddy (não repassa o
+    caminho). O site não tem links para a raiz com caminho; o Netlify antigo (`75.2.60.5`) também responde 404 hoje para
+    `/calculadora` na raiz. Sem perda constatada.
+  - Registros: MX (GoDaddy, autoritativo) igual; TXT do `@` (SPF e Meta) igual; comparação dos 18 registros anotados às 17h30
+    (ignorando TTL) sem diferença fora do `@` A.
