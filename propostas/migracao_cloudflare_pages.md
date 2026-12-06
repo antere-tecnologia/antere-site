@@ -212,3 +212,11 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   - Raiz (`antere.com.br`) pela GoDaddy: qui 10/12, às 21h02 (ter 08 e qua 09/12 estão com o banco).
 - **Sex 04/12, 21h20:** TTL não feito (sem presença na sessão do Site; nada gravado na zona DNS). Proposta do Rodrigo (sáb 05/12,
   0h10): TTL no dom 06/12, às 13h, antes da Fase 0 do banco (15h02), com o mesmo roteiro.
+- **Dom 06/12, 13h49, valores atuais antes do TTL (consulta pública de DNS, resposta dos servidores da GoDaddy), para a volta:**
+  | Nome | Tipo | Valor | TTL |
+  |---|---|---|---|
+  | `antere.com.br` (`@`) | A | `75.2.60.5` (Netlify) | 3600 s |
+  | `www` | CNAME | `antere-site.netlify.app` | 3600 s |
+  | `legal` | CNAME | `antere-site.netlify.app` | 600 s (já estava) |
+  Sem mudança: NS `ns25/ns26.domaincontrol.com`; MX `smtp.secureserver.net` (0) e `mailstore1.secureserver.net` (10); TXT do `@`
+  (SPF `include:secureserver.net -all` e verificação do Facebook); TXT `_dmarc` (`p=quarantine`), todos com 3600 s.
