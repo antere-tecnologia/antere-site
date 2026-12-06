@@ -248,3 +248,10 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
     `antere-legal.pages.dev`, TTL 600 ("legal salvo").
   - 14h58 (relógio da sessão): GoDaddy responde CNAME `legal` → `antere-legal.pages.dev` (600 s). `@` A, MX e TXT sem mudança.
     HTTPS de `legal.antere.com.br` ainda sem certificado (falha no TLS): o Cloudflare ainda não emitiu. Aguardando "Active".
+- **Dom 06/12, 15h21, conferência do legal no Cloudflare (sessão do Site, só leitura): concluída.**
+  - GoDaddy (97.74.102.13): CNAME `legal` → `antere-legal.pages.dev`, 600 s.
+  - `https://legal.antere.com.br` servido pelo Cloudflare (`server: cloudflare`), certificado `CN=legal.antere.com.br`, emitido pela
+    Google Trust Services, válido até 06/03/2027.
+  - `/`, `/privacidade.html`, `/termos.html` e `/exclusao-dados.html`: 200, no mesmo endereço, idênticas byte a byte a `f1e7879`.
+  - Cabeçalhos: `nosniff`, `strict-origin-when-cross-origin`, `DENY`. `http://legal.antere.com.br/privacidade.html` → 301 para https.
+  - Lembrete das 15h40 cancelado (limite não foi necessário). O Netlify continua com `legal.antere.com.br` cadastrado (volta).
