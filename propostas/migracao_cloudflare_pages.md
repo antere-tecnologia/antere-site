@@ -231,3 +231,7 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
 - **Dom 06/12, nova gravação do TTL (Rodrigo):** `@` e `www` salvos de novo com 600 s, conferidos na tela da GoDaddy depois de salvar.
   Consulta única às 14h04 (relógio da sessão): o servidor da GoDaddy (173.201.70.13) ainda respondeu **3600 s** para o `@`
   (`75.2.60.5`). TTL do `@` ainda não publicado nos servidores da GoDaddy.
+- **Dom 06/12, "conferir de novo" (Rodrigo: uma só linha A `@`, TTL 600 na tela). Consulta única às 14h04 (relógio da sessão):**
+  o `www` veio direto do servidor da GoDaddy (173.201.70.13) com **3600 s** (`antere-site.netlify.app`); o `@` veio do cache público
+  (2771 s), sem leitura da GoDaddy. A tela da GoDaddy mostra 600, mas os servidores dela ainda respondem 3600 no `www` e, na
+  leitura anterior, no `@`. Próxima consulta única: no início da conferência de seg 07/12, antes da troca.
