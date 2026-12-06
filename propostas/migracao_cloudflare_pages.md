@@ -281,3 +281,13 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
     `/calculadora` na raiz. Sem perda constatada.
   - Registros: MX (GoDaddy, autoritativo) igual; TXT do `@` (SPF e Meta) igual; comparação dos 18 registros anotados às 17h30
     (ignorando TTL) sem diferença fora do `@` A.
+- **Dom 06/12, 18h17, decisão do Rodrigo:** aceito o 404 em endereços da raiz com caminho, desde que nenhum link em uso com cliente
+  dependa disso. **Checagem da sessão do Site (~18h30, só leitura):**
+  - `http(s)://antere.com.br/proposta.html`: 404 no encaminhamento novo. O Netlify (`75.2.60.5`) também responde 404 hoje para
+    esse endereço e para `/calculadora.html` e `/index.html` na raiz; só `/` vai para o `www` (301). Ou seja, a raiz não levava o
+    caminho junto nem antes. `https://www.antere.com.br/proposta.html`: 200.
+  - Repositório do site (todos os branches): nenhum link `antere.com.br/...` sem `www`.
+  - Repositório de automação (inclui textos do playbook e o código dos workflows): só `antere.com.br/proposta.html` como alvo do
+    monitor "Site proposta" do UptimeRobot (TEC-59), que é interno.
+  - n8n, 57 workflows ativos, lidos um a um: nenhum link `antere.com.br/...` sem `www`. Só aparece a origem `https://antere.com.br`
+    na lista de CORS do formulário de contato (`Site_Contato_Webhook`), que é interno e não atrapalha.
