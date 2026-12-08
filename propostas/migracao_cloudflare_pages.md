@@ -332,3 +332,61 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
     idênticos byte a byte ao `f1e7879` (mesmos 4 webhooks do n8n); `http://www` → 301 https; `https://antere.com.br` → `https://www.antere.com.br/` (200).
   - **www, legal e raiz fora do Netlify.** Próximos: qui 10/12, 21h02, produção do Cloudflare de volta para a `main` (publica o
     `11e0a3e`) e "ZZ TESTE" com a Operação; seg 21/12, 21h02, desligar o Netlify.
+- **Ter 08/12, ~6h56 (relógio da sessão), conferência da manhã (sessão do Site, só leitura):** `https://www.antere.com.br` com servidor
+  `cloudflare`, certificado `CN=www.antere.com.br` (Google Trust Services, até 08/03/2027); as 7 páginas e o `site-config.js` idênticos
+  byte a byte ao `f1e7879`; formulários com os mesmos 4 webhooks (`site-contato`, `site-proposta-etapa1`, `site-proposta-etapa2`,
+  `form-proposta-dados`); `http://www` → 301 https; raiz → `https://www.antere.com.br/` (200); `legal` servido pelo `cloudflare` (200).
+
+## Roteiro de qui 10/12, 21h02: produção de volta para a `main` e "ZZ TESTE"
+
+**O que muda no ar:** a `main` (`b2049bc`) difere do `f1e7879` em só 2 arquivos de `public/` (o `11e0a3e`): o menu do 404 com a
+Calculadora e a razão social no topo de `legal/exclusao-dados.html`. Formulários, `site-config.js` e webhooks não mudam.
+
+**Antes (sessão, só leitura, 21h02):** `www` e `legal` servidos pelo `cloudflare` e iguais ao `f1e7879`; GoDaddy sem mudança; deploy de
+produção atual de cada projeto anotado (www: `09357d4b`; legal: anotar na tela).
+
+**Passos (Rodrigo, no painel do Cloudflare; fora das janelas :24–:37, :42–:46, :54–:01):**
+1. Workers & Pages → `antere-site` → Settings → Builds (Branch control) → Production branch: `site-no-ar-f1e7879` → `main` → Save.
+   Prévias continuam "None". Build command e saída não mudam.
+2. Deployments → se não começou um build da `main`, criar o build da produção pela `main` (botão de novo deploy/retry no último
+   commit da `main`; se o painel não oferecer, a sessão propõe outra forma antes de qualquer gravação). Esperar "Success".
+3. Repetir 1 e 2 no `antere-legal`.
+4. Escrever "produção na main" com a hora e os ids dos dois deploys.
+
+**Conferência (sessão, uma vez):** as 7 páginas do `www`, as 3 legais e o `404` iguais byte a byte à `main`; formulários com os mesmos
+4 webhooks; certificado e servidor; `http` → https; raiz → www; `legal` com os cabeçalhos (`nosniff`, `strict-origin-when-cross-origin`,
+`DENY`). Teste do site (`node testes/site.test.js`).
+
+**Volta:** Deployments → deploy anterior (`f1e7879`) → "Rollback to this deployment", nos dois projetos; depois, Production branch de
+volta para `site-no-ar-f1e7879`. DNS não muda em nenhum caso.
+
+**"ZZ TESTE" com a Operação (depois da conferência, com a Operação pronta para conferir e remover):**
+1. `https://www.antere.com.br/proposta.html`: etapa 1 com nome "ZZ TESTE Site 10/12 proposta", e-mail `delivered@resend.dev`,
+   WhatsApp e CNPJ de teste combinados com a Operação (WhatsApp `5500…`, modo teste), aceite da LGPD; etapa 2 preenchida até o fim.
+2. `https://www.antere.com.br/contato.html`: nome "ZZ TESTE Site 10/12 contato", o mesmo e-mail, mensagem "ZZ TESTE".
+3. Quem envia: o Rodrigo pelo navegador (ou a sessão, só com o "sim" escrito). Um envio por formulário, sem repetir.
+4. A Operação confere a chegada no n8n (execuções dos 4 webhooks), o lead, o aviso no Slack e o e-mail (entregue ao `delivered@resend.dev`),
+   e remove os registros de teste. Anotar a hora de cada envio e o "conferido e removido" da Operação.
+**Volta do teste:** nada no site; se algo falhar, a Operação diz o que ficou gravado e remove.
+
+## Roteiro de seg 21/12, 21h02: desligar o Netlify
+
+**Condição:** `www`, `legal` e raiz fora do Netlify desde 07/12 (cumprida) e produção do Cloudflare na `main` estável desde 10/12.
+
+**Antes (sessão, só leitura):** GoDaddy responde `www` → `antere-site.pages.dev`, `legal` → `antere-legal.pages.dev`, `@` A
+`15.197.225.128`/`3.33.251.168` (nada aponta para `antere-site.netlify.app` nem `75.2.60.5`); `www`, `legal` e raiz servidos pelo
+`cloudflare`/encaminhamento. Busca no repositório do site e nos textos conhecidos por `netlify.app` em uso.
+
+**Passos (Rodrigo, no painel do Netlify, projeto `antere-site`):**
+1. Domain management → remover `legal.antere.com.br`, `antere.com.br` e `www.antere.com.br` (nessa ordem; o principal por último).
+2. Pausar o projeto: se o painel tiver a opção de pausar/desativar, usar; se não tiver, manter "Stop builds" ligado e não apagar o
+   projeto (a remoção definitiva fica para outra decisão). Escrever "Netlify desligado" com a hora.
+
+**Conferência (sessão, uma vez):** `www`, `legal` e raiz seguem 200/301 pelo Cloudflare/encaminhamento, com os mesmos certificados;
+`antere-site.netlify.app` sem o site ou com a página de projeto parado.
+
+**Volta:** recadastrar os três domínios no Netlify (o certificado do Let's Encrypt é reemitido em minutos) e, só se for voltar de fato,
+apontar o CNAME `www` para `antere-site.netlify.app` (TTL 600). Enquanto o DNS apontar para o Cloudflare, a volta do Netlify não tem efeito no ar.
+
+**Pendência de conteúdo (depois da resposta do Google):** a política (`legal/privacidade.html`, seção 5) cita o Netlify como hospedagem;
+com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `netlify.toml` e o `_redirects` do Netlify em `public/`.
