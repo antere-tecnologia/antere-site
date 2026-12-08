@@ -1,0 +1,44 @@
+diff --git a/public/legal/privacidade.html b/public/legal/privacidade.html
+index f904bf5..bac8859 100644
+--- a/public/legal/privacidade.html
++++ b/public/legal/privacidade.html
+@@ -28,7 +28,7 @@ gtag('js',new Date());gtag('config','AW-18479570694');
+ <body>
+ 
+ <h1>Política de Privacidade</h1>
+-<div class="updated">Última atualização: 4 de novembro de 2026 — Antere (F de Carvalho Spahn Consultoria em Tecnologia da Informação Ltda)</div>
++<div class="updated">Última atualização: 9 de dezembro de 2026 — Antere (F de Carvalho Spahn Consultoria em Tecnologia da Informação Ltda)</div>
+ 
+ <p>Esta Política de Privacidade descreve como a Antere coleta, usa, armazena e protege dados pessoais de quem interage com nossos canais de atendimento comercial — WhatsApp, e-mail e formulários em nossos sites e nos sites de produtos parceiros que atendemos (como o PDVet).</p>
+ 
+@@ -75,7 +75,7 @@ gtag('js',new Date());gtag('config','AW-18479570694');
+ <li><strong>Brevo e Emailable</strong> — envio de e-mails de campanhas comerciais e verificação de endereços de e-mail.</li>
+ <li><strong>Slack</strong> — avisos internos para a nossa equipe sobre o andamento do seu atendimento.</li>
+ <li><strong>Anthropic (Claude)</strong> — assistentes de inteligência artificial usados pela nossa equipe na operação interna, como a organização de relatórios e o apoio ao atendimento.</li>
+-<li><strong>Netlify</strong> — hospedagem do nosso site e dos formulários.</li>
++<li><strong>Cloudflare</strong> — hospedagem do nosso site e das páginas legais.</li>
+ <li><strong>Provedor de hospedagem (Cloudfy)</strong> — infraestrutura onde nossos sistemas de automação rodam.</li>
+ </ul>
+ <p>Quando você contrata um serviço de parceiros que atendemos, como a PayGo, o C6 Bank ou o PDVet, seus dados são compartilhados com eles para o cadastro, a ativação, a cobrança e a continuidade do serviço contratado.</p>
+diff --git a/testes/site.test.js b/testes/site.test.js
+index a0ff54b..5a69e1e 100644
+--- a/testes/site.test.js
++++ b/testes/site.test.js
+@@ -622,13 +622,13 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
+       assert.ok(!/exclusivamente para elaborar/.test(s), pg);
+     }
+   });
+-  await t('política (05/11): seção 5 com Chatwoot, Brevo/Emailable, Slack, Anthropic e Netlify; PayGo, C6 Bank e PDVet no parágrafo dos parceiros; data do dia da publicação (04/11)', async () => {
++  await t('política (05/11): seção 5 com Chatwoot, Brevo/Emailable, Slack, Anthropic e Cloudflare; PayGo, C6 Bank e PDVet no parágrafo dos parceiros; data do dia da publicação (04/11)', async () => {
+     const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8'), s5 = pol.slice(pol.indexOf('<h2>5.'), pol.indexOf('<h2>6.'));
+     const itens = [...s5.matchAll(/<li><strong>([^<]+)<\/strong>/g)].map(m => m[1]);
+-    assert.deepStrictEqual(itens, ['RD Station', 'Google (Google Sheets)', 'Meta (WhatsApp Business Platform)', 'Google (Google Ads)', 'Google (Gemini)', 'Resend', 'Chatwoot', 'Brevo e Emailable', 'Slack', 'Anthropic (Claude)', 'Netlify', 'Provedor de hospedagem (Cloudfy)']);
+-    for (const x of ['Chatwoot</strong> — plataforma de atendimento onde a nossa equipe conversa com você por WhatsApp e e-mail.', 'Brevo e Emailable</strong> — envio de e-mails de campanhas comerciais e verificação de endereços de e-mail.', 'Slack</strong> — avisos internos para a nossa equipe sobre o andamento do seu atendimento.', 'Anthropic (Claude)</strong> — assistentes de inteligência artificial usados pela nossa equipe na operação interna, como a organização de relatórios e o apoio ao atendimento.', 'Netlify</strong> — hospedagem do nosso site e dos formulários.', '<p>Quando você contrata um serviço de parceiros que atendemos, como a PayGo, o C6 Bank ou o PDVet, seus dados são compartilhados com eles para o cadastro, a ativação, a cobrança e a continuidade do serviço contratado.</p>']) assert.ok(s5.includes(x), x);
++    assert.deepStrictEqual(itens, ['RD Station', 'Google (Google Sheets)', 'Meta (WhatsApp Business Platform)', 'Google (Google Ads)', 'Google (Gemini)', 'Resend', 'Chatwoot', 'Brevo e Emailable', 'Slack', 'Anthropic (Claude)', 'Cloudflare', 'Provedor de hospedagem (Cloudfy)']);
++    for (const x of ['Chatwoot</strong> — plataforma de atendimento onde a nossa equipe conversa com você por WhatsApp e e-mail.', 'Brevo e Emailable</strong> — envio de e-mails de campanhas comerciais e verificação de endereços de e-mail.', 'Slack</strong> — avisos internos para a nossa equipe sobre o andamento do seu atendimento.', 'Anthropic (Claude)</strong> — assistentes de inteligência artificial usados pela nossa equipe na operação interna, como a organização de relatórios e o apoio ao atendimento.', 'Cloudflare</strong> — hospedagem do nosso site e das páginas legais.', '<p>Quando você contrata um serviço de parceiros que atendemos, como a PayGo, o C6 Bank ou o PDVet, seus dados são compartilhados com eles para o cadastro, a ativação, a cobrança e a continuidade do serviço contratado.</p>']) assert.ok(s5.includes(x), x);
+     // a data é a do dia em que a política foi publicada em legal.antere.com.br, depois da troca do DNS (04/11/2026, Brasília)
+-    assert.match(pol, /Última atualização: 4 de novembro de 2026 —/); assert.ok(!pol.includes('__DATA_PUBLICACAO__'));
++    assert.match(pol, /Última atualização: 9 de dezembro de 2026 —/); assert.ok(!pol.includes('__DATA_PUBLICACAO__'));
+   });
+   await t('marca (10/11, Meta): "Antere é uma marca de … — CNPJ …" no rodapé das 8 páginas e das 3 legais; CNPJ válido e igual ao da documentação', async () => {
+     const cnpj = MARCA.match(/CNPJ (\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})\.$/)[1], d = cnpj.replace(/\D/g, '').split('').map(Number);

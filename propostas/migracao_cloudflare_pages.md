@@ -337,7 +337,7 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   byte a byte ao `f1e7879`; formulários com os mesmos 4 webhooks (`site-contato`, `site-proposta-etapa1`, `site-proposta-etapa2`,
   `form-proposta-dados`); `http://www` → 301 https; raiz → `https://www.antere.com.br/` (200); `legal` servido pelo `cloudflare` (200).
 
-## Roteiro de qui 10/12, 21h02: produção de volta para a `main` e "ZZ TESTE"
+## Roteiro da produção de volta para a `main` (antecipada para qua 09/12, 23h02) e do "ZZ TESTE" (qui 10/12)
 
 **O que muda no ar:** a `main` (`b2049bc`) difere do `f1e7879` em só 2 arquivos de `public/` (o `11e0a3e`): o menu do 404 com a
 Calculadora e a razão social no topo de `legal/exclusao-dados.html`. Formulários, `site-config.js` e webhooks não mudam.
@@ -390,3 +390,13 @@ apontar o CNAME `www` para `antere-site.netlify.app` (TTL 600). Enquanto o DNS a
 
 **Pendência de conteúdo (depois da resposta do Google):** a política (`legal/privacidade.html`, seção 5) cita o Netlify como hospedagem;
 com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `netlify.toml` e o `_redirects` do Netlify em `public/`.
+- **Ter 08/12, decisão do Rodrigo:** produção do Cloudflare de volta para a `main` antecipada para **qua 09/12, 23h02** (era qui 10/12
+  21h02), pelo roteiro acima; o "ZZ TESTE" dos formulários fica na qui 10/12, com a Operação. Se trocar o branch não disparar o build,
+  a sessão propõe a forma antes de gravar. Volta: "Rollback to this deployment" no `f1e7879` e o branch de volta.
+  - Pontos para o Rodrigo decidir: (a) a grade da Operação de qua 09/12 já tem 4 gravações (21h02, 21h38, 22h02, 22h47); a troca do
+    branch nos dois projetos seria a 5ª da noite (teto de 4), salvo exceção dele. (b) Na qui 10/12 a Operação pediu nenhum envio de teste
+    do formulário entre 21h02 e 21h23 (patch 7 às 21h02, patch 8 às 21h38): o "ZZ TESTE" às 21h02 colide; proposta: 21h47–21h53.
+  - Política (seção 5, Netlify → Cloudflare): mudança pronta em `propostas/politica_secao5_cloudflare.diff` (sobre a `main`; troca o
+    item e a data para "9 de dezembro de 2026", ajusta o teste; 32 ok, 0 falharam). Só entra na `main` antes da troca se o conteúdo já
+    puder mudar (resposta do Google à verificação do anunciante) e com o "sim" do Rodrigo; senão, fica para depois e a data muda para a
+    do dia em que entrar.
