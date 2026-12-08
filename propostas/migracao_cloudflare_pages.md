@@ -309,3 +309,5 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
 - **Seg 07/12, mudança de horário (Rodrigo):** G3 agora (cadastro no Cloudflare, sem efeito no ar); G4 na janela 22h47–22h53, ou
   23h05 se não couber. Não depende mais do aviso de fim da carga da Operação (substitui a condição anterior). "ZZ TESTE" segue para
   qui 10/12. Janelas fechadas do detector (:24–:37, :42–:46, :54–:01): 22h47–22h53 e 23h05 estão fora delas.
+- **Seg 07/12, 22h37, G3 feito (Rodrigo):** `www.antere.com.br` na lista de Custom domains do `antere-site`, status "Initializing"
+  (passo "Complete DNS setup later"; a tela não tinha "Activate domain"). Sem efeito no ar: o `www` segue no Netlify até o G4 (22h47).
