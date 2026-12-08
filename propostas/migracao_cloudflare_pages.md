@@ -323,3 +323,12 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   - Pendentes até o "Active": certificado, servidor `cloudflare`, páginas idênticas ao `f1e7879`, formulários no `www`, http → https,
     raiz → www.
   - Volta, se o Rodrigo decidir: CNAME `www` → `antere-site.netlify.app`, TTL 600 (o Netlify segue com o domínio e o certificado).
+- **Seg 07/12, ~23h09, `www` "Active" no Cloudflare com SSL (Rodrigo).** Fora do ar para quem já resolvia o CNAME novo: de ~22h51
+  a ~23h09 (certificado em emissão). Lembrete das 23h20 cancelado; sem volta do CNAME.
+  - Conferência do Rodrigo pelo Chrome (23h09–23h12): servidor `cloudflare` (GRU), produção `f1e7879` (deploy `09357d4b`), 7 páginas
+    200, formulários íntegros e sem referência ao Netlify, http → https, raiz → www, `legal` intacto.
+  - Conferência da sessão do Site (~23h15, só leitura): certificado `CN=www.antere.com.br`, Google Trust Services, válido até
+    08/03/2027; as 7 páginas (`/`, `proposta`, `contato`, `calculadora`, `como-funciona`, `solucoes`, `sobre`) e `site-config.js`
+    idênticos byte a byte ao `f1e7879` (mesmos 4 webhooks do n8n); `http://www` → 301 https; `https://antere.com.br` → `https://www.antere.com.br/` (200).
+  - **www, legal e raiz fora do Netlify.** Próximos: qui 10/12, 21h02, produção do Cloudflare de volta para a `main` (publica o
+    `11e0a3e`) e "ZZ TESTE" com a Operação; seg 21/12, 21h02, desligar o Netlify.
