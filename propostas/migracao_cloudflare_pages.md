@@ -306,3 +306,6 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
     n8n (`site-contato`, `site-proposta-etapa1`, `site-proposta-etapa2`, `form-proposta-dados`); tags `<form>` e scripts de
     `proposta.html` e `contato.html` idênticos. A única diferença no HTML são os links internos que o Netlify reescreve
     (`/calculadora` em vez de `calculadora.html`). No Cloudflare, `/`, `proposta`, `contato` e `calculadora` são idênticos ao `f1e7879`.
+- **Seg 07/12, mudança de horário (Rodrigo):** G3 agora (cadastro no Cloudflare, sem efeito no ar); G4 na janela 22h47–22h53, ou
+  23h05 se não couber. Não depende mais do aviso de fim da carga da Operação (substitui a condição anterior). "ZZ TESTE" segue para
+  qui 10/12. Janelas fechadas do detector (:24–:37, :42–:46, :54–:01): 22h47–22h53 e 23h05 estão fora delas.
