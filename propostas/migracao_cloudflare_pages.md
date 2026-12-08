@@ -296,3 +296,13 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   UptimeRobot trocado para `https://www.antere.com.br/proposta.html`.
   - Regra de lotes lembrada pelo Rodrigo: a leitura dos 57 workflows do n8n, um a um, foi leitura em massa na API fora do horário.
     Leitura em massa no n8n só no domingo depois de 01h, e nos dias úteis depois de 22h20, até 20 por minuto. Não repetir fora disso.
+- **Seg 07/12, 23h38, decisões do Rodrigo:** G3 (`www.antere.com.br` no projeto `antere-site`, CNAME setup) e G4 (CNAME `www` →
+  `antere-site.pages.dev`, TTL 600) às 23h47, depois do aviso de "carga concluída" da Operação; sem aviso até 23h47, ficam para 0h02.
+  Envio "ZZ TESTE" (`delivered@resend.dev`) adiado para qui 10/12, com a Operação. Conferência de hoje inclui os formulários.
+- **Seg 07/12, ~23h40, consulta prévia (sessão do Site, só leitura):**
+  - GoDaddy (97.74.102.13): `www` CNAME `antere-site.netlify.app`, **600 s**; `@` A `15.197.225.128` e `3.33.251.168` (encaminhamento).
+    `https://www.antere.com.br/` ainda no Netlify (200).
+  - Formulários, Netlify (`www`) × Cloudflare (`antere-site.pages.dev`): `site-config.js` idêntico byte a byte; mesmos 4 webhooks do
+    n8n (`site-contato`, `site-proposta-etapa1`, `site-proposta-etapa2`, `form-proposta-dados`); tags `<form>` e scripts de
+    `proposta.html` e `contato.html` idênticos. A única diferença no HTML são os links internos que o Netlify reescreve
+    (`/calculadora` em vez de `calculadora.html`). No Cloudflare, `/`, `proposta`, `contato` e `calculadora` são idênticos ao `f1e7879`.
