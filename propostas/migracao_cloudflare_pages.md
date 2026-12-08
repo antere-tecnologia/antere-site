@@ -311,3 +311,15 @@ redirecionando, se o 301 não funcionar com https); troca na quinta, 19/11, às 
   qui 10/12. Janelas fechadas do detector (:24–:37, :42–:46, :54–:01): 22h47–22h53 e 23h05 estão fora delas.
 - **Seg 07/12, 22h37, G3 feito (Rodrigo):** `www.antere.com.br` na lista de Custom domains do `antere-site`, status "Initializing"
   (passo "Complete DNS setup later"; a tela não tinha "Activate domain"). Sem efeito no ar: o `www` segue no Netlify até o G4 (22h47).
+- **Seg 07/12, 22h51, G4 salvo (Rodrigo):** CNAME `www` → `antere-site.pages.dev`, TTL 600; 25 registros conferidos, nenhum outro
+  alterado, encaminhamento da raiz intocado. Status no Cloudflare: "Initializing".
+- **Seg 07/12, 22h52, conferência única (sessão do Site):**
+  - DNS: GoDaddy (97.74.102.13) e resolvedor do Cloudflare respondem `www` CNAME `antere-site.pages.dev`, 600 s. `@` A
+    (`15.197.225.128`, `3.33.251.168`), MX e TXT (SPF e Meta) sem mudança.
+  - **HTTPS do `www` falha** (handshake TLS recusado: o Cloudflare ainda não emitiu o certificado; "Initializing"). `http://www` → 409.
+    Quem já resolve o CNAME novo fica sem site e sem formulário até o status virar "Active". No `legal` (06/12) a emissão levou
+    entre 15 e 40 minutos. `antere-site.pages.dev`: 200.
+  - Teste do site (`testes/site.test.js`, local, sem rede): 35 ok, 0 falharam. Sem `package.json`, não há `npm test`.
+  - Pendentes até o "Active": certificado, servidor `cloudflare`, páginas idênticas ao `f1e7879`, formulários no `www`, http → https,
+    raiz → www.
+  - Volta, se o Rodrigo decidir: CNAME `www` → `antere-site.netlify.app`, TTL 600 (o Netlify segue com o domínio e o certificado).
