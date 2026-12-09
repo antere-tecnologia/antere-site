@@ -427,3 +427,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   2. DNS: falta 1 registro no inventário (2, se a tela não mostrar o SOA); o Rodrigo manda o print da tela até 18/12.
   3. Paga Legal: a partir de qui 10/12, depois da publicação; o Rodrigo informa o repositório até qui.
   4. Hoje, qua 09/12, 23h02: política na `main` e troca do Production branch, como no roteiro. Commit local `d88def2` conferido.
+- **Qua 09/12, ~17h45, ajuste do Rodrigo:** a política não vai direto para a `main`. Com o "sim" dele, branch `claude/politica-cloudflare-0912`
+  criado a partir da `main` (`b2049bc`) só com o commit `d88def2`; teste do site no branch: 32 ok, 0 falharam (com as regras do n8n).
+  PR para a `main`: https://github.com/antere-tecnologia/antere-site/pull/1 — diff com 2 arquivos (`public/legal/privacidade.html` e
+  `testes/site.test.js`), nenhum outro de `public/`. Às 23h02 o Rodrigo faz o merge e troca o Production branch; a sessão confere contra a `main`.
+  O branch `claude/kind-galileo-2wjuc2` fica como está (AUT-52 e opt-in fora da `main`).
