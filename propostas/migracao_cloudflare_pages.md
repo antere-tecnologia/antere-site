@@ -418,3 +418,12 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   3. Paga Legal: retomar a partir de qui 10/12, depois da publicação, pelo capítulo de pendências do site da especificação do funil.
   4. Qua 09/12, 23h02: confirmado o roteiro (política `d88def2` para a `main`, troca do Production branch pelo Rodrigo, conferência).
   5. Depois da publicação, o Rodrigo envia a verificação do anunciante no Google Ads.
+- **Qua 09/12, novas decisões do Rodrigo:**
+  1. "ZZ TESTE" dos formulários **mudou para qui 10/12, 23h47–23h53** (a Operação grava até 23h38 e limpa as linhas do teste entre 0h02
+     e 0h23). Envia a sessão do Site pelo navegador dela: `proposta.html` (etapas 1 e 2) e `contato.html`, nome "ZZ TESTE", e-mail
+     `delivered@resend.dev`, CNPJ = `CNPJ_TESTE` de `n8n/code/zzoptin0511/planejar.js` (antere-automacao, branch
+     `claude/busy-mccarthy-mh9fss`; conferido que existe), lido pelo script sem digitar nem gravar; o WhatsApp de teste o Rodrigo digita
+     na sessão na hora (não vai para arquivo). No plano, só a hora e o status de cada envio.
+  2. DNS: falta 1 registro no inventário (2, se a tela não mostrar o SOA); o Rodrigo manda o print da tela até 18/12.
+  3. Paga Legal: a partir de qui 10/12, depois da publicação; o Rodrigo informa o repositório até qui.
+  4. Hoje, qua 09/12, 23h02: política na `main` e troca do Production branch, como no roteiro. Commit local `d88def2` conferido.
