@@ -400,3 +400,11 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     item e a data para "9 de dezembro de 2026", ajusta o teste; 32 ok, 0 falharam). Só entra na `main` antes da troca se o conteúdo já
     puder mudar (resposta do Google à verificação do anunciante) e com o "sim" do Rodrigo; senão, fica para depois e a data muda para a
     do dia em que entrar.
+- **Qua 09/12, decisão do Rodrigo (opção A):** a política (seção 5, Netlify → Cloudflare, "9 de dezembro de 2026") sai junto com a
+  publicação de qua 09/12 23h02. O Google não está analisando (Google Ads pausado: prazo da verificação do anunciante vencido); o Rodrigo
+  envia a verificação depois da publicação, com a política certa. A troca do branch conta no teto da sessão do Site, sem choque com a Operação.
+  - Mudança aplicada sobre a `main` (`b2049bc`) num commit local, ainda não enviado: teste do site 32 ok, 0 falharam (com as regras do n8n).
+    Vai para a `main` às 23h02, logo antes da troca do branch, para o build da produção já sair com ela (a `main` não publica nada antes
+    disso: produção do Cloudflare no `site-no-ar-f1e7879`, prévias "None", Netlify com "Stop builds"). Se o commit local se perder, refazer
+    pelo `propostas/politica_secao5_cloudflare.diff`.
+  - Conferência depois da troca inclui `https://legal.antere.com.br/privacidade.html` (e `/`): seção 5 com Cloudflare e a data nova.
