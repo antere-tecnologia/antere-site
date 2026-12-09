@@ -408,3 +408,13 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     disso: produção do Cloudflare no `site-no-ar-f1e7879`, prévias "None", Netlify com "Stop builds"). Se o commit local se perder, refazer
     pelo `propostas/politica_secao5_cloudflare.diff`.
   - Conferência depois da troca inclui `https://legal.antere.com.br/privacidade.html` (e `/`): seção 5 com Cloudflare e a data nova.
+- **Decisões do Rodrigo de 08/12 (recebidas qua 09/12):**
+  1. "ZZ TESTE" dos formulários: **qui 10/12, 21h47–21h53**, enviado pela sessão do Site pelo navegador dela (Playwright), com
+     `delivered@resend.dev` e o CNPJ e o WhatsApp de teste que a Operação passar pelo Chicão até qui 10/12 18h. Um envio em
+     `proposta.html` (etapas 1 e 2) e um em `contato.html`. A Operação grava às 21h02, 21h38, 22h02 e 22h38; a janela está livre.
+     Sem os dados de teste até 18h, não envia e avisa. O ambiente da sessão alcança o host do n8n (conferido em 09/12, só a página inicial).
+  2. Contagem do DNS (TEC-75): o A duplo da raiz já está nos 24 que achei (linhas 4 e 5 do inventário, e conto o SOA). Ver
+     `propostas/tec75_inventario_dns.md`.
+  3. Paga Legal: retomar a partir de qui 10/12, depois da publicação, pelo capítulo de pendências do site da especificação do funil.
+  4. Qua 09/12, 23h02: confirmado o roteiro (política `d88def2` para a `main`, troca do Production branch pelo Rodrigo, conferência).
+  5. Depois da publicação, o Rodrigo envia a verificação do anunciante no Google Ads.
