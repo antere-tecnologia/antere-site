@@ -448,3 +448,9 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   WhatsApp (cópia do `9fe87dd`, `83fadf7`); teste 33 ok, 0 falharam; sem conflito com o PR #1 (juntos: 33 ok). PR:
   https://github.com/antere-tecnologia/antere-site/pull/2. **Publicação: seg 14/12, 21h47, merge do Rodrigo**; depois, a sessão confere os
   13 links no ar e o Rodrigo faz o clique de teste no celular. PR #1 não foi tocado.
+- **Qua 09/12, 22h48, conferência antes da troca:** `www` e `legal` iguais ao `f1e7879`; PR #1 já com merge na `main` (`0f76421`, só política
+  e teste; teste 32 ok, 0 falharam).
+- **Qua 09/12, 23h41, conferência depois do aviso "produção na main" (mensagem chegou com hora e ids em branco):** **nenhum dos dois projetos
+  serve a `main`.** `legal.antere.com.br/privacidade.html`, `/exclusao-dados.html` e o 404 do `www` iguais ao `f1e7879` (política com
+  Netlify e "4 de novembro de 2026"; o mesmo em `antere-legal.pages.dev`). As páginas que não mudaram são iguais nos dois commits. Aguardando
+  o Rodrigo conferir no painel o Production branch e a lista de Deployments dos dois projetos.
