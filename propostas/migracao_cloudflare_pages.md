@@ -444,3 +444,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - Publicação proposta: depois do "ZZ TESTE" de qui 10/12, por um branch novo a partir da `main` só com esse commit e PR para a `main`
     (como o PR #1), com merge do Rodrigo; sugestão seg 14/12, 21h47 (janela livre da grade da Operação: 21h02, 21h38, 22h02, 22h38).
     Depois do merge: conferência dos 13 links no ar e um clique de teste no celular do Rodrigo (o agente responde como conversa do site).
+- **Qua 09/12, ~22h20 (com o "sim" do Rodrigo):** branch `claude/whatsapp-mensagem-1412` a partir da `main` (`b2049bc`) só com o commit do
+  WhatsApp (cópia do `9fe87dd`, `83fadf7`); teste 33 ok, 0 falharam; sem conflito com o PR #1 (juntos: 33 ok). PR:
+  https://github.com/antere-tecnologia/antere-site/pull/2. **Publicação: seg 14/12, 21h47, merge do Rodrigo**; depois, a sessão confere os
+  13 links no ar e o Rodrigo faz o clique de teste no celular. PR #1 não foi tocado.
