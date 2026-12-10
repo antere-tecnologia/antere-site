@@ -1,6 +1,6 @@
 # Site institucional Antere
 
-Publicado no Netlify (projeto `antere-site`) a partir da pasta `public/`.
+Publicado no Cloudflare Pages a partir da pasta `public/` e da branch `main` (desde 09/12/2026): projeto `antere-site` (`www.antere.com.br`, saída `dist-www`) e projeto `antere-legal` (`legal.antere.com.br`, saída `dist-legal`), com os comandos de build no painel (ver `cloudflare/montar.sh` e `propostas/migracao_cloudflare_pages.md`). O Netlify ficou com os builds parados até o desligamento.
 
 - `public/`: tudo que vai ao ar — páginas (`index.html`, `como-funciona.html`, `solucoes.html`, `sobre.html`, `contato.html`, `calculadora.html`, `404.html`), o formulário `proposta.html` (fora do menu e do sitemap), a chave `site-config.js`, `assets/`, `legal/`, `robots.txt`, `sitemap.xml`, `_headers` e `_redirects`.
 - `public/legal/`: Política de Privacidade, Termos de Uso e Exclusão de Dados. Desde 04/11/2026 `legal.antere.com.br` é servido por este projeto no Netlify (CNAME `legal` → `antere-site.netlify.app` na GoDaddy; antes era o GitHub Pages do repositório `eurotrip`), pelas regras de `_redirects`: os endereços cadastrados na Meta (`/privacidade.html`, `/termos.html`, `/exclusao-dados.html`) mostram os arquivos de `public/legal/`. Gravar na `main` publica as páginas legais. A Política de Privacidade foi atualizada em 04/11/2026 (seção 5: Chatwoot, Brevo e Emailable, Slack, Anthropic e Netlify; PayGo, C6 Bank e PDVet no parágrafo dos parceiros).
