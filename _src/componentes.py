@@ -4,7 +4,7 @@
 # antere-automacao/docs/contrato_formulario_site.md.
 
 WHATSAPP_NUMERO = "5511955032670"  # atendimento com IA (o mesmo "WhatsApp comercial" da página de contato e da Campanha TEF)
-WHATSAPP_MSG = "Olá! Vim pelo site da Antere e quero saber mais sobre as soluções."
+WHATSAPP_MSG = "Olá! Vim pelo site da Antere"  # 09/12: texto pronto curto; o agente separa site de Instagram pela frase (lib/origem_conversa.js)
 WEBHOOK_ETAPA1 = "https://raregoat-n8n.cloudfy.live/webhook/site-proposta-etapa1"
 WEBHOOK_ETAPA2 = "https://raregoat-n8n.cloudfy.live/webhook/site-proposta-etapa2"
 # 16/10/2026 (proposta_formulario_email_1610 da Operação): dados do lead cadastrado, só leitura, com lead_id e token de uso único
@@ -240,7 +240,7 @@ FORM_BODY = r"""
     <p class="aviso-optin" id="t-optin">Ao solicitar a proposta, você concorda em receber as comunicações da Antere sobre ela por e-mail e por WhatsApp. Para parar, responda SAIR a qualquer mensagem.</p>
     <div class="acoes"><button class="btn btn-primary" type="submit" id="b1">Continuar</button></div>
   </form>
-  <p><a class="btn btn-ghost" data-wa="formulario_etapa1" href="https://wa.me/__NUM__" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+  <p><a class="btn btn-ghost" data-wa="formulario_etapa1" href="https://wa.me/__NUM__?text=__MSGQ__" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
 </div>
 
 <div class="pf-passo" id="pf-pdvet" hidden>
@@ -294,12 +294,12 @@ FORM_BODY = r"""
   <p class="lede" id="t-fim">Enviamos para <strong id="v-email"></strong>. Se não encontrar na caixa de entrada, procure também nas pastas Spam e Promoções.</p>
   <p class="aviso" id="t-escalonar" hidden>Pelo volume informado, um consultor vai falar com você para ajustar a proposta.</p>
   <div class="empresa" id="pdvet-adicional" hidden><strong>Você também marcou o Sistema PDV (PDVet).</strong><p class="aviso">Para conhecer e contratar o sistema PDV, continue no formulário da PDVet.</p><div class="acoes"><a class="btn btn-ghost" id="l-pdvet-adicional" href="__PDVET__" rel="noopener">Continuar no site da PDVet</a></div></div>
-  <div class="acoes"><a class="btn btn-primary" data-wa="formulario_fim" href="https://wa.me/__NUM__" target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a></div>
+  <div class="acoes"><a class="btn btn-primary" data-wa="formulario_fim" href="https://wa.me/__NUM__?text=__MSGQ__" target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a></div>
 </div>
 
 </div></section>
 </main>
-""".replace('__NUM__', WHATSAPP_NUMERO).replace('__PDVET__', URL_PDVET)
+""".replace('__NUM__', WHATSAPP_NUMERO).replace('__MSGQ__', __import__('urllib.parse').parse.quote(WHATSAPP_MSG)).replace('__PDVET__', URL_PDVET)
 
 FORM_JS = r"""
 <script>
