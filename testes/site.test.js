@@ -212,7 +212,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.strictEqual(await p.textContent('#v-email'), 'maria@empresa.com.br');
     assert.match(await p.textContent('#t-fim'), /Spam e Promoções/);
     assert.strictEqual(await p.textContent('#pf-fim a[data-wa]'), 'Tirar dúvidas no WhatsApp');
-    for (const sel of ['#pf-e1 a[data-wa]', '#pf-fim a[data-wa]']) assert.strictEqual(new URL(await p.getAttribute(sel, 'href')).searchParams.get('text'), 'Olá! Vim pelo site da Antere e quero saber mais sobre as soluções.\n\nOrigem: google / cpc / pagamento_integrado', sel);
+    for (const sel of ['#pf-e1 a[data-wa]', '#pf-fim a[data-wa]']) assert.strictEqual(new URL(await p.getAttribute(sel, 'href')).searchParams.get('text'), 'Olá! Vim pelo site da Antere\n\nOrigem: google / cpc / pagamento_integrado', sel);
     assert.strictEqual((await eventos(p, 'conversion')).length, 1, 'a etapa 2 não conta outra conversão');
     await ctx.close();
   });
@@ -491,14 +491,14 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.strictEqual((await f.textContent()).trim(), 'Fale com a gente');
       const u = new URL(await f.getAttribute('href'));
       assert.strictEqual(u.origin + u.pathname, 'https://wa.me/5511955032670');
-      assert.strictEqual(u.searchParams.get('text'), 'Olá! Vim pelo site da Antere e quero saber mais sobre as soluções.\n\nOrigem: google / cpc / pagamento_integrado', pg);
+      assert.strictEqual(u.searchParams.get('text'), 'Olá! Vim pelo site da Antere\n\nOrigem: google / cpc / pagamento_integrado', pg);
       await f.click();
       const ev = await eventos(p, 'whatsapp_click'); assert.strictEqual(ev.length, 1, pg); assert.strictEqual(ev[0].local, 'flutuante'); assert.strictEqual(ev[0].utm_campaign, 'pagamento_integrado');
       assert.strictEqual((await eventos(p, 'conversion')).length, 0, pg);
       await p.close();
     }
     const p = await ctx.newPage(); await p.goto(BASE + '/sobre.html');
-    assert.strictEqual(new URL(await p.getAttribute('#wa-float', 'href')).searchParams.get('text'), 'Olá! Vim pelo site da Antere e quero saber mais sobre as soluções.');
+    assert.strictEqual(new URL(await p.getAttribute('#wa-float', 'href')).searchParams.get('text'), 'Olá! Vim pelo site da Antere');
     await ctx.close();
   });
 
@@ -599,7 +599,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     // WhatsApp com "Recusar": link, mensagem com a origem e o evento whatsapp_click
     await semNavegar(p); const f = p.locator('#wa-float');
     const u = new URL(await f.getAttribute('href')); assert.strictEqual(u.origin + u.pathname, 'https://wa.me/5511955032670');
-    assert.strictEqual(u.searchParams.get('text'), 'Olá! Vim pelo site da Antere e quero saber mais sobre as soluções.\n\nOrigem: google / cpc / pagamento_integrado');
+    assert.strictEqual(u.searchParams.get('text'), 'Olá! Vim pelo site da Antere\n\nOrigem: google / cpc / pagamento_integrado');
     await f.click(); const ev = await eventos(p, 'whatsapp_click'); assert.strictEqual(ev.length, 1); assert.strictEqual(ev[0].local, 'flutuante');
     for (const pg of ['sobre.html', 'legal/termos.html']) { await p.goto(BASE + '/' + pg); await p.waitForTimeout(100); assert.strictEqual(await p.locator('#cookie-faixa').count(), 0, 'perguntou de novo: ' + pg); assert.deepStrictEqual(await consent(p), [['default', NEG]], pg); }
     // formulário com "Recusar" (chave do formulário publicada, sem ?previa=1): etapa 1, conversão, etapa 2, tela final
@@ -657,6 +657,25 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.ok(h.includes('<span class="eyebrow">Quem acompanha você</span><h3>Equipe comercial Antere</h3><p>Assina as propostas e acompanha cada cliente, da proposta até a ativação.</p>'));
     const todos = [...PAGINAS, ...LEGAIS, 'proposta.html', 'sitemap.xml', 'robots.txt'].map(f => path.join(PUB, f)).concat(fs.readdirSync(SRC).filter(f => f.endsWith('.py')).map(f => path.join(SRC, f)));
     for (const f of todos) assert.ok(!/fernanda/i.test(fs.readFileSync(f, 'utf8')), f);
+  });
+
+  await t('WhatsApp (09/12): todo link do WhatsApp em public/ abre com "Olá! Vim pelo site da Antere" (o agente separa o site do Instagram pela frase)', async () => {
+    const MSG = 'Olá! Vim pelo site da Antere';
+    // a mesma regra de lib/origem_conversa.js (antere-automacao): sem acento, minúsculas, saudação opcional, frase no começo
+    const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+      .replace(/^(?:(?:ola|oi|opa|bom dia|boa tarde|boa noite|tudo bem|tudo bom)\s+)*/, '');
+    assert.ok(norm(MSG).startsWith('vim pelo site da antere'));
+    let n = 0;
+    for (const f of [...PAGINAS, ...LEGAIS, 'proposta.html']) {
+      const h = fs.readFileSync(path.join(PUB, f), 'utf8');
+      for (const m of h.matchAll(/href="(https:\/\/wa\.me\/[^"]*)"/g)) {
+        const u = new URL(m[1]); n++;
+        assert.strictEqual(u.searchParams.get('text'), MSG, f + ': ' + m[1]);
+      }
+      if (h.includes("MSG='")) assert.ok(h.includes("MSG='" + MSG + "'"), f + ': mensagem do script');
+      assert.ok(!h.includes('quero saber mais sobre as soluções'), f);
+    }
+    assert.ok(n >= 13, 'links do WhatsApp: ' + n);
   });
 
   await b.close();
