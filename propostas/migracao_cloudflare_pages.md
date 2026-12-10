@@ -470,3 +470,9 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - Teste do site na `main`: 32 ok, 0 falharam (com as regras do n8n).
   - **Produção do Cloudflare de volta na `main`.** O branch `site-no-ar-f1e7879` pode ser apagado em ~1 semana (com o "sim"). Próximos:
     "ZZ TESTE" qui 10/12 23h47; PR #2 (WhatsApp) seg 14/12 21h47; Netlify desligado seg 21/12 21h02; verificação do anunciante pelo Rodrigo.
+- **Qui 10/12, decisão do Rodrigo (MKT-21):** a verificação do anunciante não será feita na conta atual do Google Ads (pessoal do Rodrigo);
+  o Ads vai para uma conta nova da empresa no fim de semana. Depois, a sessão troca a tag `AW-18479570694` pelo código novo num PR (o
+  Rodrigo manda o código quando a conta existir). Levantamento na `main` (`2c810b9`): `AW-18479570694` em `_src/componentes.py` (4), nas
+  8 páginas de `public/` (5 cada; `proposta.html` 4), nas 3 legais (3 cada) e no teste (2); rótulo de conversão `4-TPCPzV6ZcdEIa-3-tE` em
+  `_src/componentes.py` (2), nas 8 páginas (1 cada) e no teste (1). A conta nova traz também um rótulo de conversão novo: pedir junto.
+  A política (seção 5, Google Ads) não cita o ID; não muda.
