@@ -454,3 +454,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   serve a `main`.** `legal.antere.com.br/privacidade.html`, `/exclusao-dados.html` e o 404 do `www` iguais ao `f1e7879` (política com
   Netlify e "4 de novembro de 2026"; o mesmo em `antere-legal.pages.dev`). As páginas que não mudaram são iguais nos dois commits. Aguardando
   o Rodrigo conferir no painel o Production branch e a lista de Deployments dos dois projetos.
+- **Qua 09/12, 23h39–23h51:** Production branch = `main` no `antere-site` (~23h39) e no `antere-legal` (23h47), confirmados; deploy automático
+  "Enabled" nos dois (23h49). Trocar o branch não disparou build (o `0f76421` ficou como prévia; produção segue no `f1e7879`). Decisão do
+  Rodrigo: commit novo na `main` por PR, só documentação. Branch `claude/readme-cloudflare-0912` (`7ff4839`, 1 linha do `README.md`, nada em
+  `public/`): https://github.com/antere-tecnologia/antere-site/pull/3. Merge do Rodrigo entre 0h02 e 0h23; se o build não começar, não clicar e avisar.
