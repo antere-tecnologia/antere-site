@@ -458,3 +458,15 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   "Enabled" nos dois (23h49). Trocar o branch não disparou build (o `0f76421` ficou como prévia; produção segue no `f1e7879`). Decisão do
   Rodrigo: commit novo na `main` por PR, só documentação. Branch `claude/readme-cloudflare-0912` (`7ff4839`, 1 linha do `README.md`, nada em
   `public/`): https://github.com/antere-tecnologia/antere-site/pull/3. Merge do Rodrigo entre 0h02 e 0h23; se o build não começar, não clicar e avisar.
+- **Qua 09/12, 23h53, merge do PR #3 (Rodrigo) → produção na `main` (`2c810b9`).** Deploys de produção "Success": `antere-site` `8215b4d1`
+  (23h54m20s) e `antere-legal` `842d1599` (23h54m08s).
+- **Qua 09/12, ~23h58, conferência contra a `main` (sessão do Site, só leitura): concluída.**
+  - `www`: as 7 páginas, `site-config.js` e o 404 (resposta 404 de uma página inexistente) idênticos byte a byte à `main`; os 4 webhooks
+    (`site-contato`, `site-proposta-etapa1`, `site-proposta-etapa2`, `form-proposta-dados`).
+  - `legal`: `/privacidade.html`, `/termos.html`, `/exclusao-dados.html` e `/` idênticos à `main` (também em `www/legal/…`). Política no ar com
+    **Cloudflare** na seção 5 e "Última atualização: 9 de dezembro de 2026"; `exclusao-dados` com a razão social no topo (`11e0a3e`).
+  - `http://www` → 301 https; `http://legal` → 301 https; raiz → `https://www.antere.com.br/` (200). Cabeçalhos do `legal`: `nosniff`,
+    `strict-origin-when-cross-origin`, `DENY`. Certificados: `www` até 08/03/2027, `legal` até 06/03/2027.
+  - Teste do site na `main`: 32 ok, 0 falharam (com as regras do n8n).
+  - **Produção do Cloudflare de volta na `main`.** O branch `site-no-ar-f1e7879` pode ser apagado em ~1 semana (com o "sim"). Próximos:
+    "ZZ TESTE" qui 10/12 23h47; PR #2 (WhatsApp) seg 14/12 21h47; Netlify desligado seg 21/12 21h02; verificação do anunciante pelo Rodrigo.
