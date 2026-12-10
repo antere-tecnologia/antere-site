@@ -476,3 +476,5 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   8 páginas de `public/` (5 cada; `proposta.html` 4), nas 3 legais (3 cada) e no teste (2); rótulo de conversão `4-TPCPzV6ZcdEIa-3-tE` em
   `_src/componentes.py` (2), nas 8 páginas (1 cada) e no teste (1). A conta nova traz também um rótulo de conversão novo: pedir junto.
   A política (seção 5, Google Ads) não cita o ID; não muda.
+- **Qui 10/12, Rodrigo:** repositório do site da Paga Legal ainda indefinido (outra conta do GitHub ou outra ferramenta); ele confere no fim de
+  semana. **Paga Legal não começa até lá**; a sessão segue com a lista da Antere. Lembrete do "ZZ TESTE" ajustado (sem a retomada do Paga Legal).
