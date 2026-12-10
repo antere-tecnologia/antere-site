@@ -432,3 +432,15 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   PR para a `main`: https://github.com/antere-tecnologia/antere-site/pull/1 — diff com 2 arquivos (`public/legal/privacidade.html` e
   `testes/site.test.js`), nenhum outro de `public/`. Às 23h02 o Rodrigo faz o merge e troca o Production branch; a sessão confere contra a `main`.
   O branch `claude/kind-galileo-2wjuc2` fica como está (AUT-52 e opt-in fora da `main`).
+- **Qui 10/12, item novo (Rodrigo): WhatsApp do site com a mensagem pronta "Olá! Vim pelo site da Antere".** Montado e testado no
+  `claude/kind-galileo-2wjuc2` (commit `9fe87dd`), fora do PR #1.
+  - Antes: 10 dos 13 links já abriam com "Olá! Vim pelo site da Antere e quero saber mais sobre as soluções."; 3 abriam sem texto (cartão
+    da página de contato e os dois botões do formulário sem JavaScript). Agora os 13 levam só "Olá! Vim pelo site da Antere" (o script
+    continua acrescentando "Origem: …" quando a visita tem UTM). O cartão do contato ganhou `data-wa` (origem e evento `whatsapp_click`).
+  - A frase é a que `lib/origem_conversa.js` (antere-automacao) reconhece como origem `site` (saudação opcional, frase no começo); o prompt
+    do agente reconhece "Vim pelo site da Antere" no começo, como já acontece hoje com o "Olá!" antes.
+  - Teste novo: todo link `wa.me` de `public/` com o texto exato; teste do site no branch 36 ok, 0 falharam. Sobre a `main` (`b2049bc`) o
+    commit entra sem conflito: 33 ok, 0 falharam.
+  - Publicação proposta: depois do "ZZ TESTE" de qui 10/12, por um branch novo a partir da `main` só com esse commit e PR para a `main`
+    (como o PR #1), com merge do Rodrigo; sugestão seg 14/12, 21h47 (janela livre da grade da Operação: 21h02, 21h38, 22h02, 22h38).
+    Depois do merge: conferência dos 13 links no ar e um clique de teste no celular do Rodrigo (o agente responde como conversa do site).
