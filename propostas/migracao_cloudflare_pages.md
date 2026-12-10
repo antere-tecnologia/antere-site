@@ -432,7 +432,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   PR para a `main`: https://github.com/antere-tecnologia/antere-site/pull/1 — diff com 2 arquivos (`public/legal/privacidade.html` e
   `testes/site.test.js`), nenhum outro de `public/`. Às 23h02 o Rodrigo faz o merge e troca o Production branch; a sessão confere contra a `main`.
   O branch `claude/kind-galileo-2wjuc2` fica como está (AUT-52 e opt-in fora da `main`).
-- **Qui 10/12, item novo (Rodrigo): WhatsApp do site com a mensagem pronta "Olá! Vim pelo site da Antere".** Montado e testado no
+- **Qua 09/12, ~22h, item novo (Rodrigo): WhatsApp do site com a mensagem pronta "Olá! Vim pelo site da Antere".** Montado e testado no
   `claude/kind-galileo-2wjuc2` (commit `9fe87dd`), fora do PR #1.
   - Antes: 10 dos 13 links já abriam com "Olá! Vim pelo site da Antere e quero saber mais sobre as soluções."; 3 abriam sem texto (cartão
     da página de contato e os dois botões do formulário sem JavaScript). Agora os 13 levam só "Olá! Vim pelo site da Antere" (o script
