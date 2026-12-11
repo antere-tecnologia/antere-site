@@ -492,3 +492,13 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - `proposta.html` etapa 2 (`site-proposta-etapa2`): **200**, tela final.
   - `contato.html` (`site-contato`): **200**, "Recebemos sua mensagem".
   - Um envio por formulário, sem repetir. Limpeza dos registros: Operação, seg 14/12 22h12 (reserva 0h02).
+- **Sex 11/12 (nada grava):**
+  - PR #2: `main` (`2c810b9`) trazida para o `claude/whatsapp-mensagem-1412` por merge (`30b0a34`, sem conflito); teste do site com saída 0
+    (33 ok, 0 falharam, com as regras do n8n); sem comentários nem revisões pendentes. Pronto para o merge do Rodrigo em seg 14/12 21h47.
+  - Regra do Rodrigo de 10/12 ("Pix grátis e ilimitado, sem condição"), leitura da `main`: trechos que ligam o Pix ao C6 Pay ou a condição/volume:
+    `proposta.html` (texto e descrição: "C6 Pay: crédito…, débito… e Pix grátis e ilimitado"); `calculadora.html` (descrição e topo: "taxas
+    C6 Pay e PIX grátis pela conta C6 Bank"; campo "Faturamento mensal recebido via PIX"; nota "PIX recebido via conta C6 Bank tem tarifa
+    zero, dentro da política vigente do C6 Bank para PJ"; resultado "Só no PIX, você deixaria de pagar R$ …/mês"); `index.html` ("Compare o
+    que paga hoje em débito, crédito, parcelado e PIX com as condições reais C6 Pay"; "Adquirência C6 Pay: … PIX e link"); `solucoes.html`
+    ("Adquirência C6 Pay: … PIX e link"). Nada alterado.
+  - Proposta (só com o "ok"): link do Instagram `@antere.oficial` no rodapé.
