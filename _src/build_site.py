@@ -118,6 +118,7 @@ FOOTER = f"""
     <a href="contato.html">Contato</a>
     <a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>
     <a href="https://legal.antere.com.br/termos.html">Termos de uso</a>
+    <a href="https://www.instagram.com/antere.oficial/" target="_blank" rel="noopener">Instagram</a>
   </div>
   <div class="legal">Antere é uma marca de F de Carvalho Spahn Consultoria em Tecnologia da Informação Ltda — CNPJ 48.689.407/0001-02. Tratamos seus dados conforme a LGPD e a nossa <a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>.</div>
 </div></footer>
@@ -329,7 +330,7 @@ HOME = f"""
     <div class="cat-head"><span class="n">03</span><h3>Banking e adquirência</h3><p>Conta, recebíveis e adquirência conectados, para vender, receber e controlar no mesmo lugar.</p></div>
     <div class="prods">
       <div class="prod" id="c6-bank"><span class="tag">Banking</span><h4>Conta digital C6 Bank</h4><p>Conta empresarial integrada aos recebíveis.</p><ul><li>PIX empresarial e boletos</li><li>Agenda de recebíveis na própria conta</li><li>Crédito e APIs para integração financeira</li></ul></div>
-      <div class="prod" id="c6-pay"><span class="tag">Adquirência</span><h4>C6 Pay</h4><p>Experiência completa de pagamento no ponto de venda.</p><ul><li>Cartão, voucher, aproximação, PIX e link</li><li>PINPad integrado ao TEF PayGo</li><li>Recebíveis direto na conta C6 Bank</li></ul></div>
+      <div class="prod" id="c6-pay"><span class="tag">Adquirência</span><h4>C6 Pay</h4><p>Experiência completa de pagamento no ponto de venda.</p><ul><li>Cartão, voucher, aproximação e link</li><li>PINPad integrado ao TEF PayGo</li><li>Recebíveis direto na conta C6 Bank</li></ul></div>
       <div class="prod"><span class="tag">Multiadquirência</span><h4>Demais adquirentes e bancos</h4><p>Integramos os parceiros que a sua operação já usa.</p><ul><li>Roteamento por adquirente no mesmo TEF</li><li>Sem forçar troca de fornecedor</li><li>Comparativo de condições na proposta</li></ul></div>
     </div>
   </div>
@@ -364,7 +365,7 @@ HOME = f"""
     <div class="card"><span class="k">min</span><h3>em vez de horas na conciliação</h3><p>Cada venda já nasce casada com o recebível. Você confere, não reconstrói.</p></div>
     <div class="card"><span class="k">1</span><h3>ecossistema para vender e receber</h3><p>PIX, cartão, link de pagamento e conta digital conectados ao mesmo caixa, com um único parceiro acompanhando.</p></div>
   </div>
-  <div class="callout" style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between"><div><b>Quanto sua empresa pode economizar?</b><span style="display:block">Compare o que paga hoje em débito, crédito, parcelado e PIX com as condições reais C6 Pay.</span></div><a class="btn btn-primary" href="calculadora.html">Simule sua economia</a></div>
+  <div class="callout" style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between"><div><b>Quanto sua empresa pode economizar?</b><span style="display:block">Compare o que paga hoje em débito, crédito e parcelado com as taxas do C6 Pay, e veja quanto economiza com o Pix grátis.</span></div><a class="btn btn-primary" href="calculadora.html">Simule sua economia</a></div>
 </div></section>
 
 <section class="journey-wrap"><div class="wrap">
@@ -459,7 +460,7 @@ SOL = f"""
     <div class="cat-head"><span class="n">03</span><h3>Banking e adquirência</h3><p>Conta, recebíveis e adquirência no mesmo lugar.</p></div>
     <div class="prods">
       <div class="prod" id="c6-bank"><span class="tag">Banking</span><h4>Conta digital C6 Bank</h4><ul><li>Conta empresarial com PIX e boletos</li><li>Agenda de recebíveis na própria conta</li><li>Crédito e APIs para integração financeira</li></ul></div>
-      <div class="prod" id="c6-pay"><span class="tag">Adquirência</span><h4>C6 Pay</h4><ul><li>Cartão, voucher, aproximação, PIX e link</li><li>PINPad integrado ao TEF PayGo</li><li>Recebíveis direto na conta C6 Bank</li></ul></div>
+      <div class="prod" id="c6-pay"><span class="tag">Adquirência</span><h4>C6 Pay</h4><ul><li>Cartão, voucher, aproximação e link</li><li>PINPad integrado ao TEF PayGo</li><li>Recebíveis direto na conta C6 Bank</li></ul></div>
       <div class="prod"><span class="tag">Multiadquirência</span><h4>Demais adquirentes e bancos</h4><ul><li>Roteamento por adquirente no mesmo TEF</li><li>Integração com os parceiros que você já usa</li><li>Comparativo de condições na proposta</li></ul></div>
     </div>
   </div>
@@ -584,7 +585,7 @@ CALC = f"""
   <div class="section-head">
     <span class="eyebrow">Calculadora de economia</span>
     <h1>Quanto sua empresa pode economizar?</h1>
-    <p class="lede">Compare o que você paga hoje com as condições reais C6 Pay e PIX grátis pela conta C6 Bank. É só uma simulação: nada é enviado.</p>
+    <p class="lede">Compare o que você paga hoje com as taxas do C6 Pay e Pix grátis e ilimitado, sem condição. É só uma simulação: nada é enviado.</p>
   </div>
   <div class="calc-wrap">
     <form class="calc-form" id="calc-form" onsubmit="event.preventDefault();calcular();">
@@ -637,7 +638,7 @@ CALC = f"""
         <div class="pix-note" id="pixNote" style="display:none"></div>
       </div>
       <a class="btn btn-primary" href="{FORM}">Quero uma proposta personalizada</a>
-      <p class="disclaimer">Simulação com base na tabela oficial de taxas C6 Pay vigente (débito, crédito à vista e parcelado até 6x), com a faixa de taxa aplicada automaticamente conforme seu volume mensal em cartão (até R$ 8 mil, de R$ 8 mil a R$ 30 mil, ou acima de R$ 30 mil). Vendas parceladas de 7 a 12x têm taxa ligeiramente diferente da usada nesta simulação, e o adicional por parcela do recebimento D+1 será detalhado na sua proposta personalizada. PIX recebido via conta C6 Bank tem tarifa zero, dentro da política vigente do C6 Bank para PJ.</p>
+      <p class="disclaimer">Simulação com base na tabela oficial de taxas C6 Pay vigente (débito, crédito à vista e parcelado até 6x), com a faixa de taxa aplicada automaticamente conforme seu volume mensal em cartão (até R$ 8 mil, de R$ 8 mil a R$ 30 mil, ou acima de R$ 30 mil). Vendas parceladas de 7 a 12x têm taxa ligeiramente diferente da usada nesta simulação, e o adicional por parcela do recebimento D+1 será detalhado na sua proposta personalizada. Pix grátis e ilimitado, sem condição.</p>
     </aside>
   </div>
 </div></section>
@@ -712,7 +713,7 @@ pages = {
   "como-funciona.html": ("Como funciona · Antere", "Sete passos da primeira conversa até sua operação rodando com cartão e PIX integrados, sem burocracia e sem retrabalho.", "como-funciona.html", COMO, HOME_CSS, ""),
   "solucoes.html": ("Soluções · Antere", "Automação comercial, meios de pagamento (TEF e link), banking e adquirência integrados ao seu caixa.", "solucoes.html", SOL, HOME_CSS, ""),
   "sobre.html": ("Sobre · Antere", "A Antere é uma consultoria de automação comercial: pagamentos integrados, do caixa ao pagamento, sem trabalho manual.", "sobre.html", SOBRE, "", ""),
-  "calculadora.html": ("Calculadora de economia · Antere", "Simule quanto sua empresa economiza com as taxas C6 Pay e PIX grátis pela conta C6 Bank, comparando com o que paga hoje.", "calculadora.html", CALC, "", ""),
+  "calculadora.html": ("Calculadora de economia · Antere", "Simule quanto sua empresa economiza com as taxas do C6 Pay e Pix grátis e ilimitado, sem condição, comparando com o que paga hoje.", "calculadora.html", CALC, "", ""),
   "contato.html": ("Contato · Antere", "Fale com a Antere para dúvidas gerais e parcerias.", "contato.html", CONTATO, "", ""),
 }
 for fn,(t,d,a,b,eh,es) in pages.items():
@@ -720,7 +721,7 @@ for fn,(t,d,a,b,eh,es) in pages.items():
     print(fn, os.path.getsize(fn))
 
 # Formulário de proposta em 2 etapas (15/10/2026): fora do menu e do sitemap; só recebe visitantes com a chave ligada (site-config.js)
-open("proposta.html","w",encoding="utf-8").write(page("Quero minha proposta · Antere", "Peça sua proposta C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis e ilimitado.", "proposta.html", FORM_BODY, FORM_HEAD, FORM_JS, form_page=True))
+open("proposta.html","w",encoding="utf-8").write(page("Quero minha proposta · Antere", "C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado, sem condição.", "proposta.html", FORM_BODY, FORM_HEAD, FORM_JS, form_page=True))
 open("site-config.js","w",encoding="utf-8").write(SITE_CONFIG_JS)
 print("proposta.html, site-config.js")
 
