@@ -483,3 +483,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   conferidos só pelos nomes dos campos (etapa 1: nome, whatsapp, email, cnpj, caixas, produtos `tef`, LGPD, opt-in, UTM vazias,
   `ref=site_institucional`; etapa 2: lead_id, pedido_token, razao_social, sistema_pdv, lojas; contato: nome, email, telefone vazio, mensagem).
   CNPJ lido do `CNPJ_TESTE` pelo script, sem imprimir; WhatsApp fictício na simulação. Envio real às 23h47–23h53, com o "sim" do Rodrigo.
+- **Qui 10/12, 23h40–23h41:** envio programado para 23h47 (tarefa em segundo plano `bxhp2eubi`) **cancelado a pedido do Rodrigo às 23h41**,
+  antes de começar (parou na espera; nada enviado; nenhum processo ficou rodando). O envio real roda só quando o Rodrigo escrever "pode
+  enviar" às 23h47, com o clique dele no comando; se a sessão reiniciar antes, nada é enviado e o Rodrigo é avisado.
+  Limpeza dos registros do teste: **Operação, seg 14/12 22h12 (reserva 0h02)**, não hoje.
