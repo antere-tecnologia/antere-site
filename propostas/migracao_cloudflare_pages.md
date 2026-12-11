@@ -487,3 +487,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   antes de começar (parou na espera; nada enviado; nenhum processo ficou rodando). O envio real roda só quando o Rodrigo escrever "pode
   enviar" às 23h47, com o clique dele no comando; se a sessão reiniciar antes, nada é enviado e o Rodrigo é avisado.
   Limpeza dos registros do teste: **Operação, seg 14/12 22h12 (reserva 0h02)**, não hoje.
+- **Qui 10/12, 23h51, "ZZ TESTE" enviado (sessão do Site, "pode enviar" do Rodrigo às 23h51; das 23h51m26s às 23h51m53s):**
+  - `proposta.html` etapa 1 (`site-proposta-etapa1`): **200**, seguiu para a etapa 2.
+  - `proposta.html` etapa 2 (`site-proposta-etapa2`): **200**, tela final.
+  - `contato.html` (`site-contato`): **200**, "Recebemos sua mensagem".
+  - Um envio por formulário, sem repetir. Limpeza dos registros: Operação, seg 14/12 22h12 (reserva 0h02).
