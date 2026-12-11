@@ -478,3 +478,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   A política (seção 5, Google Ads) não cita o ID; não muda.
 - **Qui 10/12, Rodrigo:** repositório do site da Paga Legal ainda indefinido (outra conta do GitHub ou outra ferramenta); ele confere no fim de
   semana. **Paga Legal não começa até lá**; a sessão segue com a lista da Antere. Lembrete do "ZZ TESTE" ajustado (sem a retomada do Paga Legal).
+- **Qui 10/12, 21h16, simulação do "ZZ TESTE" (sessão do Site, nada enviado ao n8n):** script Playwright no site no ar com os webhooks
+  interceptados (respostas simuladas). `proposta.html`: etapa 1 → etapa 2 → tela final; `contato.html`: "Recebemos sua mensagem". Corpos
+  conferidos só pelos nomes dos campos (etapa 1: nome, whatsapp, email, cnpj, caixas, produtos `tef`, LGPD, opt-in, UTM vazias,
+  `ref=site_institucional`; etapa 2: lead_id, pedido_token, razao_social, sistema_pdv, lojas; contato: nome, email, telefone vazio, mensagem).
+  CNPJ lido do `CNPJ_TESTE` pelo script, sem imprimir; WhatsApp fictício na simulação. Envio real às 23h47–23h53, com o "sim" do Rodrigo.
