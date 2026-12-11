@@ -525,7 +525,7 @@ CONTATO = f"""
       <p id="c-status" role="status" aria-live="polite" style="color:var(--ink-2)"></p>
     </form>
     <div style="display:grid;gap:1rem">
-      <div class="card"><h3>WhatsApp comercial</h3><p><a href="https://wa.me/5511955032670">(11) 95503-2670</a></p></div>
+      <div class="card"><h3>WhatsApp comercial</h3><p><a data-wa="contato_card" href="https://wa.me/5511955032670?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Antere" target="_blank" rel="noopener">(11) 95503-2670</a></p></div>
       <div class="card"><h3>E-mail</h3><p><a href="mailto:comercial@antere.com.br">comercial@antere.com.br</a></p></div>
       <div class="note"><b>Resposta manual.</b> Mensagens enviadas por aqui são registradas e respondidas pela equipe, normalmente em até 1 dia útil.</div>
     </div>
