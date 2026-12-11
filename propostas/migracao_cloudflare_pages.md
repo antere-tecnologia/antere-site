@@ -502,3 +502,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     que paga hoje em débito, crédito, parcelado e PIX com as condições reais C6 Pay"; "Adquirência C6 Pay: … PIX e link"); `solucoes.html`
     ("Adquirência C6 Pay: … PIX e link"). Nada alterado.
   - Proposta (só com o "ok"): link do Instagram `@antere.oficial` no rodapé.
+- **Sex 11/12: PR #4 (Pix sem condição + Instagram no rodapé)**, branch `claude/pix-instagram-1412` a partir da `main` (`2c810b9`), commit
+  `0a19aab`: https://github.com/antere-tecnologia/antere-site/pull/4. Teste com saída 0 (33 ok); sem conflito com o PR #2 (juntos 34 ok).
+  Merge do Rodrigo em seg 14/12, depois do PR #2. Ponto para o Rodrigo: o resultado da calculadora diz "porque com a conta C6 Bank o PIX
+  recebido é isento" (mantido, por ser o resultado da economia).
