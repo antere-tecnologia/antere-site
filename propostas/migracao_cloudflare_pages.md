@@ -552,3 +552,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   prévia sem formulário real em todas as páginas (`site-config.js`; simulado num endereço de prévia: 0 pedidos ao n8n). Pix sem mudança.
   Teste 35 ok. O "prompt único" anexo não chegou à sessão: os itens dele além das 7 correções ficam para quando o anexo vier.
   Calculadora e `/calculadora`: fase 2 (sex 18 e ter 22/12).
+- **Dom 13/12, prompt único colado pelo Rodrigo, PR #5 `5a38541`:** textos de 13/12 (subtítulo, pares problema/ganho, para quem é), nova ordem
+  da página, linhas com filetes em vez de grades de cards, sem sobrancelhas, sem "terminais ilimitados", Quem somos com Termos de uso e sem
+  selos internos; cookies de ~21% para 16% da tela no celular; verde do WhatsApp mais claro no escuro (8,98). Aceite: 0 px de rolagem lateral
+  em 390 px, menu e FAQ abrem, tema troca sem recarregar. Teste 35 ok. Pendente: termo do contrato (Rodrigo). `/calculadora`: fase 2.
