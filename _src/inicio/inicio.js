@@ -21,7 +21,11 @@ function atualiza(){var F=parseNumero(fat.value),T=parseNumero(tx.value),r=windo
  info.textContent='Estimativa com a tabela do C6 Pay, recebimento em D+1'+(F>0?', faixa '+NOME_FAIXA[r.faixa]:'')+'. Sujeito a análise.';
  if(!usou&&F>0&&T>0){usou=true;ev('simulacao_uso',{local:'inicio',faixa:r.faixa,modo:MODO,pagina:window.location.pathname})}}
 if(fat&&tx){fat.addEventListener('input',atualiza);tx.addEventListener('input',atualiza)}
+/* Prévia (13/12): fora do site oficial (ex.: endereço de prévia do Cloudflare), "Receber proposta" não abre o formulário real,
+   para nenhum teste de navegação gravar lead. */
+var OFICIAL=/^(www\.)?antere\.com\.br$/.test(window.location.hostname);
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="/form/proposta"],a[href*="proposta.html"]'):null;if(!a)return;
+ if(!OFICIAL){e.preventDefault();e.stopImmediatePropagation();alert('Prévia: o formulário de proposta fica desligado aqui. No site oficial, este botão abre o formulário.');return}
  ev('proposta_click',{local:a.getAttribute('data-local')||'link',pagina:window.location.pathname})},true);
 })();
 </script>

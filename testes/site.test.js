@@ -657,7 +657,10 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     }
     assert.ok(!/(mais de|\+)\s*\d+\s*(estabelecimentos|clientes)/i.test(h), 'sem volume de clientes');
     assert.ok(h.includes('<span class="selo">Novo na Antere</span>') && h.includes('href="https://pdvet.com.br/"') && h.includes('Revenda e implantação Antere.'), 'PDVet (pontos 1 a 3)');
-    assert.deepStrictEqual([...h.matchAll(/data-pendente="([^"]+)"/g)].map(m => m[1]), ['faq-mensalidade'], 'pendências marcadas');
+    assert.deepStrictEqual([...h.matchAll(/data-pendente="([^"]+)"/g)].map(m => m[1]), ['topo-subtitulo', 'problema-ganho', 'para-quem', 'quem-somos'], 'textos a aprovar marcados (13/12)');
+    assert.ok(h.includes('<summary>Tem mensalidade?</summary><p>Sim. A mensalidade varia conforme o número de caixas e os produtos que você escolher. O valor exato vem na sua proposta, sem compromisso.</p>'), 'mensalidade (Rodrigo, 13/12)');
+    assert.ok(/var OFICIAL=\/\^\(www\\\.\)\?antere\\\.com\\\.br\$\/\.test\(window\.location\.hostname\)/.test(h), 'prévia: proposta desligada fora do site oficial');
+    assert.ok(fs.readFileSync(path.join(PUB, '_headers'), 'utf8').includes('https://:branch.antere-site.pages.dev/*\n  X-Robots-Tag: noindex'), 'prévia com noindex');
     for (const id of ['produtos', 'pdvet', 'tef-paygo', 'gateway', 'c6-pay', 'c6-bank']) assert.ok(h.includes('id="' + id + '"'), 'âncora ' + id);
     // a tabela da mini simulação é a mesma da calculadora
     const tab = (x) => JSON.parse(x.match(/TABELA_C6 = (\{[\s\S]*?\n\});/)[1].replace(/(\w+):/g, '"$1":').replace(/""/g, '"'));

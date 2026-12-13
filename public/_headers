@@ -4,3 +4,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
+
+# Prévias do Cloudflare Pages (13/12): fora dos buscadores
+https://:branch.antere-site.pages.dev/*
+  X-Robots-Tag: noindex
