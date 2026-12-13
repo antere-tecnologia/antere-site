@@ -603,3 +603,9 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   Como funciona, sempre claro. Fora do PR: `proposta.html` (formulário) e as 3 páginas legais, que seguem como estão.
   - Volta: rollback para o deploy de produção do `66b5a66` (`6eb9ed4c`) e revert do PR #6.
   - Fase 2 do TEC-85: sem as páginas internas; só o que surgir depois da publicação.
+- **Dom 13/12, ~20h55:** a mensagem "Merge do PR #6 feito às HHhMM" veio sem a hora; a API mostra o PR #6 aberto e a `main` em `66b5a66`.
+  A checagem de produção das 7 páginas fica para depois do merge real (lembrete de seg 14/12 21h40 mantido).
+- **Dom 13/12, ~21h05, PR à parte (prazo seg 14/12 21h):** branch `claude/proposta-clara-1412` (commit `8c4f023`, base `claude/redesenho-inicio`).
+  `proposta.html` sempre clara no tema das outras páginas (bloco `<style id="tema">` com o `inicio.css`, via `montar_inicio.py`); tudo depois
+  do `</head>` igual (campos, envio, ref/UTM, medição). `_src/build_site.py` retirado. O build do Cloudflare não roda gerador: o comando do
+  painel só copia `public/` para `dist-www/` e escreve o `_redirects`. Teste 36 ok. Prévia (capturas locais) enviada ao Rodrigo.
