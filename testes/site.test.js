@@ -646,7 +646,8 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
   await t('página inicial redesenhada (SIT-05, 13/12): slogan, botões, cores, Pix, pendências e mini simulação igual à calculadora', async () => {
     const h = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
     assert.ok(h.includes('<h1>Automação comercial, do caixa ao pagamento.</h1>'), 'slogan é o título');
-    assert.ok(!/data-theme="dark"/.test(h.slice(0, 200)), 'claro por padrão, escuro pelo aparelho');
+    assert.ok(!/data-theme="dark"/.test(h.slice(0, 200)) && !/prefers-color-scheme:\s*dark/.test(h), 'sempre claro (13/12 17h20): sem tema escuro');
+    assert.ok(h.includes('<meta name="color-scheme" content="light">') && /color-scheme:light/.test(h), 'color-scheme: light');
     assert.ok(!/gradient/i.test(h), 'sem gradiente');
     assert.ok(!/ecossistema|sem atrito|jornada/i.test(h.replace(/<script[\s\S]*?<\/script>/g, '')), 'linguagem');
     assert.ok(!/Quero minha proposta|Simule sua economia/.test(h), 'botões com o texto novo');
@@ -691,6 +692,8 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     // a tabela da mini simulação é a mesma da calculadora
     const tab = (x) => JSON.parse(x.match(/TABELA_C6 = (\{[\s\S]*?\n\});/)[1].replace(/(\w+):/g, '"$1":').replace(/""/g, '"'));
     assert.deepStrictEqual(tab(h), tab(fs.readFileSync(path.join(PUB, 'calculadora.html'), 'utf8')));
+    { const cx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' }); await cx.route('**/*', r => { const u = new URL(r.request().url()); return u.origin === BASE ? r.fulfill({ body: fs.readFileSync(path.join(PUB, u.pathname.slice(1) || 'index.html')), contentType: 'text/html' }) : r.abort(); });
+      const q = await cx.newPage(); await q.goto(BASE + '/'); assert.strictEqual(await q.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)', 'claro com o aparelho no modo escuro'); await cx.close(); }
     const { ctx } = await contexto(b, { viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); await p.goto(BASE + '/'); await semNavegar(p);
     const c = await ctx.newPage(); await c.goto(BASE + '/calculadora.html');
     assert.strictEqual(await p.textContent('#sim-res'), 'Preencha os campos para simular.', 'estado inicial neutro, sem R$ 0');

@@ -1,19 +1,12 @@
 /* Página inicial, linguagem visual "Operação" (SIT-05, Rodrigo, 13/12 16h40): extrato e cupom fiscal.
    Papel claro, tinta quase preta, divisórias finas e pontilhadas; mono só em valores e rótulos técnicos; roxo só nas ações e na
-   numeração; verde só para sucesso. Sem degradê, sombra, card genérico, ícone decorativo ou painel inventado. Todas as cores aqui. */
+   numeração; verde só para sucesso. Sem degradê, sombra, card genérico, ícone decorativo ou painel inventado. Todas as cores aqui.
+   13/12 17h20: o site fica sempre claro, com fundo branco, mesmo com o aparelho no modo escuro (sem tema escuro). */
 :root{
   --papel:#FFFFFF; --cupom:#F6F6F3; --tinta:#101010; /* 13/12 17h10: fundo branco; cupom e simulação no antigo papel */ --tinta-2:#5A5A55; --fio:#CFCEC7;
   --roxo:#6D28D9; --roxo-ink:#5B21B6; --sobre-roxo:#FFFFFF; --sucesso:#15803D; --selo:#F1ECFB;
   --sans:'Inter Tight',ui-sans-serif,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --gutter:clamp(16px,4vw,40px); --topo:64px; color-scheme:light;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --papel:#141412; --cupom:#1C1C19; --tinta:#EDEDE8; --tinta-2:#A6A69E; --fio:#2A2A26;
-  --roxo:#A78BFA; --roxo-ink:#C4B5FD; --sobre-roxo:#141412; --sucesso:#4ADE80; --selo:#2A2440; color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --papel:#141412; --cupom:#1C1C19; --tinta:#EDEDE8; --tinta-2:#A6A69E; --fio:#2A2A26;
-  --roxo:#A78BFA; --roxo-ink:#C4B5FD; --sobre-roxo:#141412; --sucesso:#4ADE80; --selo:#2A2440; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--topo) + 12px)}
@@ -44,9 +37,6 @@ a{color:var(--roxo)}
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand img{display:block;height:30px;width:auto}
 .brand img.logo-dark,.slogan img.logo-dark{display:none}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand img.logo-light,:root:not([data-theme="light"]) .slogan img.logo-light{display:none}:root:not([data-theme="light"]) .brand img.logo-dark,:root:not([data-theme="light"]) .slogan img.logo-dark{display:block}}
-:root[data-theme="dark"] .brand img.logo-light,:root[data-theme="dark"] .slogan img.logo-light{display:none}
-:root[data-theme="dark"] .brand img.logo-dark,:root[data-theme="dark"] .slogan img.logo-dark{display:block}
 .menu{display:flex;gap:1.4rem;align-items:center}
 .menu a{color:var(--tinta-2);text-decoration:none;font-weight:500;font-size:.96rem;padding:.3rem 0}
 .menu a[aria-current="page"]{color:var(--tinta)}
