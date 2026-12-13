@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Componentes do site (15/10/2026): chave do formulário em 2 etapas, conversão do Google Ads, WhatsApp flutuante e o formulário.
-# Usados por build_site.py e copiados iguais para as páginas de public/. Contrato do formulário com o n8n:
+# Usados pelo antigo build_site.py (retirado em 13/12/2026) e copiados iguais para as páginas de public/. Contrato do formulário com o n8n:
 # antere-automacao/docs/contrato_formulario_site.md.
 
 WHATSAPP_NUMERO = "5511955032670"  # atendimento com IA (o mesmo "WhatsApp comercial" da página de contato e da Campanha TEF)
