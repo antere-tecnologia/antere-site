@@ -1,0 +1,69 @@
+<script>
+/* Calculadora (SIT-05, linguagem "Operação", 13/12/2026). A conta é a de sempre: a mesma tabela do C6 Pay, a faixa pelo total vendido em
+   cartão (débito + crédito à vista + parcelado) e a comparação do custo de hoje com o custo na tabela, meio a meio. Estados como os da
+   mini simulação da página inicial: inicial neutro, economia, "Sua taxa atual já é menor neste cenário" e taxa igual. Nada é enviado.
+   Medição (13/12, ponto 18): calculadora_uso, uma vez por página, só faixa e modo; nenhum valor digitado sai do navegador. */
+function parseNumero(str) {
+  if (!str) return 0;
+  let limpo = str.replace(/[R$\s]/g, '').replace(/\./g, '').replace(',', '.').replace('%', '');
+  const num = parseFloat(limpo);
+  return isNaN(num) ? 0 : num;
+}
+const TABELA_C6 = {
+  D1: { ate_8k: { debito: 1.07, credito: 3.20, parcelado: 2.59 }, "8k_30k": { debito: 0.82, credito: 2.95, parcelado: 2.14 }, acima_30k: { debito: 0.82, credito: 2.95, parcelado: 2.14 } },
+  D31: { ate_8k: { debito: 1.07, credito: 2.09, parcelado: 2.59 }, "8k_30k": { debito: 0.94, credito: 1.96, parcelado: 2.46 }, acima_30k: { debito: 0.82, credito: 1.84, parcelado: 2.34 } }
+};
+const NOME_FAIXA = { ate_8k: "até R$ 8 mil/mês", "8k_30k": "R$ 8 mil a R$ 30 mil/mês", acima_30k: "acima de R$ 30 mil/mês" };
+let recebimentoAtual = 'D1';
+function setRecebimento(modo) {
+  recebimentoAtual = modo;
+  document.getElementById('opt-d1').classList.toggle('active', modo === 'D1');
+  document.getElementById('opt-d31').classList.toggle('active', modo === 'D31');
+  document.getElementById('opt-d1').setAttribute('aria-checked', modo === 'D1');
+  document.getElementById('opt-d31').setAttribute('aria-checked', modo === 'D31');
+  document.getElementById('calc-modo').textContent = modo === 'D1' ? 'D+1' : 'D+31';
+  atualizarFaixa(); calcular();
+}
+function getFaixa(totalCartao) {
+  if (totalCartao <= 8000) return 'ate_8k';
+  if (totalCartao <= 30000) return '8k_30k';
+  return 'acima_30k';
+}
+function atualizarFaixa() {
+  const totalCartao = parseNumero(document.getElementById('fatDebito').value) + parseNumero(document.getElementById('fatCredito').value) + parseNumero(document.getElementById('fatParcelado').value);
+  document.getElementById('tierNote').textContent = totalCartao > 0 ? NOME_FAIXA[getFaixa(totalCartao)] : 'pelo total em cartão';
+}
+function calcular() {
+  const fatDebito = parseNumero(document.getElementById('fatDebito').value);
+  const taxaDebitoAtual = parseNumero(document.getElementById('taxaDebito').value);
+  const fatCredito = parseNumero(document.getElementById('fatCredito').value);
+  const taxaCreditoAtual = parseNumero(document.getElementById('taxaCredito').value);
+  const fatParcelado = parseNumero(document.getElementById('fatParcelado').value);
+  const taxaParceladoAtual = parseNumero(document.getElementById('taxaParcelado').value);
+  const fatPix = parseNumero(document.getElementById('fatPix').value);
+  const taxaPixAtual = parseNumero(document.getElementById('taxaPix').value);
+  const totalCartao = fatDebito + fatCredito + fatParcelado;
+  const faixa = getFaixa(totalCartao);
+  const taxasC6 = TABELA_C6[recebimentoAtual][faixa];
+  const estado = document.getElementById('calc-estado'), valores = document.getElementById('calc-valores'), pixNoteEl = document.getElementById('pixNote');
+  const fmt = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  /* só simula com pelo menos um meio completo (vendas e taxa atual) */
+  const completo = (fatDebito > 0 && taxaDebitoAtual > 0) || (fatCredito > 0 && taxaCreditoAtual > 0) || (fatParcelado > 0 && taxaParceladoAtual > 0) || (fatPix > 0 && taxaPixAtual > 0);
+  if (!completo) { estado.className = 'vazio'; estado.textContent = 'Preencha os campos para simular.'; valores.hidden = true; pixNoteEl.hidden = true; return; }
+  if (!window.__calcUso && totalCartao > 0 && typeof window.gtag === 'function') { window.__calcUso = true; try { window.gtag('event', 'calculadora_uso', { faixa: faixa, modo: recebimentoAtual, pagina: window.location.pathname }); } catch (e) {} }
+  const custoAtual = (fatDebito * taxaDebitoAtual / 100) + (fatCredito * taxaCreditoAtual / 100) + (fatParcelado * taxaParceladoAtual / 100) + (fatPix * taxaPixAtual / 100);
+  const custoC6 = (fatDebito * taxasC6.debito / 100) + (fatCredito * taxasC6.credito / 100) + (fatParcelado * taxasC6.parcelado / 100) + (fatPix * 0);
+  const diferenca = Math.round((custoAtual - custoC6) * 100) / 100;
+  const economiaMensal = Math.max(0, diferenca);
+  document.getElementById('econMensal').textContent = fmt(economiaMensal);
+  document.getElementById('econAnual').textContent = fmt(economiaMensal * 12);
+  if (diferenca > 0) { estado.className = 'msg'; estado.textContent = 'Com as taxas do C6 Pay neste cenário:'; valores.hidden = false; }
+  else if (diferenca < 0) { estado.className = 'msg'; estado.textContent = 'Sua taxa atual já é menor neste cenário.'; valores.hidden = true; }
+  else { estado.className = 'msg'; estado.textContent = 'Neste cenário não há economia: sua taxa atual é igual à estimada.'; valores.hidden = true; }
+  if (fatPix > 0 && taxaPixAtual > 0) {
+    pixNoteEl.textContent = 'Só no Pix, você deixaria de pagar ' + fmt(fatPix * taxaPixAtual / 100) + '/mês em tarifas, porque com a conta C6 Bank o Pix recebido é isento.';
+    pixNoteEl.hidden = false;
+  } else { pixNoteEl.hidden = true; }
+}
+document.getElementById('calc-form').addEventListener('input', function () { atualizarFaixa(); calcular(); });
+</script>
