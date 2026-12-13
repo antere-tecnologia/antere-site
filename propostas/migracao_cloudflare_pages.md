@@ -587,3 +587,11 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     `proposta_click` e `whatsapp_click` disparando; Pix na regra de 13/12; os quatro números; fundo branco com o aparelho em modo escuro.
   - Volta: no Cloudflare, `antere-site` → Deployments → deploy de produção anterior `8215b4d1` (`2c810b9`) → "Rollback to this
     deployment"; depois, no GitHub, "Revert" no PR #5 e merge do PR de reversão, para a `main` voltar a bater com o que está no ar.
+- **Dom 13/12, 17h29, merge do PR #5 pelo Rodrigo → produção `66b5a66`** (com os PRs #2 e #4, que o GitHub marcou como incorporados).
+  Deploy de produção do `antere-site` "success" (`6eb9ed4c`); `antere-legal` "success". Conferência (~17h40): `www` igual à `main`, servido
+  pelo Cloudflare, sem `noindex`; celular e computador com o aparelho em modo escuro mostram a página clara; "Receber proposta" abre o
+  formulário real (`/proposta.html?ref=site_institucional&utm_…`, sem envio); WhatsApp com "Olá! Vim pelo site da Antere" e a origem;
+  link da bio do Instagram com `www` abre o formulário. Volta: rollback para `8215b4d1` (`2c810b9`) e revert do PR #5.
+- **Dom 13/12, 17h34, Rodrigo:** todas as páginas internas (como-funciona, solucoes, calculadora, sobre, contato) ganham o layout novo hoje;
+  substitui a decisão das 15h49. Prévia até 20h30, PR pronto até 21h, merge do Rodrigo; o que não ficar bom fica fora. A fase 2 do TEC-85
+  passa a ter só o que surgir depois da publicação.
