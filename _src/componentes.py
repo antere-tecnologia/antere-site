@@ -4,7 +4,7 @@
 # antere-automacao/docs/contrato_formulario_site.md.
 
 WHATSAPP_NUMERO = "5511955032670"  # atendimento com IA (o mesmo "WhatsApp comercial" da página de contato e da Campanha TEF)
-WHATSAPP_MSG = "Olá! Vim pelo site da Antere e quero saber mais sobre as soluções."
+WHATSAPP_MSG = "Olá! Vim pelo site da Antere"  # 09/12: texto pronto curto; o agente separa site de Instagram pela frase (lib/origem_conversa.js)
 WEBHOOK_ETAPA1 = "https://raregoat-n8n.cloudfy.live/webhook/site-proposta-etapa1"
 WEBHOOK_ETAPA2 = "https://raregoat-n8n.cloudfy.live/webhook/site-proposta-etapa2"
 # 16/10/2026 (proposta_formulario_email_1610 da Operação): dados do lead cadastrado, só leitura, com lead_id e token de uso único
@@ -34,6 +34,22 @@ window.ANTERE_FORM_NOVO = true;  /* religada em 17/10/2026, depois do teste fina
           libera; a escolha fica guardada no navegador.
    Voltar para false desliga a faixa e o Consent Mode (a tag segue carregando, como antes). */
 window.ANTERE_COOKIES = true;  /* ligada em 17/10/2026, com o Consent Mode v2 (anúncios negados até o "Aceitar") */
+
+/* Prévia (13/12/2026): fora do site oficial (endereços de prévia do Cloudflare), nada de destino real. O build da prévia
+   (cloudflare/previa.sh) já tira do HTML os links de proposta e do WhatsApp; aqui fica a camada extra: cliques em proposta, WhatsApp
+   ou "#demonstracao" mostram o aviso de demonstração, e nenhum envio sai para os webhooks do n8n. O aviso aparece compacto uma vez
+   por sessão. No site oficial, não faz nada. */
+(function(){if(/^(www\\.)?antere\\.com\\.br$/.test(window.location.hostname))return;
+var TXT='Prévia de demonstração: formulários e WhatsApp desligados. No site oficial (www.antere.com.br) funcionam normalmente.';
+function aviso(){var a=document.getElementById('aviso-demo');if(!a){a=document.createElement('div');a.id='aviso-demo';a.setAttribute('role','status');
+ a.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:60;max-width:560px;margin:0 auto;background:#101010;color:#F6F6F3;font:500 14px/1.4 system-ui,sans-serif;padding:10px 40px 10px 14px;border-radius:3px';
+ a.innerHTML='<span></span><button type="button" aria-label="Fechar" style="position:absolute;right:6px;top:4px;background:none;border:0;color:inherit;font-size:20px;cursor:pointer;min-width:32px;min-height:32px">×</button>';
+ a.firstChild.textContent=TXT;a.lastChild.addEventListener('click',function(){a.hidden=true});document.body.appendChild(a)}a.hidden=false}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="/form/proposta"],a[href*="proposta.html"],a[href*="wa.me/"],a[href="#demonstracao"]'):null;
+ if(!a)return;e.preventDefault();e.stopImmediatePropagation();aviso()},true);
+if(window.fetch){var f0=window.fetch;window.fetch=function(u,o){var s=String(u&&u.url||u||'');if(/raregoat-n8n\\.cloudfy\\.live\\/(webhook|form)\\//.test(s)){aviso();return Promise.reject(new Error('prévia'))}return f0.apply(this,arguments)}}
+document.addEventListener('DOMContentLoaded',function(){var k='antere_aviso_demo';try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}aviso()});
+})();
 """
 
 SWITCH_SCRIPT = r"""
@@ -219,7 +235,7 @@ FORM_BODY = r"""
 <div class="pf-passo" id="pf-e1">
   <span class="eyebrow">Etapa 1 de 2</span>
   <h1 tabindex="-1">Quero minha proposta</h1>
-  <p class="pf-destaque">C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis e ilimitado.</p>
+  <p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank.</p>
   <form id="f1" novalidate>
     <div class="campo"><label for="f-nome">Nome completo</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required><p class="erro" id="e-nome"></p></div>
     <div class="campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required><p class="erro" id="e-whatsapp"></p>
@@ -229,7 +245,7 @@ FORM_BODY = r"""
     <div class="campo"><label for="f-cnpj">CNPJ</label><input id="f-cnpj" name="cnpj" type="text" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" required><p class="erro" id="e-cnpj"></p></div>
     <fieldset class="campo" id="g-produtos"><legend>O que você procura?</legend><span class="dica">Marque uma ou mais opções.</span>
       <label class="opcao"><input type="checkbox" name="produtos" value="tef"> TEF integrado ao caixa</label>
-      <label class="opcao"><input type="checkbox" name="produtos" value="c6pay"> C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis</label>
+      <label class="opcao"><input type="checkbox" name="produtos" value="c6pay"> C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%</label>
       <label class="opcao"><input type="checkbox" name="produtos" value="link"> Link de pagamento / pagamento online</label>
       <label class="opcao"><input type="checkbox" name="produtos" value="pdvet"> Sistema PDV (PDVet)</label>
       <p class="aviso" id="n-c6tef" hidden>O C6 Pay é oferecido junto com o TEF integrado ao caixa.</p>
@@ -240,7 +256,7 @@ FORM_BODY = r"""
     <p class="status" id="s1" role="status" aria-live="polite"></p>
     <div class="acoes"><button class="btn btn-primary" type="submit" id="b1">Continuar</button></div>
   </form>
-  <p><a class="btn btn-ghost" data-wa="formulario_etapa1" href="https://wa.me/__NUM__" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+  <p><a class="btn btn-ghost" data-wa="formulario_etapa1" href="https://wa.me/__NUM__?text=__MSGQ__" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
 </div>
 
 <div class="pf-passo" id="pf-pdvet" hidden>
@@ -294,12 +310,12 @@ FORM_BODY = r"""
   <p class="lede" id="t-fim">Enviamos para <strong id="v-email"></strong>. Se não encontrar na caixa de entrada, procure também nas pastas Spam e Promoções.</p>
   <p class="aviso" id="t-escalonar" hidden>Pelo volume informado, um consultor vai falar com você para ajustar a proposta.</p>
   <div class="empresa" id="pdvet-adicional" hidden><strong>Você também marcou o Sistema PDV (PDVet).</strong><p class="aviso">Para conhecer e contratar o sistema PDV, continue no formulário da PDVet.</p><div class="acoes"><a class="btn btn-ghost" id="l-pdvet-adicional" href="__PDVET__" rel="noopener">Continuar no site da PDVet</a></div></div>
-  <div class="acoes"><a class="btn btn-primary" data-wa="formulario_fim" href="https://wa.me/__NUM__" target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a></div>
+  <div class="acoes"><a class="btn btn-primary" data-wa="formulario_fim" href="https://wa.me/__NUM__?text=__MSGQ__" target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a></div>
 </div>
 
 </div></section>
 </main>
-""".replace('__NUM__', WHATSAPP_NUMERO).replace('__PDVET__', URL_PDVET)
+""".replace('__NUM__', WHATSAPP_NUMERO).replace('__MSGQ__', __import__('urllib.parse').parse.quote(WHATSAPP_MSG)).replace('__PDVET__', URL_PDVET)
 
 FORM_JS = r"""
 <script>

@@ -1,0 +1,171 @@
+/* Página inicial, linguagem visual "Operação" (SIT-05, Rodrigo, 13/12 16h40): extrato e cupom fiscal.
+   Papel claro, tinta quase preta, divisórias finas e pontilhadas; mono só em valores e rótulos técnicos; roxo só nas ações e na
+   numeração; verde só para sucesso. Sem degradê, sombra, card genérico, ícone decorativo ou painel inventado. Todas as cores aqui.
+   13/12 17h20: o site fica sempre claro, com fundo branco, mesmo com o aparelho no modo escuro (sem tema escuro). */
+:root{
+  --papel:#FFFFFF; --cupom:#F6F6F3; --tinta:#101010; /* 13/12 17h10: fundo branco; cupom e simulação no antigo papel */ --tinta-2:#5A5A55; --fio:#CFCEC7;
+  --roxo:#6D28D9; --roxo-ink:#5B21B6; --sobre-roxo:#FFFFFF; --sucesso:#15803D; --selo:#F1ECFB;
+  --sans:'Inter Tight',ui-sans-serif,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --gutter:clamp(16px,4vw,40px); --topo:64px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--topo) + 12px)}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--sans);margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:850;letter-spacing:-0.035em;line-height:1.02}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:800;letter-spacing:-0.025em;line-height:1.1;margin-bottom:1.3rem}
+h3{font-size:1.1rem;font-weight:700;letter-spacing:-0.01em}
+p{margin:0}
+a{color:var(--roxo)}
+[id]{scroll-margin-top:calc(var(--topo) + 12px)}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--mono);font-feature-settings:"tnum"}
+.lede{font-size:1.1rem;color:var(--tinta-2);max-width:60ch}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--roxo);outline-offset:3px}
+
+/* ações: um botão principal roxo retangular; WhatsApp como texto sublinhado na cor do texto */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;font-family:var(--sans);font-weight:700;font-size:1rem;min-height:48px;padding:.75rem 1.35rem;border-radius:3px;text-decoration:none;border:0;cursor:pointer}
+.btn-primary{background:var(--roxo);color:var(--sobre-roxo)}
+.btn-primary:hover{background:var(--roxo-ink)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;margin-top:1.8rem}
+.link-wa{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--tinta);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.link-wa svg{display:none}
+
+/* barra do topo */
+.top{position:sticky;top:0;z-index:20;background:var(--papel);border-bottom:1px solid var(--fio)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--topo)}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{display:block;height:30px;width:auto}
+.brand img.logo-dark,.slogan img.logo-dark{display:none}
+.menu{display:flex;gap:1.4rem;align-items:center}
+.menu a{color:var(--tinta-2);text-decoration:none;font-weight:500;font-size:.96rem;padding:.3rem 0}
+.menu a[aria-current="page"]{color:var(--tinta)}
+.menu a:hover{color:var(--tinta)}
+.menu .menu-cta{display:none}
+.nav-cta{color:var(--roxo);font-weight:700;text-decoration:none;white-space:nowrap}
+.nav-cta:hover{text-decoration:underline;text-underline-offset:4px}
+.menu-toggle{display:none;background:none;border:1px solid var(--fio);border-radius:3px;padding:.45rem .8rem;color:var(--tinta);font:600 .95rem var(--sans);min-height:40px}
+@media (max-width:900px){
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--papel);border-bottom:1px solid var(--fio);flex-direction:column;align-items:stretch;padding:.4rem var(--gutter) 1rem;gap:0}
+  .menu.open{display:flex}
+  .menu a{padding:.8rem 0;border-bottom:1px dotted var(--fio)}
+  .menu .menu-cta{display:flex;margin-top:.9rem;border-bottom:0;color:var(--sobre-roxo)}
+  .menu-toggle{display:inline-block}
+  .nav-cta{display:none}
+}
+
+/* seções separadas por filete sólido; listas por pontilhado */
+section{padding-block:clamp(2.4rem,6vw,4rem);border-top:1px solid var(--fio)}
+section.hero{border-top:0}
+.cab{display:grid;gap:.5rem;margin-bottom:1.6rem;max-width:760px}
+.cab h2{margin-bottom:0}
+.rotulo{font-family:var(--mono);font-size:.76rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
+
+/* 1. topo com o cupom */
+.hero{padding-block:clamp(1.6rem,5vw,3.6rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.6rem,5vw,3.6rem);align-items:center}
+.hero .lede{margin-top:1rem}
+.hero .publico{margin-top:.8rem;color:var(--tinta-2);font-size:.97rem}
+.cupom{background:var(--cupom);border:1px solid var(--fio);border-radius:2px;padding:1.1rem 1.15rem 1rem;font-family:var(--mono);font-size:.84rem;line-height:1.5;color:var(--tinta);max-width:380px;justify-self:end;width:100%}
+.cupom .l{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-bottom:1px dashed var(--fio)}
+.cupom .l:last-of-type{border-bottom:0}
+.cupom .l span:last-child{text-align:right;font-weight:600}
+.cupom .cab-cupom{display:flex;justify-content:space-between;padding-bottom:.55rem;border-bottom:1px dashed var(--fio);color:var(--tinta-2)}
+.cupom .ok{color:var(--sucesso);font-weight:700;letter-spacing:.04em}
+.cupom .nota{margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--fio);color:var(--tinta-2);font-size:.78rem}
+.cupom .barras{display:block;width:100%;height:34px;margin-top:.8rem;color:var(--tinta)}
+.legenda{display:block;margin-top:.5rem;font-family:var(--sans);font-size:.78rem;color:var(--tinta-2);max-width:380px;justify-self:end;width:100%}
+.hero-cupom{display:grid;justify-items:end}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.cupom,.legenda{justify-self:start}.hero-cupom{justify-items:start}}
+
+/* fluxo PDV → maquininha → recebível, em linha de extrato */
+.fluxo{list-style:none;margin:0 0 1.8rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--tinta)}
+.fluxo li{padding:.8rem 1rem .4rem 0;display:grid;gap:.15rem}
+.fluxo li+li{padding-left:1rem;border-left:1px dotted var(--fio)}
+.fluxo .rotulo{color:var(--roxo)}
+.fluxo b{font-weight:700}
+.fluxo small{color:var(--tinta-2);font-size:.92rem}
+@media (max-width:700px){.fluxo{grid-template-columns:1fr}.fluxo li+li{padding-left:0;border-left:0;border-top:1px dotted var(--fio)}}
+
+/* 2. pares numerados e faixa de números */
+.pares{margin:0;padding:0;list-style:none}
+.pares li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1.3fr);gap:.3rem 1.4rem;padding:1rem 0;border-bottom:1px dotted var(--fio)}
+.pares li:first-child{border-top:1px dotted var(--fio)}
+.pares .n{font-family:var(--mono);color:var(--roxo);font-weight:600}
+.pares b{font-weight:700}
+.pares span:last-child{color:var(--tinta-2)}
+@media (max-width:700px){.pares li{grid-template-columns:2.6rem minmax(0,1fr)}.pares span:last-child{grid-column:2}}
+.numeros{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--tinta)}
+.numeros li{padding:.9rem 1rem 0 0;color:var(--tinta-2);font-size:.95rem}
+.numeros li+li{padding-left:1rem;border-left:1px dotted var(--fio)}
+.numeros b{display:block;font-family:var(--mono);font-weight:600;font-size:1.45rem;color:var(--tinta);letter-spacing:-0.01em}
+@media (max-width:760px){.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}.numeros li:nth-child(3){padding-left:0;border-left:0}.numeros li{padding-bottom:.8rem}}
+
+/* 3. etapas em colunas com filete no topo */
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
+.passo{border-top:2px solid var(--tinta);padding-top:.9rem;display:grid;gap:.45rem;align-content:start}
+.passo .rotulo{color:var(--roxo)}
+.passo .prazo{font-family:var(--mono);font-size:.84rem;color:var(--tinta)}
+.passo p{color:var(--tinta-2)}
+.nota-homolog{margin-top:1.4rem;color:var(--tinta-2)}
+@media (max-width:860px){.passos{grid-template-columns:1fr}}
+
+/* 4. mini simulação: formulário com borda fina e resultado em extrato */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem;align-items:start}
+.sim form{display:grid;gap:.95rem}
+.sim label{display:grid;gap:.35rem;font-weight:600}
+.sim input{font:inherit;font-family:var(--mono);font-weight:500;min-height:48px;padding:.6rem .75rem;border:1px solid var(--fio);border-radius:2px;background:var(--cupom);color:var(--tinta)}
+.sim input:focus{border-color:var(--roxo);outline:none}
+.extrato{background:var(--cupom);border:1px solid var(--fio);border-radius:2px;padding:1rem 1.1rem;font-family:var(--mono);font-size:.86rem}
+.extrato .l{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dashed var(--fio)}
+.extrato .l span:last-child{text-align:right}
+.extrato .res{display:grid;gap:.3rem;padding:.8rem 0 .3rem;font-family:var(--sans)}
+.extrato .res .valor{display:block;font-family:var(--mono);font-size:1.7rem;font-weight:600}
+.extrato .res .msg{font-weight:600}
+.extrato .res .vazio{color:var(--tinta-2);font-weight:500}
+.extrato small{display:block;margin-top:.5rem;font-family:var(--sans);color:var(--tinta-2);font-size:.86rem}
+.extrato .mais{display:inline-block;margin-top:.8rem;font-family:var(--sans);font-weight:700}
+@media (max-width:760px){.sim{grid-template-columns:1fr}}
+
+/* 5. segmentos e catálogo em linhas pontilhadas */
+.segmentos,.catalogo{list-style:none;margin:0 0 2rem;padding:0}
+.segmentos li,.catalogo li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1.3fr);gap:.3rem 1.4rem;padding:.95rem 0;border-bottom:1px dotted var(--fio);align-items:baseline}
+.segmentos li:first-child,.catalogo li:first-child{border-top:1px dotted var(--fio)}
+.segmentos .n,.catalogo .n{font-family:var(--mono);color:var(--roxo);font-weight:600}
+.segmentos span:last-child,.catalogo .txt{color:var(--tinta-2)}
+.catalogo .txt a{font-weight:600;white-space:nowrap}
+@media (max-width:700px){.segmentos li,.catalogo li{grid-template-columns:2.6rem minmax(0,1fr)}.segmentos span:last-child,.catalogo .txt{grid-column:2}}
+h3.sub{font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2);margin:2.2rem 0 .8rem}
+.soft-texto{max-width:760px}
+.soft-texto .selo{display:inline-block;background:var(--selo);color:var(--roxo);font-weight:700;font-size:.78rem;border-radius:2px;padding:.2rem .55rem;margin-bottom:.5rem}
+.soft-texto .tag{color:var(--tinta-2);font-size:.92rem}
+.soft-texto h3{font-size:1.35rem;margin:.2rem 0 .5rem}
+.soft-texto p{color:var(--tinta-2)}
+.soft-texto ul{margin:.8rem 0 1rem;padding-left:1.1rem;display:grid;gap:.3rem;color:var(--tinta-2)}
+
+/* 6. FAQ com divisórias pontilhadas */
+.faq{max-width:860px;border-top:1px dotted var(--fio)}
+.faq details{border-bottom:1px dotted var(--fio)}
+.faq summary{cursor:pointer;font-weight:700;padding:1rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--roxo);font-weight:600}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--tinta-2);padding-bottom:1rem}
+
+/* contato */
+.final{display:grid;gap:.8rem}
+.final p{color:var(--tinta-2);max-width:60ch}
+
+/* rodapé */
+footer{border-top:1px solid var(--fio);padding-block:2.2rem;color:var(--tinta-2);font-size:.92rem}
+footer .wrap{display:grid;gap:1.1rem}
+footer .slogan img{display:block;height:auto;width:min(100%,320px)}
+footer .cols,footer .contato{display:flex;flex-wrap:wrap;gap:.8rem 2rem}
+footer a{color:var(--tinta-2);text-decoration:none}
+footer a:hover{color:var(--tinta);text-decoration:underline}
+footer .legal a{text-decoration:underline}
+
+/* faixa de cookies mais baixa no celular, com o Recusar visível */
+@media (max-width:520px){body .cookie-faixa{padding:.55rem 12px calc(.55rem + env(safe-area-inset-bottom,0px));font-size:.82rem;line-height:1.35}
+ body .cookie-faixa .cf-in{gap:.45rem .8rem}body .cookie-faixa button{min-height:40px;padding:.45rem .9rem;font-size:.88rem}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
