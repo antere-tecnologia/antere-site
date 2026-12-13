@@ -657,13 +657,23 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     }
     assert.ok(!/(mais de|\+)\s*\d+\s*(estabelecimentos|clientes)/i.test(h), 'sem volume de clientes');
     assert.ok(h.includes('<span class="selo">Novo na Antere</span>') && h.includes('href="https://pdvet.com.br/"') && h.includes('Revenda e implantação Antere.'), 'PDVet (pontos 1 a 3)');
-    assert.deepStrictEqual([...h.matchAll(/data-pendente="([^"]+)"/g)].map(m => m[1]), ['topo-subtitulo', 'problema-ganho', 'para-quem', 'quem-somos-termo'], 'textos a aprovar marcados (13/12)');
+    assert.deepStrictEqual([...h.matchAll(/data-pendente="([^"]+)"/g)].map(m => m[1]), [], 'sem selos internos na versão a publicar (13/12)');
+    for (const x of ['Integre os pagamentos ao seu sistema de vendas e tenha mais controle do caixa. A Antere ajuda a escolher e implantar TEF, maquininha, Pix e link de pagamento, com suporte para sua operação.',
+      '<dt>Valor digitado duas vezes?</dt><dd>Com o TEF integrado, o valor da venda vai do caixa à maquininha, sem redigitar.</dd>',
+      '<dt>Difícil saber o que já caiu?</dt><dd>Confira as vendas e os recebíveis por adquirente, sem cruzar tudo à mão.</dd>',
+      '<dt>Não sabe se paga caro?</dt><dd>Compare as taxas e os prazos de recebimento atuais com as condições da proposta do C6 Pay.</dd>',
+      '<b>Lojas e restaurantes</b><span>Envie direto do caixa para o terminal o valor da venda.</span>',
+      '<b>Quem vende a distância</b><span>Envie um link de pagamento por WhatsApp, e-mail ou redes sociais.</span>']) assert.ok(h.includes(x), 'texto de 13/12: ' + x.slice(0, 40));
+    assert.ok(h.includes('<b>Pet shops e clínicas veterinárias</b><span>Conheça o <a href="#pdvet">PDVet</a> para organizar caixa, agenda e cobranças.</span>'));
+    assert.ok(!/class="eyebrow"|terminais (e caixas )?ilimitados|caixas ilimitados/.test(h.replace(/<style>[\s\S]*?<\/style>/, '')), 'sem sobrancelhas e sem terminais ilimitados');
+    const ordem = ['class="hero"', 'id="ganhos"', 'id="como-funciona"', 'id="simulacao"', 'id="solucoes"', 'id="quem-somos"', 'id="perguntas"', 'id="contato"'].map(x => h.indexOf(x));
+    assert.ok(ordem.every((x, i) => x > 0 && (i === 0 || x > ordem[i - 1])), 'ordem nova da página: ' + ordem);
     assert.ok(!h.includes('id="wa-float"'), 'sem bolha flutuante do WhatsApp');
     assert.ok(!/acaba o erro|em instantes/i.test(h), 'frases retiradas (13/12, 15h50)');
-    for (const n of ['<b>0</b><span>redigitação de valor</span>', '<b>minutos</b>', '<b>&lt; 2 min</b>', '<b>até 10</b><span>dias úteis para a ativação</span>']) assert.ok(h.includes(n), 'número ' + n);
+    for (const n of ['<li><b>0</b> redigitação de valor</li>', '<b>minutos</b> na conciliação', '<b>&lt; 2 min</b> para o diagnóstico', '<li><b>até 10</b> dias úteis para a ativação</li>']) assert.ok(h.includes(n), 'número ' + n);
     for (const f of ['Venda no PDV', 'Valor na maquininha', 'Conferência do recebível']) assert.ok(h.includes('<b>' + f + '</b>'), 'diagrama ' + f);
     const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8').match(/— Antere \(([^)]+)\)/)[1];
-    assert.ok(h.includes('A Antere é uma marca de ' + pol + '.'), 'Quem somos com o nome da política');
+    assert.ok(h.includes('A Antere é uma marca de ' + pol + '. <a href="sobre.html">Conheça a Antere</a> · <a href="https://legal.antere.com.br/termos.html">Termos de uso</a>'), 'Quem somos com o nome da política e os Termos de uso');
     assert.ok(h.includes('<summary>Tem mensalidade?</summary><p>Sim. A mensalidade varia conforme o número de caixas e os produtos que você escolher. O valor exato vem na sua proposta, sem compromisso.</p>'), 'mensalidade (Rodrigo, 13/12)');
     assert.ok(fs.readFileSync(path.join(PUB, 'site-config.js'), 'utf8').includes("if(/^(www\\.)?antere\\.com\\.br$/.test(window.location.hostname))return;"), 'prévia: formulários desligados fora do site oficial, em todas as páginas');
     assert.ok(fs.readFileSync(path.join(PUB, '_headers'), 'utf8').includes('https://:branch.antere-site.pages.dev/*\n  X-Robots-Tag: noindex'), 'prévia com noindex');

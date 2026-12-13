@@ -35,13 +35,13 @@ gtag('js',new Date());gtag('config','AW-18479570694');
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#12131A; --bg-2:#171922; --surface:#1C1E2A; --line:#2C2F3E; --ink:#F1EFEA; --ink-2:#C9CBD4; --ink-3:#A2A6B3;
   --accent:#8A85F3; --accent-ink:#B3B0F7; --accent-tint:#25264D; --on-accent:#0F1020;
-  --petroleo:#4FC2AE; --ambar:#E8A35C; --ambar-tint:#3A2A14; --wa:#1A9452; --wa-ink:#147A43; --pend:#4A3B0B; --pend-ink:#FFE7A3;
+  --petroleo:#4FC2AE; --ambar:#E8A35C; --ambar-tint:#3A2A14; --wa:#4ACB86; --wa-ink:#3BB574; --pend:#4A3B0B; --pend-ink:#FFE7A3;
   --sombra:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --bg:#12131A; --bg-2:#171922; --surface:#1C1E2A; --line:#2C2F3E; --ink:#F1EFEA; --ink-2:#C9CBD4; --ink-3:#A2A6B3;
   --accent:#8A85F3; --accent-ink:#B3B0F7; --accent-tint:#25264D; --on-accent:#0F1020;
-  --petroleo:#4FC2AE; --ambar:#E8A35C; --ambar-tint:#3A2A14; --wa:#1A9452; --wa-ink:#147A43; --pend:#4A3B0B; --pend-ink:#FFE7A3;
+  --petroleo:#4FC2AE; --ambar:#E8A35C; --ambar-tint:#3A2A14; --wa:#4ACB86; --wa-ink:#3BB574; --pend:#4A3B0B; --pend-ink:#FFE7A3;
   --sombra:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -207,6 +207,40 @@ footer a:hover{text-decoration:underline}
 footer .legal a{text-decoration:underline}
 
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* Ajustes de 13/12 (prompt único): menos cara de template — linhas com filetes em vez de grades de cards, sem sobrancelhas. */
+section h2{margin-bottom:1.4rem}
+.cab h2{margin-bottom:0}
+.pares{margin:0;border-top:1px solid var(--line)}
+.pares>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:.4rem 2rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.pares dt{font-family:var(--font-display);font-weight:600;font-size:1.08rem}
+.pares dd{margin:0;color:var(--ink-2)}
+@media (max-width:700px){.pares>div{grid-template-columns:1fr}}
+.numeros{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;color:var(--ink-2)}
+.numeros b{font-family:var(--font-display);color:var(--accent);font-size:1.25rem;margin-right:.25rem}
+.passos{gap:0;border-top:1px solid var(--line)}
+.passo{background:none;border:0;border-radius:0;padding:1.1rem 1.2rem 1.1rem 0;border-bottom:1px solid var(--line)}
+@media (min-width:861px){.passo+.passo{border-left:1px solid var(--line);padding-left:1.2rem}}
+.segmentos{list-style:none;margin:0 0 2rem;padding:0;border-top:1px solid var(--line)}
+.segmentos li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:.3rem 2rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.segmentos b{font-family:var(--font-display);font-weight:600}
+.segmentos span{color:var(--ink-2)}
+@media (max-width:700px){.segmentos li{grid-template-columns:1fr}}
+h3.sub{font-size:1.2rem;margin:2rem 0 .9rem}
+.soft-texto{max-width:760px}
+.soft-texto .selo{display:inline-block;background:var(--ambar-tint);color:var(--ambar);font-family:var(--font-display);font-weight:600;font-size:.78rem;border-radius:999px;padding:.2rem .65rem;margin-bottom:.5rem}
+.soft-texto .tag{color:var(--ink-3);font-size:.92rem}
+.soft-texto h3{font-size:1.35rem;margin:.2rem 0 .5rem}
+.soft-texto p{color:var(--ink-2)}
+.soft-texto ul{margin:.8rem 0 1rem;padding-left:1.1rem;display:grid;gap:.3rem;color:var(--ink-2)}
+.hero-arte{background:none;border:0;padding:0;min-height:0}
+.fluxo{padding:0;gap:1.6rem}
+.fluxo li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
+.fluxo li:not(:last-child)::after{left:37px;top:100%;height:1.6rem}
+.hero .ilustrativo{position:static;display:inline-block;margin-top:.6rem}
+/* faixa de cookies mais baixa no celular, com o Recusar visível */
+@media (max-width:520px){body .cookie-faixa{padding:.55rem 12px calc(.55rem + env(safe-area-inset-bottom,0px));font-size:.82rem;line-height:1.35}
+ body .cookie-faixa .cf-in{gap:.45rem .8rem}body .cookie-faixa button{min-height:40px;padding:.45rem .9rem;font-size:.88rem}}
 </style>
 </head>
 <body>
@@ -220,12 +254,11 @@ footer .legal a{text-decoration:underline}
 
 <main>
 
-<!-- 1. Topo (pontos 5 e 13). Subtítulo novo, a aprovar. -->
+<!-- 1. Topo: slogan, subtítulo de 13/12 (1.1), uma ação principal e a cena PDV → maquininha → recebível (ilustrativa). -->
 <section class="hero"><div class="wrap">
   <div>
-    <span class="eyebrow">Consultoria de automação comercial</span>
     <h1>Automação comercial, do caixa ao pagamento.</h1>
-    <p class="lede"><em class="aprovar" data-pendente="topo-subtitulo">Texto a aprovar</em> TEF, maquininha, Pix e link de pagamento integrados ao seu sistema de vendas, com implantação e suporte de ponta a ponta.</p>
+    <p class="lede">Integre os pagamentos ao seu sistema de vendas e tenha mais controle do caixa. A Antere ajuda a escolher e implantar TEF, maquininha, Pix e link de pagamento, com suporte para sua operação.</p>
     <p class="publico">Para varejo, restaurantes, pet shops e clínicas veterinárias.</p>
     <div class="ctas"><a class="btn btn-primary" href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional" data-local="topo">Receber proposta</a><a class="link-wa" data-wa="inicio_topo" href="https://wa.me/5511955032670?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Antere" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.3.1.3.3.3.5 0 .5-.2 1.1-.7 1.4-.6.4-1.4.5-2.3.2-1.9-.6-3.6-2-4.6-3.8-.6-1-.8-2.4-.3-3.6z" fill="currentColor"/></svg><span>Falar no WhatsApp</span></a></div>
   </div>
@@ -239,87 +272,36 @@ footer .legal a{text-decoration:underline}
   </div>
 </div></section>
 
-<!-- 2. Prova rápida (ponto 9: só números de processo; ponto 10: sem depoimento no lançamento). -->
-<section class="alt" id="numeros"><div class="wrap">
-  <div class="cab"><span class="eyebrow">O que muda no seu dia a dia</span><h2>Menos erro de caixa, conciliação em minutos</h2></div>
-  <div class="prova">
-    <div class="num"><b>0</b><span>redigitação de valor</span><p>Com TEF integrado ao sistema de vendas, o valor vai direto para a maquininha.</p></div>
-    <div class="num"><b>minutos</b><span>na conciliação, em vez de horas</span><p>Cada venda já nasce casada com o recebível. Você confere, não reconstrói.</p></div>
-    <div class="num"><b>&lt; 2 min</b><span>para o diagnóstico</span><p>Um formulário curto, sem reunião de descoberta.</p></div>
-    <div class="num"><b>até 10</b><span>dias úteis para a ativação</span><p>Aceite eletrônico, cadastro nas adquirentes e ativação no seu PDV.</p></div>
-  </div>
+<!-- 2. Exemplo real e ganhos: problema de um lado, ganho do outro (1.2), e os quatro números de processo (ponto 9). -->
+<section class="alt" id="ganhos"><div class="wrap">
+  <h2>O que muda no caixa</h2>
+  <dl class="pares">
+    <div><dt>Valor digitado duas vezes?</dt><dd>Com o TEF integrado, o valor da venda vai do caixa à maquininha, sem redigitar.</dd></div>
+    <div><dt>Difícil saber o que já caiu?</dt><dd>Confira as vendas e os recebíveis por adquirente, sem cruzar tudo à mão.</dd></div>
+    <div><dt>Não sabe se paga caro?</dt><dd>Compare as taxas e os prazos de recebimento atuais com as condições da proposta do C6 Pay.</dd></div>
+  </dl>
+  <ul class="numeros" id="numeros">
+    <li><b>0</b> redigitação de valor</li>
+    <li><b>minutos</b> na conciliação, em vez de horas</li>
+    <li><b>&lt; 2 min</b> para o diagnóstico</li>
+    <li><b>até 10</b> dias úteis para a ativação</li>
+  </ul>
 </div></section>
 
-<!-- 3. Problema e ganho. Texto novo, a aprovar. -->
-<section id="ganhos"><div class="wrap">
-  <div class="cab"><span class="eyebrow">Problema e solução</span><h2>O que trava o caixa e como resolvemos</h2><em class="aprovar" data-pendente="problema-ganho">Texto a aprovar</em></div>
-  <div class="tres">
-    <div class="bloco"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span class="dor">Erro no fechamento</span><h3>O valor vai direto para a maquininha</h3><p>Com o TEF integrado ao sistema de vendas, ninguém redigita valor no fechamento do caixa.</p></div>
-    <div class="bloco"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="dor">Conciliação lenta</span><h3>Conciliação em minutos</h3><p>Cada venda já nasce casada com o recebível, com a agenda de recebíveis por adquirente. Você confere, não reconstrói.</p></div>
-    <div class="bloco"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span class="dor">Taxa alta</span><h3>Compare antes de decidir</h3><p>Veja quanto você paga hoje e quanto pagaria com as taxas do C6 Pay. A proposta traz as condições para a sua operação.</p></div>
+<!-- 3. Como a Antere implanta, em 3 passos (prazos e homologação do site atual). -->
+<section id="como-funciona"><div class="wrap">
+  <h2>Como a Antere implanta</h2>
+  <div class="passos">
+    <div class="passo"><span class="n">1</span><h3>Diagnóstico</h3><span class="prazo">menos de 2 minutos</span><p>Você conta como é a operação: caixas, canais de venda e soluções de interesse. Um formulário curto, sem reunião de descoberta.</p></div>
+    <div class="passo"><span class="n">2</span><h3>Proposta</h3><p>A proposta chega no seu e-mail com as condições para a sua operação, sem esperar retorno de vendedor.</p></div>
+    <div class="passo"><span class="n">3</span><h3>Ativação</h3><span class="prazo">até 10 dias úteis</span><p>Aceite eletrônico, dados de implantação, cadastro nas adquirentes e ativação no seu PDV, com acompanhamento em cada passo.</p></div>
   </div>
+  <p class="nota-homolog">Compatível com os principais sistemas de PDV do mercado. Se o seu ainda não estiver homologado, a homologação faz parte da implantação. <a href="como-funciona.html">Ver o passo a passo completo</a></p>
 </div></section>
 
-<!-- 4. Para quem é (ponto 5). Texto novo, curto. -->
-<section class="alt" id="para-quem"><div class="wrap">
-  <div class="cab"><span class="eyebrow">Para quem é</span><h2>Feito para quem vende no balcão e fora dele</h2><em class="aprovar" data-pendente="para-quem">Texto a aprovar</em></div>
-  <div class="tres">
-    <div class="bloco"><h3>Varejo e restaurantes</h3><p>TEF PayGo integrado ao PDV: débito, crédito, voucher e Pix no mesmo terminal, com caixas ilimitados.</p></div>
-    <div class="bloco"><h3>Pet shops e clínicas veterinárias</h3><p>Sistema de gestão com caixa, agenda de serviços e cobrança recorrente em um tablet, integrado ao TEF.</p></div>
-    <div class="bloco"><h3>Quem vende por link</h3><p>Link de pagamento por WhatsApp, e-mail e redes sociais, com cartão, Pix e boleto.</p></div>
-  </div>
-</div></section>
-
-<!-- 5. Software de gestão (pontos 1, 2, 3 e 16): cards repetíveis; hoje um, o PDVet, parceiro com revenda e implantação Antere. -->
-<section id="software"><div class="wrap">
-  <div class="cab"><span class="eyebrow">Software de gestão</span><h2>Sistemas de gestão que já conversam com o pagamento</h2></div>
-  <div class="softwares">
-    <article class="soft" id="pdvet">
-      <div>
-        <span class="selo">Novo na Antere</span>
-        <p class="tag">Sistema de gestão · Pet shops, clínicas veterinárias e varejo</p>
-        <h3>PDVet</h3>
-        <p>Caixa, agenda e cobrança recorrente em um tablet. Nasceu para pet shops e atende clínicas veterinárias e outros comércios de balcão. Revenda e implantação Antere.</p>
-        <ul>
-          <li>Venda offline: fecha sem internet e sincroniza sozinha</li>
-          <li>Caixa com fechamento cego e auditoria de tudo</li>
-          <li>Agenda de serviços por profissional (banho e tosa, consultas), com histórico do cliente e do pet</li>
-          <li>Lembretes automáticos e cobrança recorrente (assinaturas e pacotes)</li>
-          <li>NFC-e, integração com TEF e várias unidades na mesma conta</li>
-        </ul>
-        <div class="ctas"><a class="btn btn-primary" href="https://pdvet.com.br/" target="_blank" rel="noopener" data-ev="pdvet">Conhecer o PDVet</a></div>
-      </div>
-      <div class="arte" aria-hidden="true">
-        <svg viewBox="0 0 360 240" role="presentation">
-          <rect x="10" y="10" width="340" height="220" rx="22" fill="var(--surface)" stroke="var(--line)" stroke-width="3"/>
-          <rect x="30" y="30" width="300" height="180" rx="10" fill="var(--bg)"/>
-          <rect x="44" y="44" width="90" height="152" rx="8" fill="var(--accent-tint)"/>
-          <g fill="var(--accent)"><rect x="54" y="58" width="60" height="9" rx="4"/></g>
-          <g fill="var(--line)"><rect x="54" y="80" width="70" height="8" rx="4"/><rect x="54" y="98" width="62" height="8" rx="4"/><rect x="54" y="116" width="68" height="8" rx="4"/></g>
-          <g fill="var(--line)"><rect x="148" y="44" width="168" height="40" rx="8"/><rect x="148" y="94" width="80" height="102" rx="8"/><rect x="236" y="94" width="80" height="102" rx="8"/></g>
-          <rect x="248" y="170" width="56" height="16" rx="8" fill="var(--accent)"/>
-        </svg>
-        <span class="ilustrativo">Imagem ilustrativa</span>
-      </div>
-    </article>
-  </div>
-</div></section>
-
-<!-- 6. Pagamentos (ponto 8 para o Pix). Resumo das fichas de /solucoes. -->
-<section class="alt" id="produtos"><div class="wrap">
-  <div class="cab"><span class="eyebrow">Pagamentos</span><h2>Meios de pagamento, conta e adquirência</h2></div>
-  <div class="linhas">
-    <div class="linha" id="tef-paygo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 14h.01M12 14h.01M15 14h.01M9 17h.01M12 17h.01M15 17h.01"/></svg></span><div><h3>TEF PayGo</h3><p>Captura TEF integrada ao PDV, multiadquirente e multibandeira, com terminais e caixas ilimitados.</p></div><a class="det" href="solucoes.html#tef-paygo">Ver detalhes →</a></div>
-    <div class="linha" id="pix"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg></span><div><h3>Pix</h3><p>Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p></div><a class="det" href="solucoes.html#c6-bank">Ver detalhes →</a></div>
-    <div class="linha" id="gateway"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><h3>Link de pagamento</h3><p>Link por WhatsApp, e-mail e redes sociais e checkout para loja virtual, com cartão, Pix e boleto.</p></div><a class="det" href="solucoes.html#gateway">Ver detalhes →</a></div>
-    <div class="linha" id="c6-pay"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><h3>C6 Pay</h3><p>Cartão, voucher, aproximação e link, com PINPad integrado ao TEF PayGo e recebíveis direto na conta C6 Bank.</p></div><a class="det" href="solucoes.html#c6-pay">Ver detalhes →</a></div>
-    <div class="linha" id="c6-bank"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18"/></svg></span><div><h3>Conta C6 Bank</h3><p>Conta empresarial com Pix e boletos e agenda de recebíveis na própria conta.</p></div><a class="det" href="solucoes.html#c6-bank">Ver detalhes →</a></div>
-  </div>
-</div></section>
-
-<!-- 7. Calculadora: mini simulação (ponto 15), a mesma conta e a mesma tabela de /calculadora. Nada é enviado. -->
-<section id="simulacao"><div class="wrap">
-  <div class="cab"><span class="eyebrow">Calculadora</span><h2>Quanto você economizaria no crédito?</h2><p class="lede">Uma estimativa rápida com dois números. É só uma simulação: nada é enviado.</p></div>
+<!-- 4. Mini simulação (ponto 15): a mesma tabela e conta de /calculadora, premissa visível. Nada é enviado. -->
+<section class="alt" id="simulacao"><div class="wrap">
+  <div class="cab"><h2>Quanto você economizaria no crédito?</h2><p class="lede">Uma estimativa rápida com dois números. É só uma simulação: nada é enviado.</p></div>
   <div class="sim">
     <form id="sim-form" onsubmit="event.preventDefault()">
       <label for="sim-fat">Quanto você vende no crédito à vista por mês<input id="sim-fat" type="text" inputmode="numeric" placeholder="R$ 20.000" autocomplete="off"></label>
@@ -335,20 +317,47 @@ footer .legal a{text-decoration:underline}
   </div>
 </div></section>
 
-<!-- 8. Como funciona: prazos e frase da homologação do site atual. -->
-<section class="alt" id="como-funciona"><div class="wrap">
-  <div class="cab"><span class="eyebrow">Como funciona</span><h2>Da primeira conversa ao pagamento ativo no caixa</h2></div>
-  <div class="passos">
-    <div class="passo"><span class="n">1</span><h3>Diagnóstico</h3><span class="prazo">menos de 2 minutos</span><p>Você conta como é a operação: caixas, canais de venda e soluções de interesse. Um formulário curto, sem reunião de descoberta.</p></div>
-    <div class="passo"><span class="n">2</span><h3>Proposta</h3><p>A proposta chega no seu e-mail com as condições para a sua operação, sem esperar retorno de vendedor.</p></div>
-    <div class="passo"><span class="n">3</span><h3>Ativação</h3><span class="prazo">até 10 dias úteis</span><p>Aceite eletrônico, dados de implantação, cadastro nas adquirentes e ativação no seu PDV, com acompanhamento em cada passo.</p></div>
+<!-- 5. Soluções e segmentos: para quem é (1.3), pagamentos (Pix pela regra de 13/12) e software de gestão (PDVet em texto). -->
+<section id="solucoes"><div class="wrap">
+  <h2>Soluções para cada operação</h2>
+  <ul class="segmentos" id="para-quem">
+    <li><b>Lojas e restaurantes</b><span>Envie direto do caixa para o terminal o valor da venda.</span></li>
+    <li><b>Pet shops e clínicas veterinárias</b><span>Conheça o <a href="#pdvet">PDVet</a> para organizar caixa, agenda e cobranças.</span></li>
+    <li><b>Quem vende a distância</b><span>Envie um link de pagamento por WhatsApp, e-mail ou redes sociais.</span></li>
+  </ul>
+  <h3 class="sub" id="produtos">Pagamentos</h3>
+  <div class="linhas">
+    <div class="linha" id="tef-paygo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 14h.01M12 14h.01M15 14h.01M9 17h.01M12 17h.01M15 17h.01"/></svg></span><div><h3>TEF PayGo</h3><p>Captura TEF integrada ao PDV, multiadquirente e multibandeira.</p></div><a class="det" href="solucoes.html#tef-paygo">Ver detalhes →</a></div>
+    <div class="linha" id="pix"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l4 4-4 4-4-4zM12 14l4 4-4 4-4-4zM2 12l4-4 4 4-4 4zM14 12l4-4 4 4-4 4z"/></svg></span><div><h3>Pix</h3><p>Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p></div><a class="det" href="solucoes.html#c6-bank">Ver detalhes →</a></div>
+    <div class="linha" id="gateway"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><h3>Link de pagamento</h3><p>Link por WhatsApp, e-mail e redes sociais e checkout para loja virtual, com cartão, Pix e boleto.</p></div><a class="det" href="solucoes.html#gateway">Ver detalhes →</a></div>
+    <div class="linha" id="c6-pay"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><h3>C6 Pay</h3><p>Cartão, voucher, aproximação e link, com PINPad integrado ao TEF PayGo e recebíveis direto na conta C6 Bank.</p></div><a class="det" href="solucoes.html#c6-pay">Ver detalhes →</a></div>
+    <div class="linha" id="c6-bank"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18"/></svg></span><div><h3>Conta C6 Bank</h3><p>Conta empresarial com Pix e boletos e agenda de recebíveis na própria conta.</p></div><a class="det" href="solucoes.html#c6-bank">Ver detalhes →</a></div>
   </div>
-  <p class="nota-homolog">Compatível com os principais sistemas de PDV do mercado. Se o seu ainda não estiver homologado, a homologação faz parte da implantação. <a href="como-funciona.html">Ver o passo a passo completo</a></p>
+  <h3 class="sub">Software de gestão</h3>
+  <div class="soft-texto" id="pdvet">
+    <span class="selo">Novo na Antere</span>
+    <p class="tag">Sistema de gestão · Pet shops, clínicas veterinárias e varejo</p>
+        <h3>PDVet</h3>
+        <p>Caixa, agenda e cobrança recorrente em um tablet. Nasceu para pet shops e atende clínicas veterinárias e outros comércios de balcão. Revenda e implantação Antere.</p>
+        <ul>
+          <li>Venda offline: fecha sem internet e sincroniza sozinha</li>
+          <li>Caixa com fechamento cego e auditoria de tudo</li>
+          <li>Agenda de serviços por profissional (banho e tosa, consultas), com histórico do cliente e do pet</li>
+          <li>Lembretes automáticos e cobrança recorrente (assinaturas e pacotes)</li>
+          <li>NFC-e, integração com TEF e várias unidades na mesma conta</li>
+        </ul>
+    <p><a href="https://pdvet.com.br/" target="_blank" rel="noopener" data-ev="pdvet">Conhecer o PDVet →</a></p>
+  </div>
 </div></section>
 
-<!-- 10. FAQ (pontos 6, 7 e 8): só texto com fonte; sem valores. A seção 9 (depoimentos) entra quando houver autorização. -->
+<!-- 6. Quem implanta (1.4: nome copiado da política publicada; termo do contrato com PayGo e C6 pendente do Rodrigo), FAQ e contato. -->
+<section class="alt" id="quem-somos"><div class="wrap">
+  <h2>Quem implanta</h2>
+  <p class="lede">A Antere é uma marca de F de Carvalho Spahn Consultoria em Tecnologia da Informação Ltda. <a href="sobre.html">Conheça a Antere</a> · <a href="https://legal.antere.com.br/termos.html">Termos de uso</a></p>
+</div></section>
+
 <section id="perguntas"><div class="wrap">
-  <div class="cab"><span class="eyebrow">Perguntas frequentes</span><h2>O que perguntam antes de contratar</h2></div>
+  <h2>Perguntas frequentes</h2>
   <div class="faq">
     <details><summary>Tem taxa de implantação?</summary><p>A taxa de implantação é isenta para quem movimenta R$ 10 mil por mês em C6 Pay ou Pix, e a isenção não depende de conta PJ no C6. Quem contrata só o link de pagamento não paga implantação, apenas a franquia do gateway. Os valores para a sua operação vêm na proposta.</p></details>
     <details><summary>Tem mensalidade?</summary><p>Sim. A mensalidade varia conforme o número de caixas e os produtos que você escolher. O valor exato vem na sua proposta, sem compromisso.</p></details>
@@ -360,14 +369,7 @@ footer .legal a{text-decoration:underline}
   </div>
 </div></section>
 
-<!-- Quem somos (1.4): nome da empresa copiado da política de privacidade publicada; termo do contrato com PayGo e C6 pendente do Rodrigo. -->
-<section class="alt" id="quem-somos"><div class="wrap">
-  <div class="cab"><span class="eyebrow">Quem somos</span><h2>Antere</h2></div>
-  <p class="lede">A Antere é uma marca de F de Carvalho Spahn Consultoria em Tecnologia da Informação Ltda. <em class="aprovar" data-pendente="quem-somos-termo">Termo do contrato com PayGo e C6 a confirmar</em> <a href="sobre.html">Conheça a Antere</a></p>
-</div></section>
-
-<!-- 11. Chamada final (ponto 14): botão para o formulário de proposta atual. -->
-<section><div class="wrap">
+<section id="contato"><div class="wrap">
   <div class="final">
     <h2>Vamos simplificar sua operação de pagamentos?</h2>
     <p>Conte como é o seu negócio e receba uma proposta com as condições para a sua operação.</p>
