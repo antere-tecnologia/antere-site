@@ -535,3 +535,10 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     #2 e #4 (seg 14/12) e rodar o teste; conferência em 390 e 1280 px; publicação qui 17/12 21h47 e conferência no ar.
   - Depois: `/solucoes` e `/calculadora` (sex 18 e ter 22/12, publicação ter 05/01 21h47), botões com o texto novo nas outras páginas
     (ponto 13), MKT-08 (04, 08 e 11/01), troca da tag do Google Ads (MKT-21), Netlify (seg 21/12), branch `site-no-ar-f1e7879` (~16/12).
+- **Dom 13/12, ~15h25, Rodrigo:** prévia ligada no Cloudflare só para o branch `claude/redesenho-inicio` (Custom branches; produção na `main`).
+  Push no branch (`3344f01`, `_src/inicio/LEIA.md` de como a página é montada) para gerar o deploy de prévia; build em andamento às 15h26.
+  Endereço esperado: https://claude-redesenho-inicio.antere-site.pages.dev/ (conferência única marcada para ~15h32).
+  - Link da bio do Instagram: o Rodrigo troca para `https://www.antere.com.br/proposta.html` com os mesmos UTM; a conferência da origem
+    Instagram no RD fica com a Operação.
+  - **Para janeiro (TEC-75):** correção definitiva do caminho perdido na raiz sem `www` (`antere.com.br/<caminho>` → 404), junto com a ida
+    do DNS para o Cloudflare: regra de redirecionamento `antere.com.br/*` → `https://www.antere.com.br/${1}` (301), levando o caminho e os UTM.
