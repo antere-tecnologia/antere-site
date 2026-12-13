@@ -365,7 +365,7 @@ HOME = f"""
     <div class="card"><span class="k">min</span><h3>em vez de horas na conciliação</h3><p>Cada venda já nasce casada com o recebível. Você confere, não reconstrói.</p></div>
     <div class="card"><span class="k">1</span><h3>ecossistema para vender e receber</h3><p>PIX, cartão, link de pagamento e conta digital conectados ao mesmo caixa, com um único parceiro acompanhando.</p></div>
   </div>
-  <div class="callout" style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between"><div><b>Quanto sua empresa pode economizar?</b><span style="display:block">Compare o que paga hoje em débito, crédito e parcelado com as taxas do C6 Pay, e veja quanto economiza com o Pix grátis.</span></div><a class="btn btn-primary" href="calculadora.html">Simule sua economia</a></div>
+  <div class="callout" style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between"><div><b>Quanto sua empresa pode economizar?</b><span style="display:block">Compare o que paga hoje em débito, crédito e parcelado com as taxas do C6 Pay, e veja quanto economiza com o Pix grátis no C6 Bank.</span></div><a class="btn btn-primary" href="calculadora.html">Simule sua economia</a></div>
 </div></section>
 
 <section class="journey-wrap"><div class="wrap">
@@ -585,7 +585,7 @@ CALC = f"""
   <div class="section-head">
     <span class="eyebrow">Calculadora de economia</span>
     <h1>Quanto sua empresa pode economizar?</h1>
-    <p class="lede">Compare o que você paga hoje com as taxas do C6 Pay e Pix grátis e ilimitado, sem condição. É só uma simulação: nada é enviado.</p>
+    <p class="lede">Compare o que você paga hoje com as taxas do C6 Pay e o Pix grátis e ilimitado no C6 Bank. É só uma simulação: nada é enviado.</p>
   </div>
   <div class="calc-wrap">
     <form class="calc-form" id="calc-form" onsubmit="event.preventDefault();calcular();">
@@ -638,7 +638,7 @@ CALC = f"""
         <div class="pix-note" id="pixNote" style="display:none"></div>
       </div>
       <a class="btn btn-primary" href="{FORM}">Quero uma proposta personalizada</a>
-      <p class="disclaimer">Simulação com base na tabela oficial de taxas C6 Pay vigente (débito, crédito à vista e parcelado até 6x), com a faixa de taxa aplicada automaticamente conforme seu volume mensal em cartão (até R$ 8 mil, de R$ 8 mil a R$ 30 mil, ou acima de R$ 30 mil). Vendas parceladas de 7 a 12x têm taxa ligeiramente diferente da usada nesta simulação, e o adicional por parcela do recebimento D+1 será detalhado na sua proposta personalizada. Pix grátis e ilimitado, sem condição.</p>
+      <p class="disclaimer">Simulação com base na tabela oficial de taxas C6 Pay vigente (débito, crédito à vista e parcelado até 6x), com a faixa de taxa aplicada automaticamente conforme seu volume mensal em cartão (até R$ 8 mil, de R$ 8 mil a R$ 30 mil, ou acima de R$ 30 mil). Vendas parceladas de 7 a 12x têm taxa ligeiramente diferente da usada nesta simulação, e o adicional por parcela do recebimento D+1 será detalhado na sua proposta personalizada. Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>
     </aside>
   </div>
 </div></section>
@@ -686,6 +686,8 @@ function calcular() {{
   const totalCartao = fatDebito + fatCredito + fatParcelado;
   const faixa = getFaixa(totalCartao);
   const taxasC6 = TABELA_C6[recebimentoAtual][faixa];
+  /* medição (13/12, ponto 18): uso da calculadora, uma vez por página, só faixa e modo; nenhum valor digitado sai do navegador */
+  if (!window.__calcUso && totalCartao > 0 && typeof window.gtag === 'function') { window.__calcUso = true; try { window.gtag('event', 'calculadora_uso', { faixa: faixa, modo: recebimentoAtual, pagina: window.location.pathname }); } catch (e) {} }
   const custoAtual = (fatDebito * taxaDebitoAtual / 100) + (fatCredito * taxaCreditoAtual / 100) + (fatParcelado * taxaParceladoAtual / 100) + (fatPix * taxaPixAtual / 100);
   const custoC6 = (fatDebito * taxasC6.debito / 100) + (fatCredito * taxasC6.credito / 100) + (fatParcelado * taxasC6.parcelado / 100) + (fatPix * 0);
   const economiaMensal = Math.max(0, custoAtual - custoC6);
@@ -713,7 +715,7 @@ pages = {
   "como-funciona.html": ("Como funciona · Antere", "Sete passos da primeira conversa até sua operação rodando com cartão e PIX integrados, sem burocracia e sem retrabalho.", "como-funciona.html", COMO, HOME_CSS, ""),
   "solucoes.html": ("Soluções · Antere", "Automação comercial, meios de pagamento (TEF e link), banking e adquirência integrados ao seu caixa.", "solucoes.html", SOL, HOME_CSS, ""),
   "sobre.html": ("Sobre · Antere", "A Antere é uma consultoria de automação comercial: pagamentos integrados, do caixa ao pagamento, sem trabalho manual.", "sobre.html", SOBRE, "", ""),
-  "calculadora.html": ("Calculadora de economia · Antere", "Simule quanto sua empresa economiza com as taxas do C6 Pay e Pix grátis e ilimitado, sem condição, comparando com o que paga hoje.", "calculadora.html", CALC, "", ""),
+  "calculadora.html": ("Calculadora de economia · Antere", "Simule quanto sua empresa economiza com as taxas do C6 Pay e o Pix grátis e ilimitado no C6 Bank, comparando com o que paga hoje.", "calculadora.html", CALC, "", ""),
   "contato.html": ("Contato · Antere", "Fale com a Antere para dúvidas gerais e parcerias.", "contato.html", CONTATO, "", ""),
 }
 for fn,(t,d,a,b,eh,es) in pages.items():
@@ -721,7 +723,7 @@ for fn,(t,d,a,b,eh,es) in pages.items():
     print(fn, os.path.getsize(fn))
 
 # Formulário de proposta em 2 etapas (15/10/2026): fora do menu e do sitemap; só recebe visitantes com a chave ligada (site-config.js)
-open("proposta.html","w",encoding="utf-8").write(page("Quero minha proposta · Antere", "C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado, sem condição.", "proposta.html", FORM_BODY, FORM_HEAD, FORM_JS, form_page=True))
+open("proposta.html","w",encoding="utf-8").write(page("Quero minha proposta · Antere", "C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank.", "proposta.html", FORM_BODY, FORM_HEAD, FORM_JS, form_page=True))
 open("site-config.js","w",encoding="utf-8").write(SITE_CONFIG_JS)
 print("proposta.html, site-config.js")
 

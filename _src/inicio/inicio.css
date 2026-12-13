@@ -1,0 +1,175 @@
+/* Página inicial, redesenho SIT-05 (13/12/2026). Tema claro por padrão e escuro pelo aparelho; todas as cores aqui. */
+:root{
+  --bg:#FFFFFF; --bg-2:#F5F6F8; --surface:#FFFFFF; --line:#E3E5EA; --ink:#15171E; --ink-2:#434856; --ink-3:#626776;
+  --accent:#3A34D6; --accent-ink:#2B27A8; --accent-tint:#EEEDFC; --on-accent:#FFFFFF;
+  --petroleo:#12786B; --ambar:#B86410; --ambar-tint:#FBF0E0; --wa:#0F7B40; --wa-ink:#0B6534; --pend:#FFF4CC; --pend-ink:#6B4E00;
+  --font-display:'Sora',ui-sans-serif,system-ui,sans-serif; --font-body:'Source Sans 3',ui-sans-serif,system-ui,sans-serif;
+  --radius:14px; --gutter:clamp(16px,4vw,40px); --topo:68px; --sombra:0 1px 2px rgba(16,18,27,.06),0 6px 20px rgba(16,18,27,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12131A; --bg-2:#171922; --surface:#1C1E2A; --line:#2C2F3E; --ink:#F1EFEA; --ink-2:#C9CBD4; --ink-3:#A2A6B3;
+  --accent:#8A85F3; --accent-ink:#B3B0F7; --accent-tint:#25264D; --on-accent:#0F1020;
+  --petroleo:#4FC2AE; --ambar:#E8A35C; --ambar-tint:#3A2A14; --wa:#1A9452; --wa-ink:#147A43; --pend:#4A3B0B; --pend-ink:#FFE7A3;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#12131A; --bg-2:#171922; --surface:#1C1E2A; --line:#2C2F3E; --ink:#F1EFEA; --ink-2:#C9CBD4; --ink-3:#A2A6B3;
+  --accent:#8A85F3; --accent-ink:#B3B0F7; --accent-tint:#25264D; --on-accent:#0F1020;
+  --petroleo:#4FC2AE; --ambar:#E8A35C; --ambar-tint:#3A2A14; --wa:#1A9452; --wa-ink:#147A43; --pend:#4A3B0B; --pend-ink:#FFE7A3;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--topo) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.15;letter-spacing:-0.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:700}
+h2{font-size:clamp(1.45rem,3vw,2.05rem);font-weight:650}
+h3{font-size:1.12rem;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+[id]{scroll-margin-top:calc(var(--topo) + 12px)}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:var(--gutter)}
+.eyebrow{font-family:var(--font-display);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.12rem;color:var(--ink-2);max-width:62ch}
+.ilustrativo{position:absolute;right:10px;bottom:8px;font-size:.72rem;color:var(--ink-3);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.1rem .55rem}
+.pend{background:var(--pend);color:var(--pend-ink);border-radius:6px;padding:.05rem .35rem;font-style:normal;font-weight:600}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--font-display);font-weight:600;font-size:.97rem;min-height:46px;padding:.75rem 1.3rem;border-radius:999px;text-decoration:none;border:2px solid transparent;transition:background .15s,transform .15s;cursor:pointer}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-ink)}
+.btn-wa{background:transparent;color:var(--wa);border-color:var(--wa)}
+.btn-wa:hover{background:var(--wa);color:#fff}
+.btn-wa svg{width:20px;height:20px;flex:none}
+.ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+
+/* barra do topo */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--topo)}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{display:block;height:32px;width:auto}
+.brand img.logo-dark,.slogan img.logo-dark{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand img.logo-light,:root:not([data-theme="light"]) .slogan img.logo-light{display:none}:root:not([data-theme="light"]) .brand img.logo-dark,:root:not([data-theme="light"]) .slogan img.logo-dark{display:block}}
+:root[data-theme="dark"] .brand img.logo-light,:root[data-theme="dark"] .slogan img.logo-light{display:none}
+:root[data-theme="dark"] .brand img.logo-dark,:root[data-theme="dark"] .slogan img.logo-dark{display:block}
+.menu{display:flex;gap:1.3rem;align-items:center}
+.menu a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:.97rem;padding:.3rem 0;border-bottom:2px solid transparent}
+.menu a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.menu a:hover{color:var(--ink)}
+.top .btn{min-height:40px;padding:.5rem 1rem;font-size:.9rem}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;color:var(--ink);font:inherit;min-height:40px}
+@media (max-width:900px){
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:.5rem var(--gutter) 1rem;gap:.1rem}
+  .menu.open{display:flex}
+  .menu a{padding:.75rem 0;border-bottom:1px solid var(--line)}
+  .menu-toggle{display:inline-block}
+  .top .btn-primary{display:none}
+}
+
+/* seções */
+section{padding-block:clamp(2.6rem,6vw,4.4rem)}
+section.alt{background:var(--bg-2)}
+.cab{display:grid;gap:.6rem;margin-bottom:1.8rem;max-width:760px}
+
+/* 1. topo */
+.hero{padding-block:clamp(2.2rem,5vw,4rem) clamp(2.2rem,5vw,3.6rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.8rem,5vw,3.6rem);align-items:center}
+.hero .lede{margin-top:1rem}
+.hero .publico{margin-top:.9rem;color:var(--ink-3);font-size:.98rem}
+.hero-arte{position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:22px;padding:clamp(1rem,3vw,1.6rem);min-height:280px}
+.hero-arte svg{display:block;width:100%;height:auto}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-arte{min-height:0}}
+
+/* 2. prova rápida */
+.prova{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.num{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.15rem;display:grid;gap:.35rem;align-content:start}
+.num b{font-family:var(--font-display);font-size:clamp(1.55rem,3vw,2rem);font-weight:700;color:var(--accent);line-height:1.05}
+.num span{font-weight:600}
+.num p{color:var(--ink-2);font-size:.95rem}
+@media (max-width:900px){.prova{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.prova{grid-template-columns:1fr}}
+
+/* 3. problema e ganho / 4. para quem */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.bloco{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;display:grid;gap:.55rem;align-content:start}
+.bloco .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--accent-tint);color:var(--accent)}
+.bloco .ic svg{width:20px;height:20px}
+.bloco .dor{color:var(--ink-3);font-size:.92rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.bloco p{color:var(--ink-2)}
+.bloco.destaque{border-color:var(--accent);box-shadow:var(--sombra)}
+@media (max-width:860px){.tres{grid-template-columns:1fr}}
+
+/* 5. software de gestão */
+.softwares{display:grid;gap:1rem}
+.soft{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.2rem,4vw,2.4rem);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(1.2rem,3vw,2rem)}
+.soft .selo{display:inline-block;background:var(--ambar-tint);color:var(--ambar);font-family:var(--font-display);font-weight:600;font-size:.78rem;border-radius:999px;padding:.2rem .65rem;margin-bottom:.5rem}
+.soft .tag{color:var(--ink-3);font-size:.92rem}
+.soft h3{font-size:1.5rem;margin:.2rem 0 .5rem}
+.soft p{color:var(--ink-2)}
+.soft ul{margin:.9rem 0 0;padding-left:1.1rem;display:grid;gap:.35rem;color:var(--ink-2)}
+.soft .arte{position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:1rem}
+.soft .arte svg{display:block;width:100%;height:auto}
+@media (max-width:860px){.soft{grid-template-columns:1fr}}
+
+/* 6. pagamentos */
+.linhas{display:grid;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.linha{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:1rem;align-items:center;padding:1.05rem 1.2rem;border-top:1px solid var(--line)}
+.linha:first-child{border-top:0}
+.linha .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--accent-tint);color:var(--accent)}
+.linha .ic svg{width:20px;height:20px}
+.linha p{color:var(--ink-2);font-size:.97rem;margin-top:.15rem}
+.linha a.det{font-weight:600;white-space:nowrap;text-decoration:none}
+.linha a.det:hover{text-decoration:underline}
+@media (max-width:640px){.linha{grid-template-columns:40px minmax(0,1fr)}.linha a.det{grid-column:2}}
+
+/* 7. mini simulação */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:stretch}
+.sim form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.3rem;display:grid;gap:.9rem}
+.sim label{display:grid;gap:.35rem;font-weight:600;color:var(--ink)}
+.sim input{font:inherit;font-weight:400;min-height:48px;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.sim .res{background:var(--accent-tint);border-radius:18px;padding:1.3rem;display:grid;gap:.5rem;align-content:center}
+.sim .res .valor{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;color:var(--accent-ink)}
+.sim .res small{color:var(--ink-2);font-size:.9rem}
+@media (max-width:760px){.sim{grid-template-columns:1fr}}
+
+/* 8. como funciona */
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;counter-reset:p}
+.passo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;display:grid;gap:.5rem;align-content:start}
+.passo .n{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-family:var(--font-display);font-weight:700}
+.passo .prazo{color:var(--accent-ink);font-weight:600;font-size:.95rem}
+.passo p{color:var(--ink-2)}
+.nota-homolog{margin-top:1rem;color:var(--ink-2)}
+@media (max-width:860px){.passos{grid-template-columns:1fr}}
+
+/* 10. FAQ */
+.faq{display:grid;gap:.6rem;max-width:860px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem}
+.faq summary{cursor:pointer;font-family:var(--font-display);font-weight:600;padding:.85rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-weight:700}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--ink-2);padding-bottom:1rem}
+
+/* 11. chamada final */
+.final{background:var(--accent);color:var(--on-accent);border-radius:22px;padding:clamp(1.6rem,4vw,2.6rem);display:grid;gap:1rem}
+.final h2{color:var(--on-accent)}
+.final p{color:var(--on-accent);opacity:.92;max-width:60ch}
+.final .btn-primary{background:var(--on-accent);color:var(--accent-ink)}
+.final .btn-wa{color:var(--on-accent);border-color:var(--on-accent)}
+.final .btn-wa:hover{background:var(--on-accent);color:var(--accent-ink)}
+
+/* 12. rodapé */
+footer{border-top:1px solid var(--line);padding-block:2.4rem;color:var(--ink-3);font-size:.93rem;background:var(--bg-2)}
+footer .wrap{display:grid;gap:1.2rem}
+footer .slogan img{display:block;height:auto;width:min(100%,340px)}
+footer .cols{display:flex;flex-wrap:wrap;gap:1rem 2.2rem}
+footer .contato{display:flex;flex-wrap:wrap;gap:.6rem 2rem;color:var(--ink-2)}
+footer a{color:var(--ink-2);text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .legal a{text-decoration:underline}
+
+/* WhatsApp flutuante: no celular vira só o ícone */
+@media (max-width:760px){.wa-float{padding:.75rem!important;gap:0!important}.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}

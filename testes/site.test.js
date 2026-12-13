@@ -89,7 +89,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok(!/<a\b[^>]*href="[^"]*proposta\.html/.test(h), f);
     }
   });
-  await t('chave desligada (simulada, o caminho de volta): nenhum botão aponta para o formulário novo; 20 links seguem em /form/proposta com UTM e ref; 1 conversão por clique', async () => {
+  await t('chave desligada (simulada, o caminho de volta): nenhum botão aponta para o formulário novo; 27 links seguem em /form/proposta com UTM e ref; 1 conversão por clique', async () => {
     const { ctx } = await contexto(b, { chave: false }); let total = 0;
     for (const pg of PAGINAS) {
       const p = await ctx.newPage(); await p.goto(BASE + '/' + pg + UTM); await semNavegar(p);
@@ -106,7 +106,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok((await eventos(p, 'conversion')).every(e => e.send_to === SEND_TO));
       total += hs.length; await p.close();
     }
-    assert.strictEqual(total, 20);
+    assert.strictEqual(total, 27); // 13/12: a página inicial redesenhada tem 1 no topo e 1 por seção (era 20 no site todo)
     await ctx.close();
   });
   await t('chave desligada (simulada): /proposta.html leva ao formulário antigo, com as UTM', async () => {
@@ -119,7 +119,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
   });
 
   // ---------------- chave ligada (simulada) ----------------
-  await t('chave ligada (o site-config.js publicado): os 20 links vão para /proposta.html com UTM e ref, e o clique não conta conversão', async () => {
+  await t('chave ligada (o site-config.js publicado): os 27 links vão para /proposta.html com UTM e ref, e o clique não conta conversão', async () => {
     const { ctx } = await contexto(b); let total = 0;
     for (const pg of PAGINAS) {
       const p = await ctx.newPage(); await p.goto(BASE + '/' + pg + UTM); await semNavegar(p);
@@ -130,7 +130,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.strictEqual((await eventos(p, 'conversion')).length, 0, pg);
       total += hs.length; await p.close();
     }
-    assert.strictEqual(total, 20);
+    assert.strictEqual(total, 27); // 13/12: a página inicial redesenhada tem 1 no topo e 1 por seção (era 20 no site todo)
     await ctx.close();
   });
 
@@ -168,7 +168,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await p.goto(BASE + '/?utm_source=google&utm_medium=cpc&utm_campaign=pagamento_integrado&gclid=XYZ');
     await p.goto(BASE + '/proposta.html?previa=1&ref=site_institucional');
     assert.strictEqual(await p.locator('#wa-float').count(), 0, 'botão flutuante dentro do formulário');
-    assert.strictEqual(await p.textContent('.pf-destaque'), 'C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado, sem condição.');
+    assert.strictEqual(await p.textContent('.pf-destaque'), 'C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank.');
     assert.deepStrictEqual(await p.$$eval('#g-produtos label', ls => ls.map(l => [l.querySelector('input').type, l.querySelector('input').value, l.textContent.trim()])), [
       ['checkbox', 'tef', 'TEF integrado ao caixa'],
       ['checkbox', 'c6pay', 'C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%'],
@@ -623,7 +623,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok(!/exclusivamente para elaborar/.test(s), pg);
     }
   });
-  await t('Pix (regra de 10/12: grátis e ilimitado, sem condição) e Instagram no rodapé (11/12)', async () => {
+  await t('Pix (regra de 13/12: grátis e ilimitado somente no C6 Bank; nos demais bancos, condição de cada banco) e Instagram no rodapé (11/12)', async () => {
     const ler = (f) => fs.readFileSync(path.join(PUB, f), 'utf8');
     const todas = [...PAGINAS, ...LEGAIS, 'proposta.html'];
     for (const f of todas) {
@@ -631,17 +631,57 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok(!/condições reais C6 Pay|PIX grátis pela conta C6 Bank|política vigente do C6 Bank|aproximação, PIX e link|0,82% e Pix grátis/.test(h), f + ': Pix ligado ao C6 Pay ou a condição');
       assert.strictEqual(h.split(IG).length - 1, 1, f + ': um link do Instagram');
     }
-    assert.ok(ler('proposta.html').includes('<p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado, sem condição.</p>'));
-    assert.ok(ler('proposta.html').includes('content="C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado, sem condição."'));
+    assert.ok(ler('proposta.html').includes('<p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank.</p>'));
+    assert.ok(ler('proposta.html').includes('content="C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank."'));
     const calc = ler('calculadora.html');
-    assert.ok(calc.includes('content="Simule quanto sua empresa economiza com as taxas do C6 Pay e Pix grátis e ilimitado, sem condição, comparando com o que paga hoje."'));
-    assert.ok(calc.includes('Compare o que você paga hoje com as taxas do C6 Pay e Pix grátis e ilimitado, sem condição. É só uma simulação: nada é enviado.'));
-    assert.ok(calc.includes('Pix grátis e ilimitado, sem condição.</p>') && calc.includes('Faturamento mensal recebido via PIX'));
-    assert.ok(ler('index.html').includes('Compare o que paga hoje em débito, crédito e parcelado com as taxas do C6 Pay, e veja quanto economiza com o Pix grátis.'));
-    for (const f of ['index.html', 'solucoes.html']) assert.ok(ler(f).includes('<li>Cartão, voucher, aproximação e link</li>'), f);
-    assert.ok(ler('index.html').includes('PIX empresarial e boletos') && ler('solucoes.html').includes('Conta empresarial com PIX e boletos'));
+    assert.ok(calc.includes('content="Simule quanto sua empresa economiza com as taxas do C6 Pay e o Pix grátis e ilimitado no C6 Bank, comparando com o que paga hoje."'));
+    assert.ok(calc.includes('Compare o que você paga hoje com as taxas do C6 Pay e o Pix grátis e ilimitado no C6 Bank. É só uma simulação: nada é enviado.'));
+    assert.ok(calc.includes('Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>') && calc.includes('Faturamento mensal recebido via PIX'));
+    // 13/12: a página inicial redesenhada traz a regra do Pix na linha "Pix" e o C6 Pay sem o Pix
+    assert.ok(ler('index.html').includes('<h3>Pix</h3><p>Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>'));
+    assert.ok(ler('index.html').includes('<h3>C6 Pay</h3><p>Cartão, voucher, aproximação e link,'));
+    assert.ok(ler('solucoes.html').includes('<li>Cartão, voucher, aproximação e link</li>') && ler('solucoes.html').includes('Conta empresarial com PIX e boletos'));
   });
 
+  await t('página inicial redesenhada (SIT-05, 13/12): slogan, botões, cores, Pix, pendências e mini simulação igual à calculadora', async () => {
+    const h = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
+    assert.ok(h.includes('<h1>Automação comercial, do caixa ao pagamento.</h1>'), 'slogan é o título');
+    assert.ok(!/data-theme="dark"/.test(h.slice(0, 200)), 'claro por padrão, escuro pelo aparelho');
+    assert.ok(!/gradient/i.test(h), 'sem gradiente');
+    assert.ok(!/ecossistema|sem atrito|jornada/i.test(h.replace(/<script[\s\S]*?<\/script>/g, '')), 'linguagem');
+    assert.ok(!/Quero minha proposta|Simule sua economia/.test(h), 'botões com o texto novo');
+    const secoes = ['topo', 'numeros', 'ganhos', 'para_quem', 'software', 'pagamentos', 'simulacao', 'como_funciona', 'final'];
+    for (const l of secoes) {
+      assert.ok(h.includes('data-local="' + l + '">Receber proposta</a>'), 'proposta em ' + l);
+      assert.ok(h.includes('data-wa="inicio_' + l + '"'), 'WhatsApp em ' + l);
+    }
+    assert.ok(!/(mais de|\+)\s*\d+\s*(estabelecimentos|clientes)/i.test(h), 'sem volume de clientes');
+    assert.ok(h.includes('<span class="selo">Novo na Antere</span>') && h.includes('href="https://pdvet.com.br/"') && h.includes('Revenda e implantação Antere.'), 'PDVet (pontos 1 a 3)');
+    assert.deepStrictEqual([...h.matchAll(/data-pendente="([^"]+)"/g)].map(m => m[1]), ['faq-mensalidade'], 'pendências marcadas');
+    for (const id of ['produtos', 'pdvet', 'tef-paygo', 'gateway', 'c6-pay', 'c6-bank']) assert.ok(h.includes('id="' + id + '"'), 'âncora ' + id);
+    // a tabela da mini simulação é a mesma da calculadora
+    const tab = (x) => JSON.parse(x.match(/TABELA_C6 = (\{[\s\S]*?\n\});/)[1].replace(/(\w+):/g, '"$1":').replace(/""/g, '"'));
+    assert.deepStrictEqual(tab(h), tab(fs.readFileSync(path.join(PUB, 'calculadora.html'), 'utf8')));
+    const { ctx } = await contexto(b, { viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); await p.goto(BASE + '/'); await semNavegar(p);
+    const c = await ctx.newPage(); await c.goto(BASE + '/calculadora.html');
+    for (const [fat, taxa] of [['5000', '3,99'], ['20000', '3,5'], ['45000', '4,2']]) {
+      await p.fill('#sim-fat', fat); await p.fill('#sim-taxa', taxa);
+      await c.fill('#fatCredito', fat); await c.fill('#taxaCredito', taxa); await c.evaluate(() => calcular());
+      assert.strictEqual(await p.textContent('#sim-res'), await c.textContent('#econMensal'), fat + ' a ' + taxa);
+    }
+    assert.match(await p.textContent('#sim-info'), /Sujeito a análise/);
+    const cu = await eventos(c, 'calculadora_uso');
+    assert.strictEqual(cu.length, 1, 'calculadora: um evento de uso por página');
+    assert.deepStrictEqual(Object.keys(cu[0]).sort(), ['faixa', 'modo', 'pagina'], 'calculadora: só faixa e modo');
+    const usos = await eventos(p, 'simulacao_uso');
+    assert.strictEqual(usos.length, 1, 'um evento por página');
+    assert.deepStrictEqual(Object.keys(usos[0]).sort(), ['faixa', 'local', 'modo', 'pagina'], 'nenhum valor digitado no evento');
+    await p.click('a[data-local="final"]');
+    assert.deepStrictEqual((await eventos(p, 'proposta_click')).map(e => e.local), ['final']);
+    const wa = await p.$$eval('a.btn-wa', as => as.filter(a => !a.closest('.final')).map(a => getComputedStyle(a).borderColor));
+    assert.ok(wa.length >= 8 && wa.every(x => x === wa[0]), 'WhatsApp com a mesma cor (verde) fora da faixa final');
+    await ctx.close();
+  });
   await t('política (05/11): seção 5 com Chatwoot, Brevo/Emailable, Slack, Anthropic e Cloudflare; PayGo, C6 Bank e PDVet no parágrafo dos parceiros; data do dia da publicação (04/11)', async () => {
     const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8'), s5 = pol.slice(pol.indexOf('<h2>5.'), pol.indexOf('<h2>6.'));
     const itens = [...s5.matchAll(/<li><strong>([^<]+)<\/strong>/g)].map(m => m[1]);
