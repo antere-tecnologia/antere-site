@@ -556,3 +556,12 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   da página, linhas com filetes em vez de grades de cards, sem sobrancelhas, sem "terminais ilimitados", Quem somos com Termos de uso e sem
   selos internos; cookies de ~21% para 16% da tela no celular; verde do WhatsApp mais claro no escuro (8,98). Aceite: 0 px de rolagem lateral
   em 390 px, menu e FAQ abrem, tema troca sem recarregar. Teste 35 ok. Pendente: termo do contrato (Rodrigo). `/calculadora`: fase 2.
+- **Dom 13/12, linguagem visual "Operação" (Rodrigo, 16h40), PR #5 `8ede4a2`:** tokens, Inter Tight + JetBrains Mono, cupom no topo (mesmo
+  valor no PDV e no terminal, legenda), caminho PDV → terminal → recebível reestilizado, quatro números mantidos, numeração [01], etapas em
+  colunas, mini simulação com total/crédito/taxa (faixa pelo total, economia sobre o crédito, estados de taxa menor e igual), "Antere é o
+  nome comercial de" + nome da política. Aceite em 390 px: cupom começa a 532 px (dentro da dobra de 844), 0 px de rolagem lateral,
+  APROVADA com contraste 5,02 (claro) e 9,80 (escuro), botão 7,1/6,8. Teste 36 ok.
+  - Prévia sem destinos reais no HTML: `cloudflare/previa.sh` pronto e testado; depende de o Rodrigo acrescentar no comando de build do
+    `antere-site`: `&& if [ -f cloudflare/previa.sh ]; then sh cloudflare/previa.sh dist-www; fi`. Até lá, a camada JS bloqueia (conferido
+    no endereço real: 0 pedidos ao formulário).
+  - A mensagem do Rodrigo chegou cortada no fim do "Aceite"; o que veio foi aplicado.
