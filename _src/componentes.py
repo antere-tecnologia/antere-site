@@ -219,7 +219,7 @@ FORM_BODY = r"""
 <div class="pf-passo" id="pf-e1">
   <span class="eyebrow">Etapa 1 de 2</span>
   <h1 tabindex="-1">Quero minha proposta</h1>
-  <p class="pf-destaque">C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis e ilimitado.</p>
+  <p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado, sem condição.</p>
   <form id="f1" novalidate>
     <div class="campo"><label for="f-nome">Nome completo</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required><p class="erro" id="e-nome"></p></div>
     <div class="campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required><p class="erro" id="e-whatsapp"></p>
@@ -229,7 +229,7 @@ FORM_BODY = r"""
     <div class="campo"><label for="f-cnpj">CNPJ</label><input id="f-cnpj" name="cnpj" type="text" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" required><p class="erro" id="e-cnpj"></p></div>
     <fieldset class="campo" id="g-produtos"><legend>O que você procura?</legend><span class="dica">Marque uma ou mais opções.</span>
       <label class="opcao"><input type="checkbox" name="produtos" value="tef"> TEF integrado ao caixa</label>
-      <label class="opcao"><input type="checkbox" name="produtos" value="c6pay"> C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis</label>
+      <label class="opcao"><input type="checkbox" name="produtos" value="c6pay"> C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%</label>
       <label class="opcao"><input type="checkbox" name="produtos" value="link"> Link de pagamento / pagamento online</label>
       <label class="opcao"><input type="checkbox" name="produtos" value="pdvet"> Sistema PDV (PDVet)</label>
       <p class="aviso" id="n-c6tef" hidden>O C6 Pay é oferecido junto com o TEF integrado ao caixa.</p>

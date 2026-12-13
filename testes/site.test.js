@@ -20,6 +20,7 @@ const DADOS = 'https://raregoat-n8n.cloudfy.live/webhook/form-proposta-dados';
 const SEND_TO = 'AW-18479570694/4-TPCPzV6ZcdEIa-3-tE';
 const UTM = '?utm_source=google&utm_medium=cpc&utm_campaign=pagamento_integrado';
 const PAGINAS = ['index.html', 'calculadora.html', 'como-funciona.html', 'contato.html', 'sobre.html', 'solucoes.html', '404.html'];
+const IG = '<a href="https://www.instagram.com/antere.oficial/" target="_blank" rel="noopener">Instagram</a>';
 const LEGAIS = ['legal/privacidade.html', 'legal/termos.html', 'legal/exclusao-dados.html'];
 const CNPJ = '11.222.333/0001-81';
 // 10/11/2026: frase da marca no rodapé (pedido da Meta para o nome de exibição "Antere"); CNPJ lido de antere-automacao/docs/campanha_pdvet.md
@@ -167,10 +168,10 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await p.goto(BASE + '/?utm_source=google&utm_medium=cpc&utm_campaign=pagamento_integrado&gclid=XYZ');
     await p.goto(BASE + '/proposta.html?previa=1&ref=site_institucional');
     assert.strictEqual(await p.locator('#wa-float').count(), 0, 'botão flutuante dentro do formulário');
-    assert.strictEqual(await p.textContent('.pf-destaque'), 'C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis e ilimitado.');
+    assert.strictEqual(await p.textContent('.pf-destaque'), 'C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado, sem condição.');
     assert.deepStrictEqual(await p.$$eval('#g-produtos label', ls => ls.map(l => [l.querySelector('input').type, l.querySelector('input').value, l.textContent.trim()])), [
       ['checkbox', 'tef', 'TEF integrado ao caixa'],
-      ['checkbox', 'c6pay', 'C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis'],
+      ['checkbox', 'c6pay', 'C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%'],
       ['checkbox', 'link', 'Link de pagamento / pagamento online'],
       ['checkbox', 'pdvet', 'Sistema PDV (PDVet)']]);
     await preencheE1(p, ['tef', 'c6pay', 'link', 'pdvet']); await p.click('#b1');
@@ -617,11 +618,30 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
   await t('rodapé (05/11): "Política de Privacidade" e "Termos de uso" nas 7 páginas, no formulário e no 404, para legal.antere.com.br; frase da LGPD com o link da política', async () => {
     for (const pg of [...PAGINAS, 'proposta.html']) {
       const s = fs.readFileSync(path.join(PUB, pg), 'utf8'), rod = s.slice(s.indexOf('<footer'));
-      assert.ok(rod.includes('<a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>\n    <a href="https://legal.antere.com.br/termos.html">Termos de uso</a>'), pg);
+      assert.ok(rod.includes('<a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>\n    <a href="https://legal.antere.com.br/termos.html">Termos de uso</a>\n    ' + IG), pg);
       assert.ok(rod.includes('<div class="legal">' + MARCA + ' Tratamos seus dados conforme a LGPD e a nossa <a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>.</div>'), pg);
       assert.ok(!/exclusivamente para elaborar/.test(s), pg);
     }
   });
+  await t('Pix (regra de 10/12: grátis e ilimitado, sem condição) e Instagram no rodapé (11/12)', async () => {
+    const ler = (f) => fs.readFileSync(path.join(PUB, f), 'utf8');
+    const todas = [...PAGINAS, ...LEGAIS, 'proposta.html'];
+    for (const f of todas) {
+      const h = ler(f);
+      assert.ok(!/condições reais C6 Pay|PIX grátis pela conta C6 Bank|política vigente do C6 Bank|aproximação, PIX e link|0,82% e Pix grátis/.test(h), f + ': Pix ligado ao C6 Pay ou a condição');
+      assert.strictEqual(h.split(IG).length - 1, 1, f + ': um link do Instagram');
+    }
+    assert.ok(ler('proposta.html').includes('<p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado, sem condição.</p>'));
+    assert.ok(ler('proposta.html').includes('content="C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado, sem condição."'));
+    const calc = ler('calculadora.html');
+    assert.ok(calc.includes('content="Simule quanto sua empresa economiza com as taxas do C6 Pay e Pix grátis e ilimitado, sem condição, comparando com o que paga hoje."'));
+    assert.ok(calc.includes('Compare o que você paga hoje com as taxas do C6 Pay e Pix grátis e ilimitado, sem condição. É só uma simulação: nada é enviado.'));
+    assert.ok(calc.includes('Pix grátis e ilimitado, sem condição.</p>') && calc.includes('Faturamento mensal recebido via PIX'));
+    assert.ok(ler('index.html').includes('Compare o que paga hoje em débito, crédito e parcelado com as taxas do C6 Pay, e veja quanto economiza com o Pix grátis.'));
+    for (const f of ['index.html', 'solucoes.html']) assert.ok(ler(f).includes('<li>Cartão, voucher, aproximação e link</li>'), f);
+    assert.ok(ler('index.html').includes('PIX empresarial e boletos') && ler('solucoes.html').includes('Conta empresarial com PIX e boletos'));
+  });
+
   await t('política (05/11): seção 5 com Chatwoot, Brevo/Emailable, Slack, Anthropic e Cloudflare; PayGo, C6 Bank e PDVet no parágrafo dos parceiros; data do dia da publicação (04/11)', async () => {
     const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8'), s5 = pol.slice(pol.indexOf('<h2>5.'), pol.indexOf('<h2>6.'));
     const itens = [...s5.matchAll(/<li><strong>([^<]+)<\/strong>/g)].map(m => m[1]);
@@ -637,7 +657,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     if (!fs.existsSync(DOC_EMPRESA)) console.log('  (sem ../antere-automacao: CNPJ conferido só pelos dígitos)');
     for (const pg of [...PAGINAS, 'proposta.html']) assert.ok(fs.readFileSync(path.join(PUB, pg), 'utf8').includes('<div class="legal">' + MARCA + ' '), pg);
     assert.ok(fs.readFileSync(path.join(SRC, 'build_site.py'), 'utf8').includes(MARCA), 'gerador');
-    for (const pg of LEGAIS) { const s = fs.readFileSync(path.join(PUB, pg), 'utf8'); assert.ok(s.includes('<footer class="marca">' + MARCA + '</footer>'), pg); }
+    for (const pg of LEGAIS) { const s = fs.readFileSync(path.join(PUB, pg), 'utf8'); assert.ok(s.includes('<footer class="marca">' + MARCA + '<br>' + IG + '</footer>'), pg); }
     // grafia do cartão do CNPJ e da verificação da Meta (sem ponto depois do F, "Ltda") em todo o site e nas páginas legais
     for (const pg of [...PAGINAS, 'proposta.html', ...LEGAIS]) { const s = fs.readFileSync(path.join(PUB, pg), 'utf8'); assert.ok(!/F\. de Carvalho|Informação LTDA/.test(s), pg); }
     assert.ok(!/F\. de Carvalho|Informação LTDA/.test(fs.readFileSync(path.join(SRC, 'build_site.py'), 'utf8')), 'gerador');
