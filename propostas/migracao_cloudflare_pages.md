@@ -542,3 +542,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     Instagram no RD fica com a Operação.
   - **Para janeiro (TEC-75):** correção definitiva do caminho perdido na raiz sem `www` (`antere.com.br/<caminho>` → 404), junto com a ida
     do DNS para o Cloudflare: regra de redirecionamento `antere.com.br/*` → `https://www.antere.com.br/${1}` (301), levando o caminho e os UTM.
+- **Dom 13/12, ~15h35, prévia conferida (sessão do Site, só leitura):** build "Deploy successful!" do `3344f01`. Endereço do branch:
+  https://claude-redesenho-inicio.antere-site.pages.dev/ (e o do deploy, `https://0223adef.antere-site.pages.dev`). Página idêntica ao
+  `public/index.html` do branch; `X-Robots-Tag: noindex` nos dois endereços; no celular (390 px), "Receber proposta" mostra o aviso da prévia,
+  fica no mesmo endereço e não faz nenhum pedido ao formulário nem aos webhooks. Produção (`www.antere.com.br`) igual à `main`.
