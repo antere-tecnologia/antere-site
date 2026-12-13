@@ -7,7 +7,7 @@
 #   casca_depois.html: rodapé e os scripts de sempre (UTM, chave do formulário, conversão, WhatsApp, cookies); {{JS}} recebe o script
 #                      da página (paginas/<página>.js.html, se houver) e inicio.js (mini simulação e medição de proposta_click).
 # {{CTAS:<local>}} vira o botão "Receber proposta" e o link "Falar no WhatsApp", com o local na medição.
-# O build_site.py antigo não deve ser usado para estas páginas.
+# proposta.html: só o bloco <style id="tema"> é atualizado (fim do arquivo).
 # Uso: python3 _src/inicio/montar_inicio.py   (na raiz do repositório)
 import os, re, html
 D = os.path.dirname(os.path.abspath(__file__))
@@ -55,3 +55,12 @@ for arq, (titulo, desc, canon, main_arq, js_arq) in PAGINAS.items():
     assert '{{' not in pagina, arq
     open(os.path.join(PUB, arq), 'w', encoding='utf-8').write(pagina)
     print('public/' + arq, len(pagina))
+
+# Formulário de proposta (13/12/2026): proposta.html não é montada daqui (campos, envio e medição ficam como estão); só o bloco
+# <style id="tema"> dela recebe o mesmo inicio.css, para o formulário ficar no tema claro das outras páginas.
+p = os.path.join(PUB, 'proposta.html')
+s = open(p, encoding='utf-8').read()
+s, n = re.subn(r'<style id="tema">.*?</style>', lambda m: '<style id="tema">\n' + CSS + '</style>', s, count=1, flags=re.S)
+assert n == 1, 'proposta.html sem <style id="tema">'
+open(p, 'w', encoding='utf-8').write(s)
+print('public/proposta.html (tema)', len(s))

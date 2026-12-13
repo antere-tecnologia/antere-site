@@ -25,7 +25,7 @@ const LEGAIS = ['legal/privacidade.html', 'legal/termos.html', 'legal/exclusao-d
 const CNPJ = '11.222.333/0001-81';
 // 10/11/2026: frase da marca no rodapé (pedido da Meta para o nome de exibição "Antere"); CNPJ lido de antere-automacao/docs/campanha_pdvet.md
 const DOC_EMPRESA = path.join(__dirname, '..', '..', 'antere-automacao', 'docs', 'campanha_pdvet.md');
-const CNPJ_EMPRESA = (fs.existsSync(DOC_EMPRESA) ? fs.readFileSync(DOC_EMPRESA, 'utf8') : fs.readFileSync(path.join(SRC, 'build_site.py'), 'utf8'))
+const CNPJ_EMPRESA = (fs.existsSync(DOC_EMPRESA) ? fs.readFileSync(DOC_EMPRESA, 'utf8') : fs.readFileSync(path.join(SRC, 'inicio', 'casca_depois.html'), 'utf8'))
   .match(/(?:F\. de Carvalho Spahn Consultoria em Tecnologia da Informação LTDA|Antere é uma marca de F de Carvalho Spahn Consultoria em Tecnologia da Informação Ltda) — CNPJ (\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})/)[1];
 const MARCA = 'Antere é uma marca de F de Carvalho Spahn Consultoria em Tecnologia da Informação Ltda — CNPJ ' + CNPJ_EMPRESA + '.';
 let lib = null;
@@ -373,21 +373,21 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await ctx.close();
   });
 
-  await t('formulário: tema escuro em todas as telas e estados (sem fundo claro, contraste ≥ 4,5, controles nativos escuros), com o aparelho em modo claro ou escuro', async () => {
+  await t('formulário: tema claro em todas as telas e estados (sem fundo escuro, contraste ≥ 4,5, controles nativos claros), com o aparelho em modo claro ou escuro', async () => {
     // o ponteiro sai da tela antes de medir: o estado de "passar o mouse" de um botão não é o tema da página
     const auditar = async (p, nome) => { await p.mouse.move(0, 0); await p.waitForTimeout(250); return medir(p, nome); };
     const medir = (p, nome) => p.evaluate((nome) => {
       const rgb = (s) => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(',').map(parseFloat); return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 }; };
       const lum = (c) => { const f = (x) => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
       const fundo = (el) => { const pilha = []; for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c && c.a > 0) pilha.push(c); if (c && c.a >= 1) break; }
-        let r = pilha.length && pilha[pilha.length - 1].a >= 1 ? pilha.pop() : { r: 18, g: 19, b: 26 }; while (pilha.length) { const c = pilha.pop(); r = { r: c.r * c.a + r.r * (1 - c.a), g: c.g * c.a + r.g * (1 - c.a), b: c.b * c.a + r.b * (1 - c.a) }; } return r; };
+        let r = pilha.length && pilha[pilha.length - 1].a >= 1 ? pilha.pop() : { r: 255, g: 255, b: 255 }; while (pilha.length) { const c = pilha.pop(); r = { r: c.r * c.a + r.r * (1 - c.a), g: c.g * c.a + r.g * (1 - c.a), b: c.b * c.a + r.b * (1 - c.a) }; } return r; };
       const prob = [];
       for (const el of document.querySelectorAll('main *')) {
         const r = el.getBoundingClientRect(); const cs = getComputedStyle(el);
         if (!r.width || !r.height || cs.visibility === 'hidden' || el.closest('[hidden]') || el.closest('.hp')) continue;
         const bg = fundo(el), Lb = lum(bg);
-        if (Lb > 0.25) prob.push(nome + ': fundo claro em ' + el.tagName + '#' + el.id);
-        if (['INPUT', 'SELECT'].includes(el.tagName) && !/dark/.test(cs.colorScheme)) prob.push(nome + ': controle claro ' + el.tagName + '#' + el.id);
+        if (Lb < 0.6 && !el.closest('.btn-primary')) prob.push(nome + ': fundo escuro em ' + el.tagName + '#' + el.id);
+        if (['INPUT', 'SELECT'].includes(el.tagName) && !/^light$/.test(cs.colorScheme.trim())) prob.push(nome + ': controle escuro ' + el.tagName + '#' + el.id);
         const texto = ([...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || ['INPUT', 'SELECT'].includes(el.tagName)) && !['radio', 'checkbox'].includes(el.type);
         if (texto) { const c = rgb(cs.color), t = { r: c.r * c.a + bg.r * (1 - c.a), g: c.g * c.a + bg.g * (1 - c.a), b: c.b * c.a + bg.b * (1 - c.a) }; const L = lum(t), cr = (Math.max(L, Lb) + .05) / (Math.min(L, Lb) + .05);
           if (cr < 4.5) prob.push(nome + ': contraste ' + cr.toFixed(2) + ' em ' + el.tagName + '#' + el.id + ' "' + (el.innerText || '').slice(0, 30) + '"'); }
@@ -765,11 +765,11 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.strictEqual(dv(d.slice(0, 12), [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]), d[12]); assert.strictEqual(dv(d.slice(0, 13), [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]), d[13]);
     if (!fs.existsSync(DOC_EMPRESA)) console.log('  (sem ../antere-automacao: CNPJ conferido só pelos dígitos)');
     for (const pg of [...PAGINAS, 'proposta.html']) assert.ok(fs.readFileSync(path.join(PUB, pg), 'utf8').includes('<div class="legal">' + MARCA + ' '), pg);
-    assert.ok(fs.readFileSync(path.join(SRC, 'build_site.py'), 'utf8').includes(MARCA), 'gerador');
+    assert.ok(fs.readFileSync(path.join(SRC, 'inicio', 'casca_depois.html'), 'utf8').includes(MARCA), 'gerador');
     for (const pg of LEGAIS) { const s = fs.readFileSync(path.join(PUB, pg), 'utf8'); assert.ok(s.includes('<footer class="marca">' + MARCA + '<br>' + IG + '</footer>'), pg); }
     // grafia do cartão do CNPJ e da verificação da Meta (sem ponto depois do F, "Ltda") em todo o site e nas páginas legais
     for (const pg of [...PAGINAS, 'proposta.html', ...LEGAIS]) { const s = fs.readFileSync(path.join(PUB, pg), 'utf8'); assert.ok(!/F\. de Carvalho|Informação LTDA/.test(s), pg); }
-    assert.ok(!/F\. de Carvalho|Informação LTDA/.test(fs.readFileSync(path.join(SRC, 'build_site.py'), 'utf8')), 'gerador');
+    assert.ok(!/F\. de Carvalho|Informação LTDA/.test(fs.readFileSync(path.join(SRC, 'inicio', 'casca_depois.html'), 'utf8')), 'gerador');
     const { ctx } = await contexto(b, { viewport: { width: 390, height: 844 } });
     for (const pg of ['index.html', 'proposta.html', ...LEGAIS]) { const p = await ctx.newPage(); await p.goto(BASE + '/' + pg); assert.ok(await p.isVisible('text=' + MARCA), pg); await p.close(); }
     await ctx.close();

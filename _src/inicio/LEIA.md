@@ -1,7 +1,8 @@
 # Página inicial redesenhada (SIT-05)
 
-As páginas do site (inicial, como-funciona, solucoes, calculadora, sobre, contato e 404) são montadas por `montar_inicio.py`, não pelo `build_site.py` (que ainda gera as páginas antigas e não
-deve ser usado para elas). Conteúdo das internas em `paginas/`; formulário de proposta e páginas legais seguem fora.
+As páginas do site (inicial, como-funciona, solucoes, calculadora, sobre, contato e 404) são montadas por `montar_inicio.py` (o antigo `build_site.py` foi retirado em
+13/12/2026). Conteúdo das internas em `paginas/`. O formulário de proposta (`public/proposta.html`) não é montado daqui: o script só troca
+o bloco `<style id="tema">` dele pelo `inicio.css`, para ficar no mesmo tema claro. As páginas legais seguem fora.
 
 - `casca_antes.html`: head (tag do Google, site-config.js, fontes) e barra do topo; `{{CSS}}` recebe `inicio.css`.
 - `inicio.css`: todas as cores em variáveis; tema claro por padrão e escuro pelo aparelho.
