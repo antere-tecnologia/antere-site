@@ -506,3 +506,11 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   `0a19aab`: https://github.com/antere-tecnologia/antere-site/pull/4. Teste com saída 0 (33 ok); sem conflito com o PR #2 (juntos 34 ok).
   Merge do Rodrigo em seg 14/12, depois do PR #2. Ponto para o Rodrigo: o resultado da calculadora diz "porque com a conta C6 Bank o PIX
   recebido é isento" (mantido, por ser o resultado da economia).
+- **Dom 13/12, redesenho SIT-05 (decisões do Rodrigo de 13/12), primeira entrega: só a página inicial.** Branch `claude/redesenho-inicio`
+  (a partir da `main` com os PRs #2 e #4), PR em rascunho: https://github.com/antere-tecnologia/antere-site/pull/5 — não publicar antes da
+  aprovação. Teste 35 ok, 0 falharam. Prints antes e depois (390 e 1280 px, claro e escuro) enviados ao Rodrigo.
+  - PR #4 atualizado com a regra do Pix de 13/12 ("somente no C6 Bank; nos demais bancos, condição de cada um"), commit `33a16b9`, no
+    lugar do "sem condição" de 10/12; teste 33 ok. O merge de seg 14/12 já sai com a regra nova.
+  - Migração: concluída (www 07/12, produção na `main` 09/12); o merge do PR #5 publica o site novo pelo Cloudflare, sem passo extra.
+  - MKT-08: os rascunhos (prazo 11/12) não foram feitos nesta sessão; não há PR para 14/12. Páginas novas não tocam a página inicial
+    (só arquivos novos, `sitemap.xml` e o gerador): sem conflito com o redesenho se forem feitas depois dele, no visual novo.
