@@ -569,3 +569,6 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   `noindex` (cabeçalho). `cloudflare/previa.sh` fica no repositório, sem uso. O fim cortado do "Aceite" não traz critério novo (números de
   processo, mini simulação com a lógica e os estados, contraste AA no escuro, conferência em 390 px e no computador, claro e escuro: já cobertos).
   "Quem implanta": o Rodrigo passa o termo do contrato até qua 16/12; se não chegar, publica com o nome da empresa, como está.
+- **Dom 13/12, 17h10, Rodrigo:** tema claro com fundo branco `#FFFFFF`; cupom e mini simulação (extrato e campos) com `#F6F6F3` e borda
+  `#DDDCD6`, sem sombra. Contraste no branco: secundário 6,93, roxo 7,10, APROVADA no cupom 4,63 (AA). Divisórias `#DDDCD6` visíveis
+  sobre o branco (conferido nas capturas). Escuro sem mudança. Teste 36 ok.
