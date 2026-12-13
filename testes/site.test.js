@@ -168,7 +168,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await p.goto(BASE + '/?utm_source=google&utm_medium=cpc&utm_campaign=pagamento_integrado&gclid=XYZ');
     await p.goto(BASE + '/proposta.html?previa=1&ref=site_institucional');
     assert.strictEqual(await p.locator('#wa-float').count(), 0, 'botão flutuante dentro do formulário');
-    assert.strictEqual(await p.textContent('.pf-destaque'), 'C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado, sem condição.');
+    assert.strictEqual(await p.textContent('.pf-destaque'), 'C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank.');
     assert.deepStrictEqual(await p.$$eval('#g-produtos label', ls => ls.map(l => [l.querySelector('input').type, l.querySelector('input').value, l.textContent.trim()])), [
       ['checkbox', 'tef', 'TEF integrado ao caixa'],
       ['checkbox', 'c6pay', 'C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%'],
@@ -623,7 +623,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok(!/exclusivamente para elaborar/.test(s), pg);
     }
   });
-  await t('Pix (regra de 10/12: grátis e ilimitado, sem condição) e Instagram no rodapé (11/12)', async () => {
+  await t('Pix (regra de 13/12: grátis e ilimitado somente no C6 Bank; nos demais bancos, condição de cada banco) e Instagram no rodapé (11/12)', async () => {
     const ler = (f) => fs.readFileSync(path.join(PUB, f), 'utf8');
     const todas = [...PAGINAS, ...LEGAIS, 'proposta.html'];
     for (const f of todas) {
@@ -631,13 +631,13 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok(!/condições reais C6 Pay|PIX grátis pela conta C6 Bank|política vigente do C6 Bank|aproximação, PIX e link|0,82% e Pix grátis/.test(h), f + ': Pix ligado ao C6 Pay ou a condição');
       assert.strictEqual(h.split(IG).length - 1, 1, f + ': um link do Instagram');
     }
-    assert.ok(ler('proposta.html').includes('<p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado, sem condição.</p>'));
-    assert.ok(ler('proposta.html').includes('content="C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado, sem condição."'));
+    assert.ok(ler('proposta.html').includes('<p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank.</p>'));
+    assert.ok(ler('proposta.html').includes('content="C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank."'));
     const calc = ler('calculadora.html');
-    assert.ok(calc.includes('content="Simule quanto sua empresa economiza com as taxas do C6 Pay e Pix grátis e ilimitado, sem condição, comparando com o que paga hoje."'));
-    assert.ok(calc.includes('Compare o que você paga hoje com as taxas do C6 Pay e Pix grátis e ilimitado, sem condição. É só uma simulação: nada é enviado.'));
-    assert.ok(calc.includes('Pix grátis e ilimitado, sem condição.</p>') && calc.includes('Faturamento mensal recebido via PIX'));
-    assert.ok(ler('index.html').includes('Compare o que paga hoje em débito, crédito e parcelado com as taxas do C6 Pay, e veja quanto economiza com o Pix grátis.'));
+    assert.ok(calc.includes('content="Simule quanto sua empresa economiza com as taxas do C6 Pay e o Pix grátis e ilimitado no C6 Bank, comparando com o que paga hoje."'));
+    assert.ok(calc.includes('Compare o que você paga hoje com as taxas do C6 Pay e o Pix grátis e ilimitado no C6 Bank. É só uma simulação: nada é enviado.'));
+    assert.ok(calc.includes('Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>') && calc.includes('Faturamento mensal recebido via PIX'));
+    assert.ok(ler('index.html').includes('Compare o que paga hoje em débito, crédito e parcelado com as taxas do C6 Pay, e veja quanto economiza com o Pix grátis no C6 Bank.'));
     for (const f of ['index.html', 'solucoes.html']) assert.ok(ler(f).includes('<li>Cartão, voucher, aproximação e link</li>'), f);
     assert.ok(ler('index.html').includes('PIX empresarial e boletos') && ler('solucoes.html').includes('Conta empresarial com PIX e boletos'));
   });
