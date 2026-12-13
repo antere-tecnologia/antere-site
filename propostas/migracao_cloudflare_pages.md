@@ -621,3 +621,12 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - PR #7 (formulário claro): base trocada para `main` às 18h53; 1 commit, sem conflito; pronto para o merge do Rodrigo.
   - Lembrete de seg 14/12 21h40 (Brasília): tirada a menção à limpeza das 22h12 da Operação; passa a conferir também o formulário se o #7 entrar.
   - Volta do #6: rollback para o deploy do `66b5a66` (`6eb9ed4c`) e revert do PR #6.
+- **Dom 13/12, 19h22 (Brasília): merge do PR #7** pelo Rodrigo, `main` em `5680665`. Deploy do Cloudflare com sucesso (antere-site e
+  antere-legal). Conferência às ~19h23: `/proposta.html` e `/proposta` com status 200, `proposta.html` igual byte a byte à `main`;
+  `_src/build_site.py` fora da `main`. No navegador, entrando pelo "Receber proposta" da inicial com UTM de teste, celular e computador,
+  aparelho em modo escuro: chega em `/proposta.html?ref=site_institucional&utm_source=…&utm_medium=…&utm_campaign=…`; fundo e campos brancos,
+  controles nativos claros; os campos da etapa 1 e os 4 produtos presentes; validação na tela com erro em vermelho escuro; tag do Google
+  carregada; `noindex` do formulário mantido (já existia). Webhooks bloqueados: nenhuma chamada de envio. Capturas enviadas ao Rodrigo.
+  - Lembrete de seg 14/12 21h40 (Brasília): passa a conferir as 7 páginas e o formulário, todos já publicados. Ajuste feito às 19h24, dentro
+    da janela fechada :24–:37 (escorregão; mudança só no agendamento, nada no site nem no n8n).
+  - Volta do #7: rollback no Cloudflare para o deploy do `d30e91e` e revert do PR #7.
