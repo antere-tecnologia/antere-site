@@ -546,3 +546,9 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   https://claude-redesenho-inicio.antere-site.pages.dev/ (e o do deploy, `https://0223adef.antere-site.pages.dev`). Página idêntica ao
   `public/index.html` do branch; `X-Robots-Tag: noindex` nos dois endereços; no celular (390 px), "Receber proposta" mostra o aviso da prévia,
   fica no mesmo endereço e não faz nenhum pedido ao formulário nem aos webhooks. Produção (`www.antere.com.br`) igual à `main`.
+- **Dom 13/12, ajustes da prévia (Rodrigo, 15h50), PR #5 `f153bf3`:** números de processo mantidos; saem "acaba o erro" e "proposta em
+  instantes"; "Receber proposta" só no topo e no fim, WhatsApp como link secundário, sem bolha (medição mantida); mini simulação com estado
+  inicial e premissa; diagrama no topo (ilustrativo); "Quem somos" com o nome copiado da política publicada (termo do contrato pendente);
+  prévia sem formulário real em todas as páginas (`site-config.js`; simulado num endereço de prévia: 0 pedidos ao n8n). Pix sem mudança.
+  Teste 35 ok. O "prompt único" anexo não chegou à sessão: os itens dele além das 7 correções ficam para quando o anexo vier.
+  Calculadora e `/calculadora`: fase 2 (sex 18 e ter 22/12).
