@@ -514,3 +514,24 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - Migração: concluída (www 07/12, produção na `main` 09/12); o merge do PR #5 publica o site novo pelo Cloudflare, sem passo extra.
   - MKT-08: os rascunhos (prazo 11/12) não foram feitos nesta sessão; não há PR para 14/12. Páginas novas não tocam a página inicial
     (só arquivos novos, `sitemap.xml` e o gerador): sem conflito com o redesenho se forem feitas depois dele, no visual novo.
+- **Dom 13/12, 15h15, decisões do Rodrigo:** cronograma aprovado (ajustes da página inicial ter 15 e qua 16/12; publicação qui 17/12 21h47,
+  merge do PR #5 pelo Rodrigo com o "sim" e conferência no ar; `/solucoes` e `/calculadora` sex 18 e ter 22/12, publicação ter 05/01 21h47).
+  - **MKT-08 atrasado:** rascunhos não entregues até 11/12 e nenhuma página em 14/12. Novas datas: 04, 08 e 11/01, no visual novo, dentro do
+    prazo de 15/01.
+  - "Tem mensalidade?": texto do Rodrigo aplicado no PR #5 (`d23dc7d`). Subtítulo do topo, "Problema e ganho", "Para quem é" e o termo de
+    "Quem somos" ficam marcados ("Texto a aprovar") até o Rodrigo navegar na prévia.
+  - Prévia: o Rodrigo liga no Cloudflare a prévia só do branch `claude/redesenho-inicio`. Já no PR #5: `X-Robots-Tag: noindex` nos endereços
+    de branch e "Receber proposta" desligado fora de `www.antere.com.br` (conferido num endereço simulado de prévia: 0 pedidos ao formulário).
+    A `/proposta.html` da prévia é o formulário real: não preencher.
+  - **Link da bio do Instagram (MKT-20):** `antere.com.br/proposta.html?utm_source=instagram…` dá **404** (o encaminhamento da raiz não leva
+    o caminho, decisão de 06/12); `www.antere.com.br/proposta.html?utm_source=instagram…` abre o formulário (200). Ajuste mínimo: trocar o
+    link da bio para o endereço com `www` (sem mudança no site). O formulário manda `utm_source/medium/campaign` à Geração de Proposta, que
+    grava a última origem e as UTM do contato (`code/geracao/contato_so_vazios.js`, TEC-07); a chegada ao card do RD como "Instagram" é da
+    Operação conferir com um envio de teste.
+- **Estado para o projeto do Claude Code (TEC-85, a partir de sex 18/12):**
+  - PR #5 (rascunho): https://github.com/antere-tecnologia/antere-site/pull/5, branch `claude/redesenho-inicio` (`d23dc7d`), teste 35 ok.
+    A página inicial é montada por `_src/inicio/montar_inicio.py` (não pelo `build_site.py`, que ainda gera a página antiga).
+  - Falta até qui 17/12: respostas do Rodrigo aos 4 textos marcados e tirar as marcas; ajustes da prévia; trazer a `main` depois do merge de
+    #2 e #4 (seg 14/12) e rodar o teste; conferência em 390 e 1280 px; publicação qui 17/12 21h47 e conferência no ar.
+  - Depois: `/solucoes` e `/calculadora` (sex 18 e ter 22/12, publicação ter 05/01 21h47), botões com o texto novo nas outras páginas
+    (ponto 13), MKT-08 (04, 08 e 11/01), troca da tag do Google Ads (MKT-21), Netlify (seg 21/12), branch `site-no-ar-f1e7879` (~16/12).
