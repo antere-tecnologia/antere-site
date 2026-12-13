@@ -572,3 +572,4 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
 - **Dom 13/12, 17h10, Rodrigo:** tema claro com fundo branco `#FFFFFF`; cupom e mini simulação (extrato e campos) com `#F6F6F3` e borda
   `#DDDCD6`, sem sombra. Contraste no branco: secundário 6,93, roxo 7,10, APROVADA no cupom 4,63 (AA). Divisórias `#DDDCD6` visíveis
   sobre o branco (conferido nas capturas). Escuro sem mudança. Teste 36 ok.
+- **Dom 13/12, Rodrigo:** divisórias `#CFCEC7` no tema claro (um tom mais escuras sobre o branco); escuro sem mudança. Teste 36 ok.
