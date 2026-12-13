@@ -89,7 +89,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok(!/<a\b[^>]*href="[^"]*proposta\.html/.test(h), f);
     }
   });
-  await t('chave desligada (simulada, o caminho de volta): nenhum botão aponta para o formulário novo; 27 links seguem em /form/proposta com UTM e ref; 1 conversão por clique', async () => {
+  await t('chave desligada (simulada, o caminho de volta): nenhum botão aponta para o formulário novo; 20 links seguem em /form/proposta com UTM e ref; 1 conversão por clique', async () => {
     const { ctx } = await contexto(b, { chave: false }); let total = 0;
     for (const pg of PAGINAS) {
       const p = await ctx.newPage(); await p.goto(BASE + '/' + pg + UTM); await semNavegar(p);
@@ -106,7 +106,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok((await eventos(p, 'conversion')).every(e => e.send_to === SEND_TO));
       total += hs.length; await p.close();
     }
-    assert.strictEqual(total, 27); // 13/12: a página inicial redesenhada tem 1 no topo e 1 por seção (era 20 no site todo)
+    assert.strictEqual(total, 20); // 13/12, 15h50: a página inicial redesenhada tem "Receber proposta" no topo e no fim
     await ctx.close();
   });
   await t('chave desligada (simulada): /proposta.html leva ao formulário antigo, com as UTM', async () => {
@@ -119,7 +119,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
   });
 
   // ---------------- chave ligada (simulada) ----------------
-  await t('chave ligada (o site-config.js publicado): os 27 links vão para /proposta.html com UTM e ref, e o clique não conta conversão', async () => {
+  await t('chave ligada (o site-config.js publicado): os 20 links vão para /proposta.html com UTM e ref, e o clique não conta conversão', async () => {
     const { ctx } = await contexto(b); let total = 0;
     for (const pg of PAGINAS) {
       const p = await ctx.newPage(); await p.goto(BASE + '/' + pg + UTM); await semNavegar(p);
@@ -130,7 +130,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.strictEqual((await eventos(p, 'conversion')).length, 0, pg);
       total += hs.length; await p.close();
     }
-    assert.strictEqual(total, 27); // 13/12: a página inicial redesenhada tem 1 no topo e 1 por seção (era 20 no site todo)
+    assert.strictEqual(total, 20); // 13/12, 15h50: a página inicial redesenhada tem "Receber proposta" no topo e no fim
     await ctx.close();
   });
 
@@ -486,7 +486,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
   // ---------------- WhatsApp ----------------
   await t('WhatsApp flutuante em todas as páginas e nas legais, com a mensagem e a origem; clique vira evento whatsapp_click, sem conversão', async () => {
     const { ctx } = await contexto(b);
-    for (const pg of [...PAGINAS, ...LEGAIS]) {
+    for (const pg of [...PAGINAS.filter(x => x !== 'index.html'), ...LEGAIS]) { // a inicial redesenhada não tem a bolha (13/12)
       const p = await ctx.newPage(); await p.goto(BASE + '/' + pg + UTM); await semNavegar(p);
       const f = p.locator('#wa-float'); assert.strictEqual(await f.count(), 1, pg);
       assert.strictEqual((await f.textContent()).trim(), 'Fale com a gente');
@@ -505,7 +505,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
 
   await t('celular (390×844): o botão flutuante nunca fica visível por cima de um "Quero minha proposta"', async () => {
     const { ctx } = await contexto(b, { viewport: { width: 390, height: 844 } }); let checagens = 0, ocultou = 0;
-    for (const pg of PAGINAS) {
+    for (const pg of PAGINAS.filter(x => x !== 'index.html')) {
       const p = await ctx.newPage(); await p.goto(BASE + '/' + pg);
       const altura = await p.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 0; y <= altura; y += 60) {
@@ -549,7 +549,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
   const NEG = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }, LIB = { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' };
   await t('cookies ligado (Consent Mode v2, simulado): a tag carrega com os 3 consentimentos negados antes do config; faixa e link da política; Recusar mantém negado', async () => {
     const { ctx, gtagJs } = await contexto(b, { cookies: true, viewport: { width: 390, height: 844 } });
-    const p = await ctx.newPage(); await p.goto(BASE + '/'); await p.waitForTimeout(100);
+    const p = await ctx.newPage(); await p.goto(BASE + '/como-funciona.html'); await p.waitForTimeout(100);
     assert.ok(await p.isVisible('#cookie-faixa'));
     assert.strictEqual(await p.getAttribute('#cookie-faixa a', 'href'), 'https://legal.antere.com.br/privacidade.html');
     assert.strictEqual(await p.textContent('#cookie-aceitar'), 'Aceitar'); assert.strictEqual(await p.textContent('#cookie-recusar'), 'Recusar');
@@ -593,7 +593,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       await p.close();
     }
     assert.strictEqual(gtagJs.length, PAGINAS.length + LEGAIS.length + 1, 'a tag carrega em toda página, com os anúncios negados');
-    const p = await ctx.newPage(); await p.goto(BASE + '/' + UTM); await p.waitForTimeout(100);
+    const p = await ctx.newPage(); await p.goto(BASE + '/como-funciona.html' + UTM); await p.waitForTimeout(100);
     await p.click('#cookie-recusar'); assert.ok(await p.isHidden('#cookie-faixa'));
     assert.strictEqual(JSON.parse(await p.evaluate(() => localStorage.getItem('antere_cookies'))).escolha, 'recusado');
     assert.deepStrictEqual(await consent(p), [['default', NEG], ['update', NEG]]);
@@ -650,16 +650,22 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.ok(!/gradient/i.test(h), 'sem gradiente');
     assert.ok(!/ecossistema|sem atrito|jornada/i.test(h.replace(/<script[\s\S]*?<\/script>/g, '')), 'linguagem');
     assert.ok(!/Quero minha proposta|Simule sua economia/.test(h), 'botões com o texto novo');
-    const secoes = ['topo', 'numeros', 'ganhos', 'para_quem', 'software', 'pagamentos', 'simulacao', 'como_funciona', 'final'];
+    const secoes = ['topo', 'final']; // 13/12, 15h50: "Receber proposta" no topo e no fim; WhatsApp como link secundário
     for (const l of secoes) {
       assert.ok(h.includes('data-local="' + l + '">Receber proposta</a>'), 'proposta em ' + l);
       assert.ok(h.includes('data-wa="inicio_' + l + '"'), 'WhatsApp em ' + l);
     }
     assert.ok(!/(mais de|\+)\s*\d+\s*(estabelecimentos|clientes)/i.test(h), 'sem volume de clientes');
     assert.ok(h.includes('<span class="selo">Novo na Antere</span>') && h.includes('href="https://pdvet.com.br/"') && h.includes('Revenda e implantação Antere.'), 'PDVet (pontos 1 a 3)');
-    assert.deepStrictEqual([...h.matchAll(/data-pendente="([^"]+)"/g)].map(m => m[1]), ['topo-subtitulo', 'problema-ganho', 'para-quem', 'quem-somos'], 'textos a aprovar marcados (13/12)');
+    assert.deepStrictEqual([...h.matchAll(/data-pendente="([^"]+)"/g)].map(m => m[1]), ['topo-subtitulo', 'problema-ganho', 'para-quem', 'quem-somos-termo'], 'textos a aprovar marcados (13/12)');
+    assert.ok(!h.includes('id="wa-float"'), 'sem bolha flutuante do WhatsApp');
+    assert.ok(!/acaba o erro|em instantes/i.test(h), 'frases retiradas (13/12, 15h50)');
+    for (const n of ['<b>0</b><span>redigitação de valor</span>', '<b>minutos</b>', '<b>&lt; 2 min</b>', '<b>até 10</b><span>dias úteis para a ativação</span>']) assert.ok(h.includes(n), 'número ' + n);
+    for (const f of ['Venda no PDV', 'Valor na maquininha', 'Conferência do recebível']) assert.ok(h.includes('<b>' + f + '</b>'), 'diagrama ' + f);
+    const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8').match(/— Antere \(([^)]+)\)/)[1];
+    assert.ok(h.includes('A Antere é uma marca de ' + pol + '.'), 'Quem somos com o nome da política');
     assert.ok(h.includes('<summary>Tem mensalidade?</summary><p>Sim. A mensalidade varia conforme o número de caixas e os produtos que você escolher. O valor exato vem na sua proposta, sem compromisso.</p>'), 'mensalidade (Rodrigo, 13/12)');
-    assert.ok(/var OFICIAL=\/\^\(www\\\.\)\?antere\\\.com\\\.br\$\/\.test\(window\.location\.hostname\)/.test(h), 'prévia: proposta desligada fora do site oficial');
+    assert.ok(fs.readFileSync(path.join(PUB, 'site-config.js'), 'utf8').includes("if(/^(www\\.)?antere\\.com\\.br$/.test(window.location.hostname))return;"), 'prévia: formulários desligados fora do site oficial, em todas as páginas');
     assert.ok(fs.readFileSync(path.join(PUB, '_headers'), 'utf8').includes('https://:branch.antere-site.pages.dev/*\n  X-Robots-Tag: noindex'), 'prévia com noindex');
     for (const id of ['produtos', 'pdvet', 'tef-paygo', 'gateway', 'c6-pay', 'c6-bank']) assert.ok(h.includes('id="' + id + '"'), 'âncora ' + id);
     // a tabela da mini simulação é a mesma da calculadora
@@ -667,12 +673,14 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.deepStrictEqual(tab(h), tab(fs.readFileSync(path.join(PUB, 'calculadora.html'), 'utf8')));
     const { ctx } = await contexto(b, { viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); await p.goto(BASE + '/'); await semNavegar(p);
     const c = await ctx.newPage(); await c.goto(BASE + '/calculadora.html');
+    assert.strictEqual(await p.textContent('#sim-res'), 'Preencha os dois campos para simular', 'estado inicial');
+    assert.match(await p.textContent('.premissa'), /crédito à vista, recebimento em D\+1/);
     for (const [fat, taxa] of [['5000', '3,99'], ['20000', '3,5'], ['45000', '4,2']]) {
       await p.fill('#sim-fat', fat); await p.fill('#sim-taxa', taxa);
       await c.fill('#fatCredito', fat); await c.fill('#taxaCredito', taxa); await c.evaluate(() => calcular());
       assert.strictEqual(await p.textContent('#sim-res'), await c.textContent('#econMensal'), fat + ' a ' + taxa);
     }
-    assert.match(await p.textContent('#sim-info'), /Sujeito a análise/);
+    assert.match(await p.textContent('.premissa'), /Sujeito a análise/);
     const cu = await eventos(c, 'calculadora_uso');
     assert.strictEqual(cu.length, 1, 'calculadora: um evento de uso por página');
     assert.deepStrictEqual(Object.keys(cu[0]).sort(), ['faixa', 'modo', 'pagina'], 'calculadora: só faixa e modo');
@@ -681,8 +689,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.deepStrictEqual(Object.keys(usos[0]).sort(), ['faixa', 'local', 'modo', 'pagina'], 'nenhum valor digitado no evento');
     await p.click('a[data-local="final"]');
     assert.deepStrictEqual((await eventos(p, 'proposta_click')).map(e => e.local), ['final']);
-    const wa = await p.$$eval('a.btn-wa', as => as.filter(a => !a.closest('.final')).map(a => getComputedStyle(a).borderColor));
-    assert.ok(wa.length >= 8 && wa.every(x => x === wa[0]), 'WhatsApp com a mesma cor (verde) fora da faixa final');
+    assert.strictEqual(await p.$$eval('a.link-wa', as => as.length), 2, 'WhatsApp como link secundário no topo e no fim');
     await ctx.close();
   });
   await t('política (05/11): seção 5 com Chatwoot, Brevo/Emailable, Slack, Anthropic e Cloudflare; PayGo, C6 Bank e PDVet no parágrafo dos parceiros; data do dia da publicação (04/11)', async () => {

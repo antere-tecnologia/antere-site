@@ -44,7 +44,10 @@ a{color:var(--accent)}
 .btn-wa{background:transparent;color:var(--wa);border-color:var(--wa)}
 .btn-wa:hover{background:var(--wa);color:#fff}
 .btn-wa svg{width:20px;height:20px;flex:none}
-.ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;margin-top:1.6rem}
+.link-wa{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--wa);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.link-wa svg{width:20px;height:20px;flex:none}
+.final .link-wa{color:var(--on-accent)}
 
 /* barra do topo */
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -80,7 +83,13 @@ section.alt{background:var(--bg-2)}
 .hero .lede{margin-top:1rem}
 .hero .publico{margin-top:.9rem;color:var(--ink-3);font-size:.98rem}
 .hero-arte{position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:22px;padding:clamp(1rem,3vw,1.6rem);min-height:280px}
-.hero-arte svg{display:block;width:100%;height:auto}
+.fluxo{list-style:none;margin:0;padding:.4rem 0 1.4rem;display:grid;gap:1.4rem;position:relative}
+.fluxo li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:.9rem;align-items:center;position:relative}
+.fluxo li:not(:last-child)::after{content:"";position:absolute;left:21px;top:48px;height:1.1rem;border-left:2px dashed var(--accent)}
+.fluxo .ic{grid-row:span 2;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent-tint);color:var(--accent)}
+.fluxo .ic svg{width:22px;height:22px}
+.fluxo b{font-family:var(--font-display);font-weight:600}
+.fluxo small{color:var(--ink-3)}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-arte{min-height:0}}
 
 /* 2. prova rápida */
@@ -133,6 +142,7 @@ section.alt{background:var(--bg-2)}
 .sim .res{background:var(--accent-tint);border-radius:18px;padding:1.3rem;display:grid;gap:.5rem;align-content:center}
 .sim .res .valor{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;color:var(--accent-ink)}
 .sim .res small{color:var(--ink-2);font-size:.9rem}
+.sim .res .valor.vazio{font-size:1.05rem;font-weight:600;color:var(--ink-2)}
 @media (max-width:760px){.sim{grid-template-columns:1fr}}
 
 /* 8. como funciona */
@@ -171,6 +181,4 @@ footer a{color:var(--ink-2);text-decoration:none}
 footer a:hover{text-decoration:underline}
 footer .legal a{text-decoration:underline}
 
-/* WhatsApp flutuante: no celular vira só o ícone */
-@media (max-width:760px){.wa-float{padding:.75rem!important;gap:0!important}.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}

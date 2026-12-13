@@ -16,16 +16,15 @@ function getFaixa(t){if(t<=8000)return 'ate_8k';if(t<=30000)return '8k_30k';retu
 function ev(nome,dados){try{if(typeof window.gtag==='function')window.gtag('event',nome,dados)}catch(e){}}
 window.antereSimInicio=function(fat,taxa){var f=getFaixa(fat),c6=TABELA_C6[MODO][f];return {faixa:f,economia:Math.max(0,(fat*taxa/100)-(fat*c6.credito/100))}};
 var fat=document.getElementById('sim-fat'),tx=document.getElementById('sim-taxa'),res=document.getElementById('sim-res'),info=document.getElementById('sim-info'),usou=false;
+if(res)res.classList.add('vazio');
 function atualiza(){var F=parseNumero(fat.value),T=parseNumero(tx.value),r=window.antereSimInicio(F,T);
+ if(!(F>0&&T>0)){res.textContent='Preencha os dois campos para simular';res.classList.add('vazio');info.textContent='';return}
+ res.classList.remove('vazio');
  res.textContent=r.economia.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
- info.textContent='Estimativa com a tabela do C6 Pay, recebimento em D+1'+(F>0?', faixa '+NOME_FAIXA[r.faixa]:'')+'. Sujeito a análise.';
+ info.textContent='Sua faixa de taxa C6 Pay: '+NOME_FAIXA[r.faixa]+'.';
  if(!usou&&F>0&&T>0){usou=true;ev('simulacao_uso',{local:'inicio',faixa:r.faixa,modo:MODO,pagina:window.location.pathname})}}
 if(fat&&tx){fat.addEventListener('input',atualiza);tx.addEventListener('input',atualiza)}
-/* Prévia (13/12): fora do site oficial (ex.: endereço de prévia do Cloudflare), "Receber proposta" não abre o formulário real,
-   para nenhum teste de navegação gravar lead. */
-var OFICIAL=/^(www\.)?antere\.com\.br$/.test(window.location.hostname);
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="/form/proposta"],a[href*="proposta.html"]'):null;if(!a)return;
- if(!OFICIAL){e.preventDefault();e.stopImmediatePropagation();alert('Prévia: o formulário de proposta fica desligado aqui. No site oficial, este botão abre o formulário.');return}
  ev('proposta_click',{local:a.getAttribute('data-local')||'link',pagina:window.location.pathname})},true);
 })();
 </script>
