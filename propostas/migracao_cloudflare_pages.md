@@ -573,3 +573,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   `#DDDCD6`, sem sombra. Contraste no branco: secundário 6,93, roxo 7,10, APROVADA no cupom 4,63 (AA). Divisórias `#DDDCD6` visíveis
   sobre o branco (conferido nas capturas). Escuro sem mudança. Teste 36 ok.
 - **Dom 13/12, Rodrigo:** divisórias `#CFCEC7` no tema claro (um tom mais escuras sobre o branco); escuro sem mudança. Teste 36 ok.
+- **Dom 13/12, 17h20, Rodrigo (substitui o ponto 21):** site sempre claro, com fundo branco, mesmo com o aparelho no modo escuro. Página
+  inicial sem tema escuro (sem `prefers-color-scheme: dark`, `color-scheme: light`, logo claro sempre), PR #5 `f9439e0`; demais
+  páginas na fase 2. Conferido com o aparelho em modo escuro (390 e 1280 px): fundo branco, texto #101010, cupom #F6F6F3, 0 px de rolagem
+  lateral. Teste 36 ok.
