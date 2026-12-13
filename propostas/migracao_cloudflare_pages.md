@@ -595,3 +595,11 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
 - **Dom 13/12, 17h34, Rodrigo:** todas as páginas internas (como-funciona, solucoes, calculadora, sobre, contato) ganham o layout novo hoje;
   substitui a decisão das 15h49. Prévia até 20h30, PR pronto até 21h, merge do Rodrigo; o que não ficar bom fica fora. A fase 2 do TEC-85
   passa a ter só o que surgir depois da publicação.
+- **Dom 13/12, ~17h55, páginas internas no layout novo:** como-funciona, solucoes, calculadora, sobre, contato e 404 (gerador único
+  `_src/inicio/montar_inicio.py` + `paginas/`), commit `f9154c2` no `claude/redesenho-inicio`. PR pronto para merge:
+  https://github.com/antere-tecnologia/antere-site/pull/6 (mergeable, clean). Teste 36 ok. Prévia real conferida (cinco páginas: 200,
+  `noindex`, igual ao branch, fundo branco com o aparelho em modo escuro). Checagem do build de produção nas 7 páginas: links reais de proposta
+  (com ref e UTM) e `wa.me`, sem `noindex`, sem aviso de prévia, medição disparando, Pix na regra de 13/12, os quatro números na inicial e em
+  Como funciona, sempre claro. Fora do PR: `proposta.html` (formulário) e as 3 páginas legais, que seguem como estão.
+  - Volta: rollback para o deploy de produção do `66b5a66` (`6eb9ed4c`) e revert do PR #6.
+  - Fase 2 do TEC-85: sem as páginas internas; só o que surgir depois da publicação.
