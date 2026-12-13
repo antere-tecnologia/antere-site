@@ -565,3 +565,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     `antere-site`: `&& if [ -f cloudflare/previa.sh ]; then sh cloudflare/previa.sh dist-www; fi`. Até lá, a camada JS bloqueia (conferido
     no endereço real: 0 pedidos ao formulário).
   - A mensagem do Rodrigo chegou cortada no fim do "Aceite"; o que veio foi aplicado.
+- **Dom 13/12, Rodrigo:** o comando de build do Cloudflare não muda (vale também para a produção); a prévia fica com a proteção por script e o
+  `noindex` (cabeçalho). `cloudflare/previa.sh` fica no repositório, sem uso. O fim cortado do "Aceite" não traz critério novo (números de
+  processo, mini simulação com a lógica e os estados, contraste AA no escuro, conferência em 390 px e no computador, claro e escuro: já cobertos).
+  "Quem implanta": o Rodrigo passa o termo do contrato até qua 16/12; se não chegar, publica com o nome da empresa, como está.
