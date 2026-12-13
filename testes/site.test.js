@@ -89,7 +89,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok(!/<a\b[^>]*href="[^"]*proposta\.html/.test(h), f);
     }
   });
-  await t('chave desligada (simulada, o caminho de volta): nenhum botão aponta para o formulário novo; 21 links seguem em /form/proposta com UTM e ref; 1 conversão por clique', async () => {
+  await t('chave desligada (simulada, o caminho de volta): nenhum botão aponta para o formulário novo; 27 links seguem em /form/proposta com UTM e ref; 1 conversão por clique', async () => {
     const { ctx } = await contexto(b, { chave: false }); let total = 0;
     for (const pg of PAGINAS) {
       const p = await ctx.newPage(); await p.goto(BASE + '/' + pg + UTM); await semNavegar(p);
@@ -106,7 +106,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok((await eventos(p, 'conversion')).every(e => e.send_to === SEND_TO));
       total += hs.length; await p.close();
     }
-    assert.strictEqual(total, 21); // 13/12: a inicial tem "Receber proposta" no topo, no fim, no cabeçalho e no menu do celular
+    assert.strictEqual(total, 27); // 13/12: layout novo em todas as páginas (cabeçalho, menu do celular, rodapé e o botão principal de cada página)
     await ctx.close();
   });
   await t('chave desligada (simulada): /proposta.html leva ao formulário antigo, com as UTM', async () => {
@@ -119,7 +119,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
   });
 
   // ---------------- chave ligada (simulada) ----------------
-  await t('chave ligada (o site-config.js publicado): os 21 links vão para /proposta.html com UTM e ref, e o clique não conta conversão', async () => {
+  await t('chave ligada (o site-config.js publicado): os 27 links vão para /proposta.html com UTM e ref, e o clique não conta conversão', async () => {
     const { ctx } = await contexto(b); let total = 0;
     for (const pg of PAGINAS) {
       const p = await ctx.newPage(); await p.goto(BASE + '/' + pg + UTM); await semNavegar(p);
@@ -130,7 +130,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.strictEqual((await eventos(p, 'conversion')).length, 0, pg);
       total += hs.length; await p.close();
     }
-    assert.strictEqual(total, 21); // 13/12: a inicial tem "Receber proposta" no topo, no fim, no cabeçalho e no menu do celular
+    assert.strictEqual(total, 27); // 13/12: layout novo em todas as páginas (cabeçalho, menu do celular, rodapé e o botão principal de cada página)
     await ctx.close();
   });
 
@@ -484,46 +484,24 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
   });
 
   // ---------------- WhatsApp ----------------
-  await t('WhatsApp flutuante em todas as páginas e nas legais, com a mensagem e a origem; clique vira evento whatsapp_click, sem conversão', async () => {
+  await t('WhatsApp (13/12): nas 7 páginas, link secundário (sem bolha) com a mensagem e a origem; nas legais, a bolha de antes; clique vira whatsapp_click, sem conversão', async () => {
     const { ctx } = await contexto(b);
-    for (const pg of [...PAGINAS.filter(x => x !== 'index.html'), ...LEGAIS]) { // a inicial redesenhada não tem a bolha (13/12)
+    for (const pg of [...PAGINAS, ...LEGAIS]) {
       const p = await ctx.newPage(); await p.goto(BASE + '/' + pg + UTM); await semNavegar(p);
-      const f = p.locator('#wa-float'); assert.strictEqual(await f.count(), 1, pg);
-      assert.strictEqual((await f.textContent()).trim(), 'Fale com a gente');
+      const legal = pg.startsWith('legal/');
+      assert.strictEqual(await p.locator('#wa-float').count(), legal ? 1 : 0, pg + ': bolha');
+      const f = legal ? p.locator('#wa-float') : p.locator('a[data-wa]:visible').first();
       const u = new URL(await f.getAttribute('href'));
       assert.strictEqual(u.origin + u.pathname, 'https://wa.me/5511955032670');
       assert.strictEqual(u.searchParams.get('text'), 'Olá! Vim pelo site da Antere\n\nOrigem: google / cpc / pagamento_integrado', pg);
       await f.click();
-      const ev = await eventos(p, 'whatsapp_click'); assert.strictEqual(ev.length, 1, pg); assert.strictEqual(ev[0].local, 'flutuante'); assert.strictEqual(ev[0].utm_campaign, 'pagamento_integrado');
+      const ev = await eventos(p, 'whatsapp_click'); assert.strictEqual(ev.length, 1, pg); assert.strictEqual(ev[0].utm_campaign, 'pagamento_integrado');
       assert.strictEqual((await eventos(p, 'conversion')).length, 0, pg);
       await p.close();
     }
-    const p = await ctx.newPage(); await p.goto(BASE + '/sobre.html');
-    assert.strictEqual(new URL(await p.getAttribute('#wa-float', 'href')).searchParams.get('text'), 'Olá! Vim pelo site da Antere');
     await ctx.close();
   });
 
-  await t('celular (390×844): o botão flutuante nunca fica visível por cima de um "Quero minha proposta"', async () => {
-    const { ctx } = await contexto(b, { viewport: { width: 390, height: 844 } }); let checagens = 0, ocultou = 0;
-    for (const pg of PAGINAS.filter(x => x !== 'index.html')) {
-      const p = await ctx.newPage(); await p.goto(BASE + '/' + pg);
-      const altura = await p.evaluate(() => document.documentElement.scrollHeight);
-      for (let y = 0; y <= altura; y += 60) {
-        await p.evaluate((yy) => window.scrollTo(0, yy), y); await p.waitForTimeout(30);
-        const r = await p.evaluate(() => {
-          const f = document.getElementById('wa-float'), fr = f.getBoundingClientRect(), vis = getComputedStyle(f).visibility !== 'hidden';
-          const cobre = [...document.querySelectorAll('a[href*="/form/proposta"], a[href*="proposta.html"]')].some(c => { if (!c.offsetParent) return false; const b = c.getBoundingClientRect(); return b.width && b.left < fr.right && b.right > fr.left && b.top < fr.bottom && b.bottom > fr.top; });
-          return { vis, cobre };
-        });
-        checagens++; if (r.cobre) { ocultou++; assert.ok(!r.vis, pg + ' y=' + y); }
-      }
-      await p.close();
-    }
-    assert.ok(checagens > 100 && ocultou > 0, checagens + ' ' + ocultou);
-    await ctx.close();
-  });
-
-  // ---------------- aviso de cookies (chave ANTERE_COOKIES) ----------------
   await t('cookies: site-config.js publicado com a chave do aviso ligada (17/10/2026, Consent Mode v2)', async () => {
     assert.match(fs.readFileSync(path.join(PUB, 'site-config.js'), 'utf8'), /^window\.ANTERE_COOKIES = true;/m);
     assert.match(fs.readFileSync(path.join(SRC, 'componentes.py'), 'utf8'), /^window\.ANTERE_COOKIES = true;/m, 'gerador igual ao publicado');
@@ -558,8 +536,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.ok(ordem.indexOf('consent:default') >= 0 && ordem.indexOf('consent:default') < ordem.indexOf('config'), ordem.join(','));
     assert.deepStrictEqual(await consent(p), [['default', NEG]]);
     assert.ok(await p.evaluate(() => window.dataLayer.some(a => a[0] === 'set' && a[1] === 'ads_data_redaction' && a[2] === true)));
-    const fb = await p.evaluate(() => document.getElementById('wa-float').getBoundingClientRect().bottom), cf = await p.evaluate(() => document.getElementById('cookie-faixa').getBoundingClientRect().top);
-    assert.ok(fb <= cf, 'WhatsApp por baixo da faixa');
+    if (await p.$('#wa-float')) { const fb = await p.evaluate(() => document.getElementById('wa-float').getBoundingClientRect().bottom), cf = await p.evaluate(() => document.getElementById('cookie-faixa').getBoundingClientRect().top); assert.ok(fb <= cf, 'WhatsApp por baixo da faixa'); } // 13/12: as 7 páginas não têm mais a bolha
     await p.click('#cookie-recusar');
     assert.ok(await p.isHidden('#cookie-faixa')); assert.strictEqual(JSON.parse(await p.evaluate(() => localStorage.getItem('antere_cookies'))).escolha, 'recusado');
     assert.deepStrictEqual(await consent(p), [['default', NEG], ['update', NEG]]);
@@ -598,10 +575,10 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.strictEqual(JSON.parse(await p.evaluate(() => localStorage.getItem('antere_cookies'))).escolha, 'recusado');
     assert.deepStrictEqual(await consent(p), [['default', NEG], ['update', NEG]]);
     // WhatsApp com "Recusar": link, mensagem com a origem e o evento whatsapp_click
-    await semNavegar(p); const f = p.locator('#wa-float');
+    await semNavegar(p); const f = p.locator('a[data-wa]:visible').first(); // 13/12: link secundário no lugar da bolha
     const u = new URL(await f.getAttribute('href')); assert.strictEqual(u.origin + u.pathname, 'https://wa.me/5511955032670');
     assert.strictEqual(u.searchParams.get('text'), 'Olá! Vim pelo site da Antere\n\nOrigem: google / cpc / pagamento_integrado');
-    await f.click(); const ev = await eventos(p, 'whatsapp_click'); assert.strictEqual(ev.length, 1); assert.strictEqual(ev[0].local, 'flutuante');
+    await f.click(); const ev = await eventos(p, 'whatsapp_click'); assert.strictEqual(ev.length, 1);
     for (const pg of ['sobre.html', 'legal/termos.html']) { await p.goto(BASE + '/' + pg); await p.waitForTimeout(100); assert.strictEqual(await p.locator('#cookie-faixa').count(), 0, 'perguntou de novo: ' + pg); assert.deepStrictEqual(await consent(p), [['default', NEG]], pg); }
     // formulário com "Recusar" (chave do formulário publicada, sem ?previa=1): etapa 1, conversão, etapa 2, tela final
     await p.goto(BASE + '/proposta.html?ref=site_institucional'); await p.waitForTimeout(100);
@@ -635,12 +612,15 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.ok(ler('proposta.html').includes('content="C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank."'));
     const calc = ler('calculadora.html');
     assert.ok(calc.includes('content="Simule quanto sua empresa economiza com as taxas do C6 Pay e o Pix grátis e ilimitado no C6 Bank, comparando com o que paga hoje."'));
-    assert.ok(calc.includes('Compare o que você paga hoje com as taxas do C6 Pay e o Pix grátis e ilimitado no C6 Bank. É só uma simulação: nada é enviado.'));
-    assert.ok(calc.includes('Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>') && calc.includes('Faturamento mensal recebido via PIX'));
+    assert.ok(calc.includes('Compare o que você paga hoje com as taxas do C6 Pay. É só uma simulação: nada é enviado.'));
+    assert.ok(calc.includes('<p class="publico">Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>') && calc.includes('<b>Pix</b><label for="fatPix">Recebido no mês'));
     // 13/12: a página inicial redesenhada traz a regra do Pix na linha "Pix" e o C6 Pay sem o Pix
     assert.ok(ler('index.html').includes('<b>Pix</b><span class="txt">Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.'));
     assert.ok(ler('index.html').includes('<b>C6 Pay</b><span class="txt">Cartão, voucher, aproximação e link,'));
-    assert.ok(ler('solucoes.html').includes('<li>Cartão, voucher, aproximação e link</li>') && ler('solucoes.html').includes('Conta empresarial com PIX e boletos'));
+    const sol = ler('solucoes.html');
+    assert.ok(sol.includes('<li>Cartão, voucher, aproximação e link</li>') && sol.includes('Conta empresarial com Pix e boletos'));
+    assert.ok(sol.includes('<li>Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</li>'), 'Pix em Soluções');
+    for (const f of PAGINAS) assert.ok(!/como em qualquer banco|terminais (e caixas )?ilimitados|caixas ilimitados/i.test(ler(f)), f + ': Pix e terminais');
   });
 
   await t('página inicial redesenhada (SIT-05, 13/12): slogan, botões, cores, Pix, pendências e mini simulação igual à calculadora', async () => {
@@ -737,6 +717,40 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       fs.rmSync(d, { recursive: true, force: true });
     }
   });
+  await t('layout novo em todas as páginas (13/12 17h34): sempre claras, mesmo tema, cabeçalho e rodapé; um botão principal; calculadora com os estados', async () => {
+    const ler = (f) => fs.readFileSync(path.join(PUB, f), 'utf8'), cssDe = (h) => h.match(/<style>([\s\S]*?)<\/style>/)[1];
+    const cab = (h) => h.slice(h.indexOf('<header class="top">'), h.indexOf('</header>')).replace(/ aria-current="page"/g, '');
+    const rod = (h) => h.slice(h.indexOf('<footer>'), h.indexOf('</footer>'));
+    const base = ler('index.html');
+    for (const f of PAGINAS) {
+      const h = ler(f);
+      assert.strictEqual(cssDe(h), cssDe(base), f + ': mesmo tema');
+      assert.ok(!/prefers-color-scheme:\s*dark/.test(h) && h.includes('<meta name="color-scheme" content="light">'), f + ': sempre claro');
+      assert.strictEqual(cab(h), cab(base), f + ': mesmo cabeçalho'); assert.strictEqual(rod(h), rod(base), f + ': mesmo rodapé');
+      assert.ok(!h.includes('id="wa-float"') && !/class="eyebrow"/.test(h), f + ': sem bolha e sem sobrancelhas');
+      const principais = [...h.slice(h.indexOf('<main>'), h.indexOf('</main>')).matchAll(/class="btn btn-primary"/g)].length;
+      assert.strictEqual(principais, f === 'index.html' ? 2 : 1, f + ': botões principais no conteúdo');
+      assert.ok(!/(mais de|\+)\s*\d+\s*(estabelecimentos|clientes)|atende parceiros como/i.test(h), f + ': sem volume nem cliente citado');
+    }
+    const { ctx } = await contexto(b, { viewport: { width: 390, height: 844 } });
+    for (const f of PAGINAS) {
+      const cx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
+      await cx.route('**/*', r => { const u = new URL(r.request().url()); return u.origin === BASE ? r.fulfill({ body: fs.readFileSync(path.join(PUB, u.pathname.slice(1) || 'index.html')), contentType: 'text/html' }) : r.abort(); });
+      const q = await cx.newPage(); await q.goto(BASE + '/' + f);
+      assert.strictEqual(await q.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)', f + ': claro com o aparelho escuro');
+      assert.strictEqual(await q.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), 0, f + ': sem rolagem lateral');
+      await cx.close();
+    }
+    const p = await ctx.newPage(); await p.goto(BASE + '/calculadora.html');
+    assert.strictEqual(await p.textContent('#calc-estado'), 'Preencha os campos para simular.');
+    assert.ok(await p.isHidden('#calc-valores'), 'sem R$ 0 no início');
+    await p.fill('#fatCredito', '20000'); await p.fill('#taxaCredito', '3,5');
+    assert.ok(await p.isVisible('#calc-valores')); assert.match(await p.textContent('#econMensal'), /^R\$\s110$/);
+    await p.fill('#taxaCredito', '2,5'); assert.strictEqual(await p.textContent('#calc-estado'), 'Sua taxa atual já é menor neste cenário.');
+    await p.fill('#taxaCredito', '2,95'); assert.strictEqual(await p.textContent('#calc-estado'), 'Neste cenário não há economia: sua taxa atual é igual à estimada.');
+    assert.ok((await p.textContent('.cupom')).includes('R$ 86,40'));
+    await ctx.close();
+  });
   await t('política (05/11): seção 5 com Chatwoot, Brevo/Emailable, Slack, Anthropic e Cloudflare; PayGo, C6 Bank e PDVet no parágrafo dos parceiros; data do dia da publicação (04/11)', async () => {
     const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8'), s5 = pol.slice(pol.indexOf('<h2>5.'), pol.indexOf('<h2>6.'));
     const itens = [...s5.matchAll(/<li><strong>([^<]+)<\/strong>/g)].map(m => m[1]);
@@ -762,14 +776,14 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
   });
   await t('404 com o menu igual ao das outras páginas e sem item destacado; topo das 3 páginas legais com a razão social (10/11)', async () => {
     const menu = (pg) => { const s = fs.readFileSync(path.join(PUB, pg), 'utf8'); return s.match(/<nav class="menu"[^>]*>(.*?)<\/nav>/)[1]; };
-    assert.strictEqual(menu('404.html'), menu('index.html').replace(' aria-current="page"', '').replace(/<a class="btn btn-primary menu-cta"[^>]*>Receber proposta<\/a>/, '')); // 13/12: a inicial tem o botão no menu do celular
+    assert.strictEqual(menu('404.html'), menu('index.html').replace(' aria-current="page"', '')); // 13/12: todas com o mesmo menu (botão do celular incluído)
     assert.ok(!menu('404.html').includes('aria-current'));
     for (const pg of LEGAIS) assert.match(fs.readFileSync(path.join(PUB, pg), 'utf8'), /<div class="updated">Última atualização: [^<]+ — Antere \(F de Carvalho Spahn Consultoria em Tecnologia da Informação Ltda\)<\/div>/, pg);
     assert.match(fs.readFileSync(path.join(PUB, 'legal', 'exclusao-dados.html'), 'utf8'), /Última atualização: 11 de setembro de 2026 — /);
   });
   await t('Sobre: "Quem acompanha você" / Equipe comercial Antere; nenhum "Fernanda" em public/ nem no gerador', async () => {
     const h = fs.readFileSync(path.join(PUB, 'sobre.html'), 'utf8');
-    assert.ok(h.includes('<span class="eyebrow">Quem acompanha você</span><h3>Equipe comercial Antere</h3><p>Assina as propostas e acompanha cada cliente, da proposta até a ativação.</p>'));
+    assert.ok(h.includes('<b>Equipe comercial Antere</b><span>Assina as propostas e acompanha cada cliente, da proposta até a ativação.</span>')); // 13/12: layout novo
     const todos = [...PAGINAS, ...LEGAIS, 'proposta.html', 'sitemap.xml', 'robots.txt'].map(f => path.join(PUB, f)).concat(fs.readdirSync(SRC).filter(f => f.endsWith('.py')).map(f => path.join(SRC, f)));
     for (const f of todos) assert.ok(!/fernanda/i.test(fs.readFileSync(f, 'utf8')), f);
   });
