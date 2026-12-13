@@ -577,3 +577,13 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   inicial sem tema escuro (sem `prefers-color-scheme: dark`, `color-scheme: light`, logo claro sempre), PR #5 `f9439e0`; demais
   páginas na fase 2. Conferido com o aparelho em modo escuro (390 e 1280 px): fundo branco, texto #101010, cupom #F6F6F3, 0 px de rolagem
   lateral. Teste 36 ok.
+- **Dom 13/12, 17h25, Rodrigo:** visual da página inicial APROVADO; publicação HOJE (no lugar de qui 17/12). "Quem implanta" sai só com o
+  nome da empresa; o termo do contrato entra depois.
+  - PR #5 contém a `main` (`2c810b9`) e os PRs #2 e #4 (heads `30b0a34` e `33a16b9` são ancestrais do `f9439e0`); teste 36 ok; tirado do
+    rascunho (mergeable, clean); build da prévia "success".
+  - Checagem do build de produção (simulado com o comando de build do painel sobre o `f9439e0`, host `www`): 5 links do formulário do n8n
+    no HTML (no ar, a chave do formulário os leva a `/proposta.html` com `ref` e UTM) e 3 links `wa.me`; sem `noindex` (o `X-Robots-Tag` do
+    `_headers` vale só para `*.antere-site.pages.dev` de branch); sem aviso de demonstração; tag do Google carregando e eventos
+    `proposta_click` e `whatsapp_click` disparando; Pix na regra de 13/12; os quatro números; fundo branco com o aparelho em modo escuro.
+  - Volta: no Cloudflare, `antere-site` → Deployments → deploy de produção anterior `8215b4d1` (`2c810b9`) → "Rollback to this
+    deployment"; depois, no GitHub, "Revert" no PR #5 e merge do PR de reversão, para a `main` voltar a bater com o que está no ar.
