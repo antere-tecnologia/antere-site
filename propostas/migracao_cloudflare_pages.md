@@ -613,3 +613,11 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   `66b5a66`. Checagem de produção adiada. PR #7 aprovado pelo Rodrigo e tirado do rascunho; a base passa para `main` logo depois do merge
   do #6 (antes disso, o #7 levaria junto todo o #6). Horários: a partir daqui, sempre de Brasília. Os horários "20h56" e "21h02" do
   relatório anterior estavam em UTC (eram 17h56 e 18h02 de Brasília). O lembrete de seg 14/12 21h40 já estava em Brasília (00h40 UTC).
+- **Dom 13/12, 18h51 (Brasília): merge do PR #6** pelo Rodrigo, `main` em `d30e91e`. Deploy do Cloudflare com sucesso (antere-site e
+  antere-legal). Conferência de produção às ~18h55: as 7 páginas em `www` iguais byte a byte à `main`, status 200 e servidas pelo Cloudflare;
+  endereço inexistente dá 404. No navegador, com o aparelho em modo escuro, celular e computador: fundo branco; links de proposta para
+  `/proposta.html?ref=site_institucional` com as UTM da visita; WhatsApp com "Olá! Vim pelo site da Antere" e a origem; sem `noindex`, sem
+  aviso de demonstração, sem bolha do WhatsApp; tag do Google carregada. Nada enviado. Capturas enviadas ao Rodrigo.
+  - PR #7 (formulário claro): base trocada para `main` às 18h53; 1 commit, sem conflito; pronto para o merge do Rodrigo.
+  - Lembrete de seg 14/12 21h40 (Brasília): tirada a menção à limpeza das 22h12 da Operação; passa a conferir também o formulário se o #7 entrar.
+  - Volta do #6: rollback para o deploy do `66b5a66` (`6eb9ed4c`) e revert do PR #6.
