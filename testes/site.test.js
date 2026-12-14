@@ -168,7 +168,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await p.goto(BASE + '/?utm_source=google&utm_medium=cpc&utm_campaign=pagamento_integrado&gclid=XYZ');
     await p.goto(BASE + '/proposta.html?previa=1&ref=site_institucional');
     assert.strictEqual(await p.locator('#wa-float').count(), 0, 'botão flutuante dentro do formulário');
-    assert.strictEqual(await p.textContent('.pf-destaque'), 'C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank.');
+    assert.strictEqual(await p.textContent('.pf-destaque'), 'C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.');
     assert.deepStrictEqual(await p.$$eval('#g-produtos label', ls => ls.map(l => [l.querySelector('input').type, l.querySelector('input').value, l.textContent.trim()])), [
       ['checkbox', 'tef', 'TEF integrado ao caixa'],
       ['checkbox', 'c6pay', 'C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%'],
@@ -608,7 +608,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok(!/condições reais C6 Pay|PIX grátis pela conta C6 Bank|política vigente do C6 Bank|aproximação, PIX e link|0,82% e Pix grátis/.test(h), f + ': Pix ligado ao C6 Pay ou a condição');
       assert.strictEqual(h.split(IG).length - 1, 1, f + ': um link do Instagram');
     }
-    assert.ok(ler('proposta.html').includes('<p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank.</p>'));
+    assert.ok(ler('proposta.html').includes('<p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>'));
     assert.ok(ler('proposta.html').includes('content="C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank."'));
     const calc = ler('calculadora.html');
     assert.ok(calc.includes('content="Simule quanto sua empresa economiza com as taxas do C6 Pay e o Pix grátis e ilimitado no C6 Bank, comparando com o que paga hoje."'));
@@ -886,6 +886,23 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await c.check('#c-lgpd'); await c.click('#c-btn'); await c.waitForFunction(() => /Recebemos/.test(document.getElementById('c-status').textContent));
     assert.strictEqual(reqs.length, 1); assert.deepStrictEqual(Object.keys(reqs[0]).sort(), ['email', 'mensagem', 'nome', 'telefone', 'website'], 'mesmo corpo de antes');
     await ctx.close();
+  });
+
+  await t('Pix (13/12 23h49): no corpo de todas as páginas, a frase do Pix grátis vem completa (somente no C6 Bank e a condição dos demais bancos); as meta descriptions podem ficar curtas', async () => {
+    const todas = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? todas(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+    const SEGUNDA = /^[.;] [Nn]os demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco\./;
+    let n = 0;
+    for (const arq of todas(PUB)) {
+      const h = fs.readFileSync(arq, 'utf8'), corpo = h.slice(h.indexOf('<body')).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      for (const m of corpo.matchAll(/Pix grátis e ilimitado/g)) {
+        const resto = corpo.slice(m.index + m[0].length);
+        assert.ok(resto.startsWith(' somente no C6 Bank'), path.relative(PUB, arq) + ': "somente no C6 Bank" depois de "Pix grátis e ilimitado"');
+        assert.ok(SEGUNDA.test(resto.slice(' somente no C6 Bank'.length)), path.relative(PUB, arq) + ': frase do Pix incompleta: "' + resto.slice(0, 90) + '"');
+        n++;
+      }
+    }
+    assert.ok(n >= 10, 'a frase aparece nas páginas (' + n + ')');
+    assert.ok(fs.readFileSync(path.join(PUB, 'proposta.html'), 'utf8').includes('<p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>'), 'faixa roxa do formulário, com o C6 Pay como estava');
   });
 
   await t('layout novo em todas as páginas (13/12 17h34): sempre claras, mesmo tema, cabeçalho e rodapé; um botão principal; calculadora com os estados', async () => {
