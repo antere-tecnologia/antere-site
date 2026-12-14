@@ -242,14 +242,14 @@ footer .legal a{text-decoration:underline}
 .toggle-opt{border-bottom:2px solid transparent}
 .toggle-opt.active{background:var(--cupom);color:var(--tinta);border-bottom-color:var(--roxo)}
 .linhas-calc{list-style:none;margin:0 0 1rem;padding:0}
-.linhas-calc li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:.6rem 1rem;padding:.9rem 0;border-bottom:1px dotted var(--fio);align-items:end}
+.linhas-calc li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:.6rem 1rem;padding:.9rem 0;border-bottom:1px dotted var(--fio);align-items:start}
 .linhas-calc li:first-child{border-top:1px dotted var(--fio)}
 .linhas-calc .n{font-family:var(--mono);color:var(--roxo);font-weight:600;align-self:center}
 .linhas-calc b{align-self:center}
-.linhas-calc label{display:grid;gap:.3rem;font-size:.88rem;font-weight:600;color:var(--tinta-2)}
+.linhas-calc label{display:grid;gap:.3rem;font-size:.88rem;font-weight:600;color:var(--tinta-2);grid-template-rows:auto auto auto;align-items:end} /* QA 13/12: rótulo de até 2 linhas embaixo, campo alinhado na linha, mensagem de erro abaixo sem empurrar o vizinho */
 .linhas-calc input{font:inherit;font-family:var(--mono);min-height:46px;padding:.55rem .7rem;border:1px solid var(--fio);border-radius:2px;background:var(--cupom);color:var(--tinta)}
 .linhas-calc input:focus{border-color:var(--roxo);outline:none}
-@media (max-width:700px){.linhas-calc li{grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1fr)}.linhas-calc b{grid-column:2 / 4}.linhas-calc label:first-of-type{grid-column:2}.linhas-calc label:last-of-type{grid-column:3}}
+@media (max-width:700px){.linhas-calc li{grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1fr)}.linhas-calc b{grid-column:2 / 4}.linhas-calc label:first-of-type{grid-column:2}.linhas-calc label:last-of-type{grid-column:3}.linhas-calc label{grid-template-rows:minmax(3.2em,auto) auto auto}}
 .btn-sec{background:transparent;color:var(--tinta);border:1px solid var(--tinta);min-height:44px}
 .btn-sec:hover{background:var(--cupom)}
 .extrato .valores{display:grid;gap:.3rem;font-family:var(--sans)}
@@ -262,6 +262,11 @@ footer .legal a{text-decoration:underline}
 @media (max-width:900px){.calc{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 .linhas-calc input,.sim input,.form input,.form textarea{width:100%;min-width:0}
+/* QA de 13/12 (BUG-02 e BUG-04): mensagem por campo nas calculadoras, em vermelho escuro com contraste AA; resultado bloqueado */
+.erro-campo{display:block;margin-top:.3rem;color:#B42318;font-family:var(--sans);font-size:.85rem;font-weight:600;line-height:1.35}
+.erro-campo:empty{display:none}
+.sim input[aria-invalid="true"],.linhas-calc input[aria-invalid="true"]{border-color:#B42318}
+.extrato .res .erro,#calc-estado.erro{color:#B42318}
 .link-wa{font-family:var(--sans)}
 </style>
 <meta name="robots" content="noindex">

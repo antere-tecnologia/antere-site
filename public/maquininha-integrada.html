@@ -242,14 +242,14 @@ footer .legal a{text-decoration:underline}
 .toggle-opt{border-bottom:2px solid transparent}
 .toggle-opt.active{background:var(--cupom);color:var(--tinta);border-bottom-color:var(--roxo)}
 .linhas-calc{list-style:none;margin:0 0 1rem;padding:0}
-.linhas-calc li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:.6rem 1rem;padding:.9rem 0;border-bottom:1px dotted var(--fio);align-items:end}
+.linhas-calc li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:.6rem 1rem;padding:.9rem 0;border-bottom:1px dotted var(--fio);align-items:start}
 .linhas-calc li:first-child{border-top:1px dotted var(--fio)}
 .linhas-calc .n{font-family:var(--mono);color:var(--roxo);font-weight:600;align-self:center}
 .linhas-calc b{align-self:center}
-.linhas-calc label{display:grid;gap:.3rem;font-size:.88rem;font-weight:600;color:var(--tinta-2)}
+.linhas-calc label{display:grid;gap:.3rem;font-size:.88rem;font-weight:600;color:var(--tinta-2);grid-template-rows:auto auto auto;align-items:end} /* QA 13/12: rótulo de até 2 linhas embaixo, campo alinhado na linha, mensagem de erro abaixo sem empurrar o vizinho */
 .linhas-calc input{font:inherit;font-family:var(--mono);min-height:46px;padding:.55rem .7rem;border:1px solid var(--fio);border-radius:2px;background:var(--cupom);color:var(--tinta)}
 .linhas-calc input:focus{border-color:var(--roxo);outline:none}
-@media (max-width:700px){.linhas-calc li{grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1fr)}.linhas-calc b{grid-column:2 / 4}.linhas-calc label:first-of-type{grid-column:2}.linhas-calc label:last-of-type{grid-column:3}}
+@media (max-width:700px){.linhas-calc li{grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1fr)}.linhas-calc b{grid-column:2 / 4}.linhas-calc label:first-of-type{grid-column:2}.linhas-calc label:last-of-type{grid-column:3}.linhas-calc label{grid-template-rows:minmax(3.2em,auto) auto auto}}
 .btn-sec{background:transparent;color:var(--tinta);border:1px solid var(--tinta);min-height:44px}
 .btn-sec:hover{background:var(--cupom)}
 .extrato .valores{display:grid;gap:.3rem;font-family:var(--sans)}
@@ -262,6 +262,11 @@ footer .legal a{text-decoration:underline}
 @media (max-width:900px){.calc{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 .linhas-calc input,.sim input,.form input,.form textarea{width:100%;min-width:0}
+/* QA de 13/12 (BUG-02 e BUG-04): mensagem por campo nas calculadoras, em vermelho escuro com contraste AA; resultado bloqueado */
+.erro-campo{display:block;margin-top:.3rem;color:#B42318;font-family:var(--sans);font-size:.85rem;font-weight:600;line-height:1.35}
+.erro-campo:empty{display:none}
+.sim input[aria-invalid="true"],.linhas-calc input[aria-invalid="true"]{border-color:#B42318}
+.extrato .res .erro,#calc-estado.erro{color:#B42318}
 .link-wa{font-family:var(--sans)}
 </style>
 </head>
@@ -466,16 +471,18 @@ var TABELA_C6 = {
 };
 var NOME_FAIXA = { ate_8k: "até R$ 8 mil/mês", "8k_30k": "R$ 8 mil a R$ 30 mil/mês", acima_30k: "acima de R$ 30 mil/mês" };
 var MODO = 'D1';
-function parseNumero(str){if(!str)return 0;var l=String(str).replace(/[R$\s]/g,'').replace(/\./g,'').replace(',','.').replace('%','');var n=parseFloat(l);return isNaN(n)?0:n}
 function getFaixa(t){if(t<=8000)return 'ate_8k';if(t<=30000)return '8k_30k';return 'acima_30k'}
 function ev(nome,dados){try{if(typeof window.gtag==='function')window.gtag('event',nome,dados)}catch(e){}}
-/* total: cartão no mês (define a faixa); fat: crédito à vista (base); taxa: taxa atual no crédito à vista, em % */
-window.antereSimInicio=function(total,fat,taxa){var f=getFaixa(Math.max(total,fat)),c6=TABELA_C6[MODO][f].credito;
+/* total: cartão no mês (define a faixa, como diz o rótulo; BUG-03 de 13/12); fat: crédito à vista (base, não pode passar do total);
+   taxa: taxa atual no crédito à vista, em %. Leitura e limites dos campos: calc_leitura.js (window.antereLeitura). */
+window.antereSimInicio=function(total,fat,taxa){var f=getFaixa(total),c6=TABELA_C6[MODO][f].credito;
  var d=Math.round((taxa-c6)*10000)/10000;return {faixa:f,estado:d>0?'economia':(d<0?'menor':'igual'),economia:Math.max(0,fat*(taxa-c6)/100)}};
 var tot=document.getElementById('sim-total'),fat=document.getElementById('sim-fat'),tx=document.getElementById('sim-taxa'),res=document.getElementById('sim-res'),fx=document.getElementById('sim-faixa'),usou=false;
 function mostra(cls,txt){res.className=cls;res.textContent=txt}
-function atualiza(){var T=parseNumero(tot.value),F=parseNumero(fat.value),X=parseNumero(tx.value);
- fx.textContent=T>0?NOME_FAIXA[getFaixa(Math.max(T,F))]:'pelo total em cartão';
+function atualiza(){var Lr=window.antereLeitura,rT=Lr.le(tot),rF=Lr.le(fat),rX=Lr.le(tx),T=rT.ok?rT.valor:0,F=rF.ok?rF.valor:0,X=rX.ok?rX.valor:0,erro=!(rT.ok&&rF.ok&&rX.ok);
+ if(rT.ok&&rF.ok&&T>0&&F>T){Lr.marca(fat,'O crédito à vista não pode ser maior que o total em cartão.');erro=true}
+ fx.textContent=T>0?NOME_FAIXA[getFaixa(T)]:'pelo total em cartão';
+ if(erro){mostra('msg erro','Corrija os campos marcados para simular.');return}
  if(!(T>0&&F>0&&X>0)){mostra('vazio','Preencha os campos para simular.');return}
  var r=window.antereSimInicio(T,F,X);
  if(r.estado==='economia')mostra('valor',r.economia.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}));

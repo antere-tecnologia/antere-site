@@ -53,14 +53,15 @@
   <p class="nota-homolog">Compatível com os principais sistemas de PDV do mercado. Se o seu ainda não estiver homologado, a homologação faz parte da implantação. <a href="como-funciona.html">Ver o passo a passo completo</a></p>
 </div></section>
 
-<!-- 4. Mini simulação: o total de cartão define a faixa; a economia é sobre o crédito à vista, taxa com taxa (mesma tabela da calculadora). -->
+<!-- 4. Mini simulação: o total de cartão define a faixa; a economia é sobre o crédito à vista, taxa com taxa (mesma tabela da calculadora).
+     Leitura e limites dos campos em calc_leitura.js (QA de 13/12). -->
 <section id="simulacao"><div class="wrap">
   <div class="cab"><h2>Quanto você economizaria no crédito?</h2><p class="lede">Uma estimativa rápida. É só uma simulação: nada é enviado.</p></div>
   <div class="sim">
     <form id="sim-form" onsubmit="event.preventDefault()">
-      <label for="sim-total">Total vendido em cartão por mês (débito, crédito e parcelado)<input id="sim-total" type="text" inputmode="numeric" autocomplete="off"></label>
-      <label for="sim-fat">Desse total, quanto é crédito à vista<input id="sim-fat" type="text" inputmode="numeric" autocomplete="off"></label>
-      <label for="sim-taxa">Taxa que você paga hoje no crédito à vista (%)<input id="sim-taxa" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label for="sim-total">Total vendido em cartão por mês (débito, crédito e parcelado)<input id="sim-total" type="text" inputmode="decimal" autocomplete="off" data-leitura="valor"></label>
+      <label for="sim-fat">Desse total, quanto é crédito à vista<input id="sim-fat" type="text" inputmode="decimal" autocomplete="off" data-leitura="valor"></label>
+      <label for="sim-taxa">Taxa que você paga hoje no crédito à vista (%)<input id="sim-taxa" type="text" inputmode="decimal" autocomplete="off" data-leitura="taxa"></label>
     </form>
     <div class="extrato" aria-live="polite">
       <div class="l"><span>BASE</span><span>crédito à vista</span></div>
