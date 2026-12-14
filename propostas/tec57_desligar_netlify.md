@@ -1,18 +1,18 @@
-# TEC-57: desligar o Netlify, qua 16/12/2026, 20h40 (Brasília)
+# TEC-57: desligar o Netlify, qua 16/12/2026, 20h47 (Brasília)
 
 Para o Rodrigo executar no painel do Netlify. A sessão do Site confere antes e depois (só leitura). Substitui o rascunho
 "Roteiro de seg 21/12, 21h02" de `migracao_cloudflare_pages.md`, que fica como histórico.
 
 **Data (decisão do Rodrigo, 13/12 22h41):** saiu de seg 21/12 21h02, que chocava com uma gravação de risco da Operação, e foi para
-**qua 16/12**. Horário final (Rodrigo, 13/12 22h52): conferência "antes" pela sessão às **20h38** (lembrete marcado) e
-desligamento a partir das **20h40**, fora da janela :24–:37.
+**qua 16/12**. Horário final (Rodrigo, 13/12 22h54): conferência "antes" pela sessão às **20h38** (lembrete marcado) e
+desligamento **de uma vez a partir das 20h47**, depois da janela :42–:46.
 
 **O que muda:** o Netlify deixa de ter os domínios da Antere e para de vez de publicar. **O que não muda:** o site no ar. Desde 07/12,
 `www`, `legal` e a raiz já são servidos pelo Cloudflare e pelo encaminhamento da GoDaddy; o Netlify não recebe visita nenhuma pelos domínios.
 
-**Duração:** uns 10 minutos. **Atenção:** a janela fechada :42–:46 começa 2 minutos depois do início. Passo 1 (remover os três
-domínios) das 20h40 às 20h42; pausa das 20h42 às 20h46; passo 2 (Unlink) e o aviso a partir das 20h47, até 20h53 (janelas fechadas:
-:24–:37, :42–:46, :54–:01). Se o passo 1 não couber até 20h42, começar tudo às 20h47.
+**Duração:** uns 10 minutos, tudo de uma vez a partir das 20h47. **Atenção:** a janela fechada :54–:01 começa às 20h54. Se algum
+passo não terminar até 20h53, parar onde estiver e continuar às 21h02. Remover só parte dos domínios não muda nada no ar, porque o DNS
+já aponta para o Cloudflare.
 
 ## 1. Antes (sessão do Site, qua 16/12 às 20h38, só leitura)
 
