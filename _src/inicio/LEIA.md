@@ -13,3 +13,6 @@ o bloco `<style id="tema">` dele pelo `inicio.css`, para ficar no mesmo tema cla
 
 Montar: `python3 _src/inicio/montar_inicio.py` na raiz; depois `NODE_PATH=$(npm root -g) node testes/site.test.js`.
 Prévia: endereços de branch do Cloudflare (`https://<branch>.antere-site.pages.dev`), com `noindex` (`public/_headers`).
+
+Páginas de busca (MKT-08, 13/12/2026): `tef-integrado`, `pix-no-caixa` e `maquininha-integrada`, em `paginas/`, montadas pelo mesmo script.
+Ficam fora do menu; os links saem de Soluções e das próprias páginas, e os endereços estão no `public/sitemap.xml` (que é editado à mão).
