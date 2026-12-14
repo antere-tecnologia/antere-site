@@ -36,7 +36,6 @@ a{color:var(--roxo)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--topo)}
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand img{display:block;height:30px;width:auto}
-.brand img.logo-dark,.slogan img.logo-dark{display:none}
 .menu{display:flex;gap:1.4rem;align-items:center}
 .menu a{color:var(--tinta-2);text-decoration:none;font-weight:500;font-size:.96rem;padding:.3rem 0}
 .menu a[aria-current="page"]{color:var(--tinta)}
@@ -240,6 +239,16 @@ footer .legal a{text-decoration:underline}
 /* QA de 13/12 (BUG-02 e BUG-04): mensagem por campo nas calculadoras, em vermelho escuro com contraste AA; resultado bloqueado */
 .erro-campo{display:block;margin-top:.3rem;color:#B42318;font-family:var(--sans);font-size:.85rem;font-weight:600;line-height:1.35}
 .erro-campo:empty{display:none}
+.erro-campo.aviso{color:var(--tinta-2);font-weight:500} /* só apagou uma letra: aviso neutro, o valor que ficou vale */
 .sim input[aria-invalid="true"],.linhas-calc input[aria-invalid="true"]{border-color:#B42318}
 .extrato .res .erro,#calc-estado.erro{color:#B42318}
 .link-wa{font-family:var(--sans)}
+/* 13/12 23h: link "Pular para o conteúdo", escondido até receber o foco do teclado */
+.pular{position:absolute;left:var(--gutter);top:-100px;z-index:50;background:var(--papel);color:var(--roxo-ink);font-weight:700;padding:.6rem .9rem;border:2px solid var(--roxo);text-decoration:none}
+.pular:focus{top:.5rem}
+/* 13/12 23h: bloco "Adquirentes e Pix que funcionam no nosso TEF" (Soluções): C6 Pay e C6 Bank em destaque, com fundo de cupom */
+.destaque-c6{margin-bottom:1.6rem}
+.destaque-c6 li{background:var(--cupom);padding-inline:1rem}
+.destaque-c6 b{font-size:1.1rem}
+.form .consent{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;color:var(--tinta-2);font-size:.95rem}
+.form .consent input{width:20px;height:20px;min-height:0;flex:none;margin:.15rem 0 0;accent-color:var(--roxo)}

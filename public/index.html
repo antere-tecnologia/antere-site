@@ -61,7 +61,6 @@ a{color:var(--roxo)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--topo)}
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand img{display:block;height:30px;width:auto}
-.brand img.logo-dark,.slogan img.logo-dark{display:none}
 .menu{display:flex;gap:1.4rem;align-items:center}
 .menu a{color:var(--tinta-2);text-decoration:none;font-weight:500;font-size:.96rem;padding:.3rem 0}
 .menu a[aria-current="page"]{color:var(--tinta)}
@@ -265,21 +264,32 @@ footer .legal a{text-decoration:underline}
 /* QA de 13/12 (BUG-02 e BUG-04): mensagem por campo nas calculadoras, em vermelho escuro com contraste AA; resultado bloqueado */
 .erro-campo{display:block;margin-top:.3rem;color:#B42318;font-family:var(--sans);font-size:.85rem;font-weight:600;line-height:1.35}
 .erro-campo:empty{display:none}
+.erro-campo.aviso{color:var(--tinta-2);font-weight:500} /* só apagou uma letra: aviso neutro, o valor que ficou vale */
 .sim input[aria-invalid="true"],.linhas-calc input[aria-invalid="true"]{border-color:#B42318}
 .extrato .res .erro,#calc-estado.erro{color:#B42318}
 .link-wa{font-family:var(--sans)}
+/* 13/12 23h: link "Pular para o conteúdo", escondido até receber o foco do teclado */
+.pular{position:absolute;left:var(--gutter);top:-100px;z-index:50;background:var(--papel);color:var(--roxo-ink);font-weight:700;padding:.6rem .9rem;border:2px solid var(--roxo);text-decoration:none}
+.pular:focus{top:.5rem}
+/* 13/12 23h: bloco "Adquirentes e Pix que funcionam no nosso TEF" (Soluções): C6 Pay e C6 Bank em destaque, com fundo de cupom */
+.destaque-c6{margin-bottom:1.6rem}
+.destaque-c6 li{background:var(--cupom);padding-inline:1rem}
+.destaque-c6 b{font-size:1.1rem}
+.form .consent{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;color:var(--tinta-2);font-size:.95rem}
+.form .consent input{width:20px;height:20px;min-height:0;flex:none;margin:.15rem 0 0;accent-color:var(--roxo)}
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Antere, página inicial"><img class="logo-light" src="assets/logo-h-light.png" alt="Antere" width="560" height="178"><img class="logo-dark" src="assets/logo-h-dark.png" alt="" aria-hidden="true" width="560" height="178"></a>
+  <a class="brand" href="index.html" aria-label="Antere, página inicial"><img class="logo-light" src="assets/logo-h-light.png" alt="Antere" width="560" height="178"></a>
   <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="menu" id="menu" aria-label="Principal"><a href="index.html" aria-current="page">Home</a><a href="como-funciona.html">Como funciona</a><a href="solucoes.html">Soluções</a><a href="calculadora.html">Calculadora</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a class="btn btn-primary menu-cta" href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional" data-local="menu">Receber proposta</a></nav>
   <a class="nav-cta" href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional" data-local="cabecalho">Receber proposta →</a>
 </div></header>
 
-<main>
+<main id="conteudo">
 
 <!-- 1. Topo: slogan, subtítulo, uma ação principal e o cupom ilustrativo (mesmo valor no PDV e no terminal). -->
 <section class="hero"><div class="wrap">
@@ -327,11 +337,12 @@ footer .legal a{text-decoration:underline}
 <section id="como-funciona"><div class="wrap">
   <h2>Como a Antere implanta</h2>
   <div class="passos">
-    <div class="passo"><span class="rotulo">Etapa 01 · Diagnóstico</span><span class="prazo">menos de 2 minutos</span><p>Você conta como é a operação: caixas, canais de venda e soluções de interesse. Um formulário curto, sem reunião de descoberta.</p></div>
-    <div class="passo"><span class="rotulo">Etapa 02 · Proposta</span><p>A proposta chega no seu e-mail com as condições para a sua operação, sem esperar retorno de vendedor.</p></div>
-    <div class="passo"><span class="rotulo">Etapa 03 · Ativação</span><span class="prazo">até 10 dias úteis</span><p>Aceite eletrônico, dados de implantação, cadastro nas adquirentes e ativação no seu PDV, com acompanhamento em cada passo.</p></div>
+    <div class="passo"><span class="rotulo">Fase 01 · Diagnóstico</span><span class="prazo">menos de 2 minutos</span><p>Você conta como é a operação: caixas, canais de venda e soluções de interesse. Um formulário curto, sem reunião de descoberta.</p></div>
+    <div class="passo"><span class="rotulo">Fase 02 · Proposta</span><p>A proposta chega no seu e-mail com as condições para a sua operação, sem esperar retorno de vendedor.</p></div>
+    <div class="passo"><span class="rotulo">Fase 03 · Ativação</span><span class="prazo">até 10 dias úteis</span><p>Aceite eletrônico, dados de implantação, cadastro nas adquirentes e ativação no seu PDV, com acompanhamento em cada passo.</p></div>
   </div>
-  <p class="nota-homolog">Compatível com os principais sistemas de PDV do mercado. Se o seu ainda não estiver homologado, a homologação faz parte da implantação. <a href="como-funciona.html">Ver o passo a passo completo</a></p>
+  <p class="nota-homolog">Compatível com os principais sistemas de PDV do mercado. Se o seu ainda não estiver homologado, a homologação faz parte da implantação. <a href="como-funciona.html">Ver as sete etapas</a></p>
+  <p class="nota-homolog">Funciona com o C6 Pay e com as principais adquirentes; Pix pelo C6 Bank e por outros bancos. <a href="solucoes.html#adquirentes-e-pix">Ver a lista</a></p>
 </div></section>
 
 <!-- 4. Mini simulação: o total de cartão define a faixa; a economia é sobre o crédito à vista, taxa com taxa (mesma tabela da calculadora).
@@ -398,7 +409,7 @@ footer .legal a{text-decoration:underline}
 <section id="perguntas"><div class="wrap">
   <h2>Perguntas frequentes</h2>
   <div class="faq">
-    <details><summary>Tem taxa de implantação?</summary><p>A taxa de implantação é isenta para quem movimenta R$ 10 mil por mês em C6 Pay ou Pix, e a isenção não depende de conta PJ no C6. Quem contrata só o link de pagamento não paga implantação, apenas a franquia do gateway. Os valores para a sua operação vêm na proposta.</p></details>
+    <details><summary>Tem taxa de implantação?</summary><p>A taxa de implantação é isenta para quem movimenta R$ 10 mil por mês em C6 Pay ou Pix (limite só da isenção, diferente das faixas de taxa da calculadora), e a isenção não depende de conta PJ no C6. Quem contrata só o link de pagamento não paga implantação, apenas a franquia do gateway. Os valores para a sua operação vêm na proposta.</p></details>
     <details><summary>Tem mensalidade?</summary><p>Sim. A mensalidade varia conforme o número de caixas e os produtos que você escolher. O valor exato vem na sua proposta, sem compromisso.</p></details>
     <details><summary>Quais são as taxas?</summary><p>C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%, sujeito a análise. Pix grátis e ilimitado somente no C6 Bank; nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco. As taxas para a sua operação vêm na proposta.</p></details>
     <details><summary>Em quanto tempo recebo as vendas?</summary><p>Você escolhe entre D+1 com antecipação, para receber rápido, e D+31 sem antecipação, com taxa menor. A taxa de cada opção vem na proposta.</p></details>
@@ -419,7 +430,7 @@ footer .legal a{text-decoration:underline}
 
 
 <footer><div class="wrap">
-  <div class="slogan"><img class="logo-light" src="assets/logo-slogan-light.png" alt="Antere. Automação comercial, do caixa ao pagamento." width="720" height="186" loading="lazy"><img class="logo-dark" src="assets/logo-slogan-dark.png" alt="" aria-hidden="true" width="720" height="186" loading="lazy"></div>
+  <div class="slogan"><img class="logo-light" src="assets/logo-slogan-light.png" alt="Antere. Automação comercial, do caixa ao pagamento." width="720" height="186" loading="lazy"></div>
   <div class="cols">
     <a href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional">Solicitar proposta</a>
     <a href="como-funciona.html">Como funciona</a>
@@ -428,7 +439,7 @@ footer .legal a{text-decoration:underline}
     <a href="sobre.html">Sobre</a>
     <a href="contato.html">Contato</a>
     <a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>
-    <a href="https://legal.antere.com.br/termos.html">Termos de uso</a>
+    <a href="https://legal.antere.com.br/termos.html">Termos de Serviço</a>
     <a href="https://www.instagram.com/antere.oficial/" target="_blank" rel="noopener">Instagram</a>
   </div>
   <div class="contato"><a href="mailto:comercial@antere.com.br">comercial@antere.com.br</a><a data-wa="rodape" href="https://wa.me/5511955032670?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Antere" target="_blank" rel="noopener">WhatsApp (11) 95503-2670</a><a href="sobre.html">Quem somos</a></div>
@@ -564,12 +575,14 @@ function lerTaxa(s, zeroVale){
   if (v > TAXA_MAX) return { ok: false, erro: 'A taxa precisa ser de no máximo 30%.' };
   return { ok: true, valor: v };
 }
-/* mensagem do campo: um <span class="erro-campo"> logo depois do input, criado na primeira vez */
-function marca(input, erro){
+/* mensagem do campo: um <span class="erro-campo"> logo depois do input, criado na primeira vez.
+   neutro=true (13/12, Rodrigo): só um aviso, sem borda vermelha nem aria-invalid, porque o valor que ficou é válido e entra na conta. */
+function marca(input, erro, neutro){
   var id = 'e-' + input.id, el = document.getElementById(id);
   if (!el) { el = document.createElement('span'); el.className = 'erro-campo'; el.id = id; el.setAttribute('role', 'alert'); input.insertAdjacentElement('afterend', el); }
-  el.textContent = erro || '';
-  if (erro) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); } else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
+  el.textContent = erro || ''; el.className = 'erro-campo' + (erro && neutro ? ' aviso' : ''); el.setAttribute('role', erro && neutro ? 'status' : 'alert');
+  if (erro && !neutro) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  if (erro) input.setAttribute('aria-describedby', id); else input.removeAttribute('aria-describedby');
 }
 /* tira letras, sinal de menos e outros caracteres na hora de digitar ou colar; avisa uma vez */
 function filtra(input){
@@ -581,7 +594,7 @@ document.addEventListener('input', function(e){ var t = e.target; if (t && t.mat
 function le(input){
   var r = input.dataset.leitura === 'taxa' ? lerTaxa(input.value, input.dataset.zeroVale === '1') : lerValor(input.value);
   if (r.ok && input.dataset.filtrado === '1') r = { ok: true, valor: r.valor, vazio: r.vazio, aviso: SO_NUMEROS };
-  marca(input, r.ok ? (r.aviso || '') : r.erro);
+  if (r.ok) marca(input, r.aviso || '', true); else marca(input, r.erro);
   return r;
 }
 window.antereLeitura = { lerValor: lerValor, lerTaxa: lerTaxa, le: le, marca: marca, TAXA_MIN: TAXA_MIN, TAXA_MAX: TAXA_MAX, VALOR_MAX: VALOR_MAX };
@@ -595,6 +608,8 @@ window.antereLeitura = { lerValor: lerValor, lerTaxa: lerTaxa, le: le, marca: ma
    Medição (ponto 18): proposta_click (com o local) e simulacao_uso (só faixa e modo, uma vez por página). O clique no WhatsApp já vira
    whatsapp_click. Nenhum valor digitado sai do navegador. */
 (function(){
+/* Fonte: aba c6pay_taxas da planilha Leads Site (gid 1018233910), conferida em 13/12/2026 23h15: igual linha a linha. Na D+1, as faixas
+   "8 mil a 30 mil" e "acima de 30 mil" têm as mesmas taxas na própria tabela oficial (BUG-05 do QA de 13/12: não é linha faltando). */
 var TABELA_C6 = {
   D1: { ate_8k: { debito: 1.07, credito: 3.20, parcelado: 2.59 }, "8k_30k": { debito: 0.82, credito: 2.95, parcelado: 2.14 }, acima_30k: { debito: 0.82, credito: 2.95, parcelado: 2.14 } },
   D31: { ate_8k: { debito: 1.07, credito: 2.09, parcelado: 2.59 }, "8k_30k": { debito: 0.94, credito: 1.96, parcelado: 2.46 }, acima_30k: { debito: 0.82, credito: 1.84, parcelado: 2.34 } }

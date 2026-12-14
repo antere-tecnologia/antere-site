@@ -6,6 +6,8 @@
    Medição (ponto 18): proposta_click (com o local) e simulacao_uso (só faixa e modo, uma vez por página). O clique no WhatsApp já vira
    whatsapp_click. Nenhum valor digitado sai do navegador. */
 (function(){
+/* Fonte: aba c6pay_taxas da planilha Leads Site (gid 1018233910), conferida em 13/12/2026 23h15: igual linha a linha. Na D+1, as faixas
+   "8 mil a 30 mil" e "acima de 30 mil" têm as mesmas taxas na própria tabela oficial (BUG-05 do QA de 13/12: não é linha faltando). */
 var TABELA_C6 = {
   D1: { ate_8k: { debito: 1.07, credito: 3.20, parcelado: 2.59 }, "8k_30k": { debito: 0.82, credito: 2.95, parcelado: 2.14 }, acima_30k: { debito: 0.82, credito: 2.95, parcelado: 2.14 } },
   D31: { ate_8k: { debito: 1.07, credito: 2.09, parcelado: 2.59 }, "8k_30k": { debito: 0.94, credito: 1.96, parcelado: 2.46 }, acima_30k: { debito: 0.82, credito: 1.84, parcelado: 2.34 } }

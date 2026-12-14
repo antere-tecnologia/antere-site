@@ -61,7 +61,6 @@ a{color:var(--roxo)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--topo)}
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand img{display:block;height:30px;width:auto}
-.brand img.logo-dark,.slogan img.logo-dark{display:none}
 .menu{display:flex;gap:1.4rem;align-items:center}
 .menu a{color:var(--tinta-2);text-decoration:none;font-weight:500;font-size:.96rem;padding:.3rem 0}
 .menu a[aria-current="page"]{color:var(--tinta)}
@@ -265,9 +264,19 @@ footer .legal a{text-decoration:underline}
 /* QA de 13/12 (BUG-02 e BUG-04): mensagem por campo nas calculadoras, em vermelho escuro com contraste AA; resultado bloqueado */
 .erro-campo{display:block;margin-top:.3rem;color:#B42318;font-family:var(--sans);font-size:.85rem;font-weight:600;line-height:1.35}
 .erro-campo:empty{display:none}
+.erro-campo.aviso{color:var(--tinta-2);font-weight:500} /* só apagou uma letra: aviso neutro, o valor que ficou vale */
 .sim input[aria-invalid="true"],.linhas-calc input[aria-invalid="true"]{border-color:#B42318}
 .extrato .res .erro,#calc-estado.erro{color:#B42318}
 .link-wa{font-family:var(--sans)}
+/* 13/12 23h: link "Pular para o conteúdo", escondido até receber o foco do teclado */
+.pular{position:absolute;left:var(--gutter);top:-100px;z-index:50;background:var(--papel);color:var(--roxo-ink);font-weight:700;padding:.6rem .9rem;border:2px solid var(--roxo);text-decoration:none}
+.pular:focus{top:.5rem}
+/* 13/12 23h: bloco "Adquirentes e Pix que funcionam no nosso TEF" (Soluções): C6 Pay e C6 Bank em destaque, com fundo de cupom */
+.destaque-c6{margin-bottom:1.6rem}
+.destaque-c6 li{background:var(--cupom);padding-inline:1rem}
+.destaque-c6 b{font-size:1.1rem}
+.form .consent{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;color:var(--tinta-2);font-size:.95rem}
+.form .consent input{width:20px;height:20px;min-height:0;flex:none;margin:.15rem 0 0;accent-color:var(--roxo)}
 </style>
 <meta name="robots" content="noindex">
 <style>
@@ -288,7 +297,8 @@ footer .legal a{text-decoration:underline}
 .pf input::placeholder{color:var(--ink-3);opacity:1}
 .pf-wrap{max-width:640px}
 .pf-passo{display:grid;gap:1.1rem}
-.pf-passo h1{font-size:clamp(1.7rem,6vw,2.4rem)}
+.pf-passo h1,.pf-passo .pf-titulo{font-size:clamp(1.7rem,6vw,2.4rem)} /* 13/12 23h: um só título principal (h1, etapa 1); as outras telas usam h2 com o mesmo tamanho */
+.pf-titulo{font-weight:850;letter-spacing:-0.035em;line-height:1.02}
 .pf-destaque{background:var(--indigo-tint);border-left:4px solid var(--indigo);border-radius:var(--radius);padding:.9rem 1rem;font-family:var(--font-display);font-weight:600;color:var(--ink);font-size:1.02rem}
 .pf form{display:grid;gap:1.05rem}
 .pf .campo{display:grid;gap:.35rem}
@@ -331,15 +341,16 @@ footer .legal a{text-decoration:underline}
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Antere, página inicial"><img class="logo-light" src="assets/logo-h-light.png" alt="Antere" width="560" height="178"><img class="logo-dark" src="assets/logo-h-dark.png" alt="" aria-hidden="true" width="560" height="178"></a>
+  <a class="brand" href="index.html" aria-label="Antere, página inicial"><img class="logo-light" src="assets/logo-h-light.png" alt="Antere" width="560" height="178"></a>
   <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="menu" id="menu" aria-label="Principal"><a href="index.html">Home</a><a href="como-funciona.html">Como funciona</a><a href="solucoes.html">Soluções</a><a href="calculadora.html">Calculadora</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a></nav>
   <a class="btn btn-primary" href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional">Quero minha proposta</a>
 </div></header>
 
-<main class="pf">
+<main class="pf" id="conteudo">
 <section><div class="wrap pf-wrap">
 
 <div class="pf-passo" id="pf-e1">
@@ -371,14 +382,14 @@ footer .legal a{text-decoration:underline}
 
 <div class="pf-passo" id="pf-pdvet" hidden>
   <span class="eyebrow">Sistema PDV (PDVet)</span>
-  <h1 tabindex="-1">Seu contato está registrado.</h1>
+  <h2 class="pf-titulo" tabindex="-1">Seu contato está registrado.</h2>
   <p class="lede">Para conhecer e contratar o sistema PDV, continue no formulário da PDVet.</p>
   <div class="acoes"><a class="btn btn-primary" id="l-pdvet" href="https://portal.pdvet.com.br/cadastro" rel="noopener">Continuar no site da PDVet</a></div>
 </div>
 
 <div class="pf-passo" id="pf-e2" hidden>
   <span class="eyebrow">Etapa 2 de 2</span>
-  <h1 tabindex="-1">Falta pouco para sua proposta</h1>
+  <h2 class="pf-titulo" tabindex="-1">Falta pouco para sua proposta</h2>
   <form id="f2" novalidate>
     <div class="empresa" id="bloco-empresa">
       <strong>Sua empresa (consultada pelo CNPJ)</strong>
@@ -416,7 +427,7 @@ footer .legal a{text-decoration:underline}
 
 <div class="pf-passo" id="pf-fim" hidden>
   <span class="eyebrow">Pronto</span>
-  <h1 tabindex="-1">Sua proposta foi enviada.</h1>
+  <h2 class="pf-titulo" tabindex="-1">Sua proposta foi enviada.</h2>
   <p class="lede" id="t-fim">Enviamos para <strong id="v-email"></strong>. Se não encontrar na caixa de entrada, procure também nas pastas Spam e Promoções.</p>
   <p class="aviso" id="t-escalonar" hidden>Pelo volume informado, um consultor vai falar com você para ajustar a proposta.</p>
   <div class="empresa" id="pdvet-adicional" hidden><strong>Você também marcou o Sistema PDV (PDVet).</strong><p class="aviso">Para conhecer e contratar o sistema PDV, continue no formulário da PDVet.</p><div class="acoes"><a class="btn btn-ghost" id="l-pdvet-adicional" href="https://portal.pdvet.com.br/cadastro" rel="noopener">Continuar no site da PDVet</a></div></div>
@@ -427,7 +438,7 @@ footer .legal a{text-decoration:underline}
 </main>
 
 <footer><div class="wrap">
-  <div class="slogan"><img class="logo-light" src="assets/logo-slogan-light.png" alt="Antere. Automação comercial, do caixa ao pagamento." width="720" height="186" loading="lazy"><img class="logo-dark" src="assets/logo-slogan-dark.png" alt="" aria-hidden="true" width="720" height="186" loading="lazy"></div>
+  <div class="slogan"><img class="logo-light" src="assets/logo-slogan-light.png" alt="Antere. Automação comercial, do caixa ao pagamento." width="720" height="186" loading="lazy"></div>
   <div class="cols">
     <a href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional">Solicitar proposta</a>
     <a href="como-funciona.html">Como funciona</a>
@@ -436,7 +447,7 @@ footer .legal a{text-decoration:underline}
     <a href="sobre.html">Sobre</a>
     <a href="contato.html">Contato</a>
     <a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>
-    <a href="https://legal.antere.com.br/termos.html">Termos de uso</a>
+    <a href="https://legal.antere.com.br/termos.html">Termos de Serviço</a>
     <a href="https://www.instagram.com/antere.oficial/" target="_blank" rel="noopener">Instagram</a>
   </div>
   <div class="legal">Antere é uma marca de F de Carvalho Spahn Consultoria em Tecnologia da Informação Ltda — CNPJ 48.689.407/0001-02. Tratamos seus dados conforme a LGPD e a nossa <a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>.</div>
@@ -538,7 +549,7 @@ function origem(){var o={};ORIG.forEach(function(k){var v=q.get(k)||(g&&g[k])||'
 var $=function(id){return document.getElementById(id)};
 var st={};try{st=JSON.parse(window.sessionStorage.getItem(K)||'{}')||{}}catch(e){st={}}
 function salva(){try{window.sessionStorage.setItem(K,JSON.stringify(st))}catch(e){}}
-function mostra(id){['pf-e1','pf-pdvet','pf-e2','pf-fim'].forEach(function(x){$(x).hidden=(x!==id)});window.scrollTo(0,0);var h=$(id).querySelector('h1');if(h)h.focus({preventScroll:true})}
+function mostra(id){['pf-e1','pf-pdvet','pf-e2','pf-fim'].forEach(function(x){$(x).hidden=(x!==id)});window.scrollTo(0,0);var h=$(id).querySelector('h1,h2');if(h)h.focus({preventScroll:true})}
 var MSG={nome:{obrigatorio:'Informe seu nome completo.',invalido:'Informe seu nome completo.'},whatsapp:{obrigatorio:'Informe seu WhatsApp com DDD.',invalido:'Confira o WhatsApp: use o DDD e o número.'},
  email:{obrigatorio:'Informe seu e-mail.',invalido:'Confira o e-mail.',dominio_sem_email:'Esse endereço não recebe e-mail. Confira o que vem depois do @.'},cnpj:{obrigatorio:'Informe o CNPJ.',invalido:'Confira o CNPJ: os números não batem.'},
  caixas:{obrigatorio:'Informe o número de caixas.',invalido:'Use um número de 1 a 999.'},
