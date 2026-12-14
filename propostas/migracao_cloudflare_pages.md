@@ -653,3 +653,10 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     **qua 16/12, 20h30**. Conferência "antes" pela sessão às 20h20 (lembrete). Roteiro atualizado em `propostas/tec57_desligar_netlify.md`.
     20h30 cai na janela fechada :24–:37; a proposta é começar às 20h38. Fica a decisão do Rodrigo.
   - Bandeiras de cartão e Pix da Sipag: PR à parte, com a lista do Rodrigo e a confirmação da PayGo.
+- **Dom 13/12, 22h43 (Brasília): merge do PR #9** (MKT-08), `main` em `23fc37a`. A hora veio em branco na mensagem; tirei da API. O merge
+  caiu na janela fechada :42–:46. Deploy do Cloudflare com sucesso (antere-site e antere-legal). Conferência às ~22h48: as três páginas
+  de busca, Soluções e a inicial em `www` iguais byte a byte à `main`; status 200, sem `noindex`; sitemap com os três endereços. No navegador,
+  celular e computador, aparelho em modo escuro: fundo branco; proposta com ref e UTM; WhatsApp com a mensagem padrão; sem aviso de prévia;
+  sem rolagem lateral. Nada enviado. Capturas enviadas ao Rodrigo.
+  - Volta: rollback no Cloudflare para o deploy da `92c4ae7` e revert do PR #9.
+  - Lembrete de seg 14/12 21h40 já inclui as três páginas. Lembrete novo do TEC-57: qua 16/12, 20h20.
