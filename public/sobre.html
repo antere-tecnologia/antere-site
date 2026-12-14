@@ -264,6 +264,7 @@ footer .legal a{text-decoration:underline}
 /* QA de 13/12 (BUG-02 e BUG-04): mensagem por campo nas calculadoras, em vermelho escuro com contraste AA; resultado bloqueado */
 .erro-campo{display:block;margin-top:.3rem;color:#B42318;font-family:var(--sans);font-size:.85rem;font-weight:600;line-height:1.35}
 .erro-campo:empty{display:none}
+.erro-campo.aviso{color:var(--tinta-2);font-weight:500} /* só apagou uma letra: aviso neutro, o valor que ficou vale */
 .sim input[aria-invalid="true"],.linhas-calc input[aria-invalid="true"]{border-color:#B42318}
 .extrato .res .erro,#calc-estado.erro{color:#B42318}
 .link-wa{font-family:var(--sans)}

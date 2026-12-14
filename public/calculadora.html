@@ -264,6 +264,7 @@ footer .legal a{text-decoration:underline}
 /* QA de 13/12 (BUG-02 e BUG-04): mensagem por campo nas calculadoras, em vermelho escuro com contraste AA; resultado bloqueado */
 .erro-campo{display:block;margin-top:.3rem;color:#B42318;font-family:var(--sans);font-size:.85rem;font-weight:600;line-height:1.35}
 .erro-campo:empty{display:none}
+.erro-campo.aviso{color:var(--tinta-2);font-weight:500} /* só apagou uma letra: aviso neutro, o valor que ficou vale */
 .sim input[aria-invalid="true"],.linhas-calc input[aria-invalid="true"]{border-color:#B42318}
 .extrato .res .erro,#calc-estado.erro{color:#B42318}
 .link-wa{font-family:var(--sans)}
@@ -491,12 +492,14 @@ function lerTaxa(s, zeroVale){
   if (v > TAXA_MAX) return { ok: false, erro: 'A taxa precisa ser de no máximo 30%.' };
   return { ok: true, valor: v };
 }
-/* mensagem do campo: um <span class="erro-campo"> logo depois do input, criado na primeira vez */
-function marca(input, erro){
+/* mensagem do campo: um <span class="erro-campo"> logo depois do input, criado na primeira vez.
+   neutro=true (13/12, Rodrigo): só um aviso, sem borda vermelha nem aria-invalid, porque o valor que ficou é válido e entra na conta. */
+function marca(input, erro, neutro){
   var id = 'e-' + input.id, el = document.getElementById(id);
   if (!el) { el = document.createElement('span'); el.className = 'erro-campo'; el.id = id; el.setAttribute('role', 'alert'); input.insertAdjacentElement('afterend', el); }
-  el.textContent = erro || '';
-  if (erro) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); } else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
+  el.textContent = erro || ''; el.className = 'erro-campo' + (erro && neutro ? ' aviso' : ''); el.setAttribute('role', erro && neutro ? 'status' : 'alert');
+  if (erro && !neutro) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  if (erro) input.setAttribute('aria-describedby', id); else input.removeAttribute('aria-describedby');
 }
 /* tira letras, sinal de menos e outros caracteres na hora de digitar ou colar; avisa uma vez */
 function filtra(input){
@@ -508,7 +511,7 @@ document.addEventListener('input', function(e){ var t = e.target; if (t && t.mat
 function le(input){
   var r = input.dataset.leitura === 'taxa' ? lerTaxa(input.value, input.dataset.zeroVale === '1') : lerValor(input.value);
   if (r.ok && input.dataset.filtrado === '1') r = { ok: true, valor: r.valor, vazio: r.vazio, aviso: SO_NUMEROS };
-  marca(input, r.ok ? (r.aviso || '') : r.erro);
+  if (r.ok) marca(input, r.aviso || '', true); else marca(input, r.erro);
   return r;
 }
 window.antereLeitura = { lerValor: lerValor, lerTaxa: lerTaxa, le: le, marca: marca, TAXA_MIN: TAXA_MIN, TAXA_MAX: TAXA_MAX, VALOR_MAX: VALOR_MAX };

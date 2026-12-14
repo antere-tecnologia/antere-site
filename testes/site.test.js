@@ -821,6 +821,16 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await p.fill('#sim-total', '20000'); await p.fill('#sim-fat', '8000'); await p.fill('#sim-taxa', '');
     await p.locator('#sim-taxa').type('a-3,5x'); assert.strictEqual(await p.inputValue('#sim-taxa'), '3,5', 'letras e sinal de menos saem do campo');
     assert.match(await p.textContent('#e-sim-taxa'), /só números/, 'avisa que tirou');
+    // 13/12 (Rodrigo): se só apagou a letra, o aviso é neutro: sem borda vermelha, sem aria-invalid, e o valor que ficou entra na conta
+    assert.strictEqual(await p.getAttribute('#e-sim-taxa', 'class'), 'erro-campo aviso', 'aviso neutro');
+    assert.strictEqual(await p.getAttribute('#sim-taxa', 'aria-invalid'), null, 'sem aria-invalid');
+    assert.notStrictEqual(await p.evaluate(() => getComputedStyle(document.getElementById('sim-taxa')).borderTopColor), 'rgb(180, 35, 24)', 'sem borda vermelha');
+    assert.notStrictEqual(await p.evaluate(() => getComputedStyle(document.getElementById('e-sim-taxa')).color), 'rgb(180, 35, 24)', 'texto do aviso sem vermelho');
+    assert.match(await p.textContent('#sim-res'), /^R\$\s44$/, 'o valor que ficou entra na conta');
+    await c.fill('#fatCredito', '20000'); await c.fill('#taxaCredito', ''); await c.locator('#taxaCredito').type('3,5a');
+    assert.strictEqual(await c.getAttribute('#taxaCredito', 'aria-invalid'), null); assert.ok(await c.isVisible('#calc-valores'), 'calculadora: resultado com o aviso neutro');
+    await c.fill('#taxaCredito', '35'); assert.strictEqual(await c.getAttribute('#e-taxaCredito', 'class'), 'erro-campo', 'erro de verdade volta a ser vermelho');
+    await c.fill('#taxaCredito', '3,5'); await c.fill('#fatCredito', '');
     await c.fill('#fatDebito', ''); await c.locator('#fatDebito').type('-500'); assert.strictEqual(await c.inputValue('#fatDebito'), '500');
     await c.fill('#fatDebito', '0'); assert.match(await c.textContent('#e-fatDebito'), /maior que zero/); assert.strictEqual(await c.textContent('#calc-estado'), 'Corrija os campos marcados para simular.');
     for (const pg of [p, c]) for (const id of await pg.$$eval('input[data-leitura]', es => es.map(e => e.id))) assert.strictEqual(await pg.getAttribute('#' + id, 'inputmode'), 'decimal', id + ': teclado com vírgula');
