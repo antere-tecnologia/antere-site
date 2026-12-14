@@ -706,3 +706,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   Serviço" e sem logos escuros; aviso neutro (sem `aria-invalid`, R$ 44); Contato pede a caixa antes de enviar; formulário com um só `h1`; fundo
   branco. Webhooks bloqueados: nenhum envio. Capturas enviadas ao Rodrigo.
   - Volta: rollback no Cloudflare para o deploy da `1c331c3` e revert do PR #11.
+- **Seg 14/12, 0h02 (Brasília), PR #12** (pedido do Rodrigo de 13/12 23h49): https://github.com/antere-tecnologia/antere-site/pull/12 (`1882a99`).
+  Faixa roxa do formulário com a frase do Pix completa; C6 Pay sem mudança; mesma troca em `_src/componentes.py`. No corpo das páginas, era o único
+  lugar com a frase curta. Ficam curtas, porque passariam de 160 caracteres: as meta descriptions (e `og:description`) de `proposta.html`,
+  `pix-no-caixa.html` e `calculadora.html`. Teste novo da frase completa no corpo de todas as páginas; 40 ok. Prévia publicada, idêntica ao
+  branch; capturas enviadas. `mergeable` clean. Merge do Rodrigo: entre 0h02 e 0h23, ou amanhã fora das janelas.
