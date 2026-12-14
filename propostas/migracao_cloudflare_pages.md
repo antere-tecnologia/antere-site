@@ -711,3 +711,10 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   lugar com a frase curta. Ficam curtas, porque passariam de 160 caracteres: as meta descriptions (e `og:description`) de `proposta.html`,
   `pix-no-caixa.html` e `calculadora.html`. Teste novo da frase completa no corpo de todas as páginas; 40 ok. Prévia publicada, idêntica ao
   branch; capturas enviadas. `mergeable` clean. Merge do Rodrigo: entre 0h02 e 0h23, ou amanhã fora das janelas.
+- **Seg 14/12, 0h03 (Brasília): merge do PR #12** (frase do Pix completa no formulário), `main` em `a25f86e`, fora das janelas. Deploy com sucesso.
+  Conferência às ~0h05 (só leitura): `proposta.html` em `www` igual byte a byte à `main`; no navegador, celular e computador, aparelho em modo
+  escuro, a faixa roxa traz a frase completa e o C6 Pay sem mudança. Nada enviado. Capturas enviadas. Volta: rollback para o deploy da `b1f596e` e revert do #12.
+- **Seg 14/12, 0h07, PR #13** (decisão do Rodrigo de 0h05: descrições ficam curtas, só a da calculadora ganha o "somente"):
+  https://github.com/antere-tecnologia/antere-site/pull/13 (`2056c7b`). `description` e `og:description` da calculadora com "ilimitado somente no
+  C6 Bank" (137 caracteres). Teste novo: toda descrição com "ilimitado" tem o "somente" e cabe em 160 caracteres; 40 ok. Prévia publicada,
+  idêntica ao branch. `mergeable` clean. Merge do Rodrigo, fora das janelas.
