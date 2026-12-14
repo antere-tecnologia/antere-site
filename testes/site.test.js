@@ -717,6 +717,70 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       fs.rmSync(d, { recursive: true, force: true });
     }
   });
+  await t('MKT-08 (13/12 22h): páginas de busca (TEF integrado, Pix no caixa, maquininha integrada) no layout novo, com título, descrição e endereço para busca, links a partir de Soluções e no sitemap', async () => {
+    const ler = (f) => fs.readFileSync(path.join(PUB, f), 'utf8'), cssDe = (h) => h.match(/<style>([\s\S]*?)<\/style>/)[1];
+    const cab = (h) => h.slice(h.indexOf('<header class="top">'), h.indexOf('</header>')).replace(/ aria-current="page"/g, '');
+    const rod = (h) => h.slice(h.indexOf('<footer>'), h.indexOf('</footer>'));
+    const base = ler('index.html'), sol = ler('solucoes.html'), mapa = ler('sitemap.xml');
+    const PIX = 'Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.';
+    const NUM = ['<li><b>0</b> redigitação de valor</li>', '<li><b>minutos</b> na conciliação, em vez de horas</li>', '<li><b>&lt; 2 min</b> para o diagnóstico</li>', '<li><b>até 10</b> dias úteis para a ativação</li>'];
+    const BUSCA = { 'tef-integrado.html': /TEF integrado/, 'pix-no-caixa.html': /Pix no caixa/, 'maquininha-integrada.html': /Maquininha integrada/ };
+    for (const [f, termo] of Object.entries(BUSCA)) {
+      const h = ler(f), main = h.slice(h.indexOf('<main>'), h.indexOf('</main>'));
+      const titulo = h.match(/<title>(.*?)<\/title>/)[1], desc = h.match(/<meta name="description" content="(.*?)">/)[1];
+      assert.ok(termo.test(titulo) && titulo.length <= 60 && titulo.endsWith(' · Antere'), f + ': título');
+      assert.ok(desc.length >= 110 && desc.length <= 160, f + ': descrição com ' + desc.length);
+      assert.ok(h.includes('<link rel="canonical" href="https://www.antere.com.br/' + f + '">') && h.includes('<meta property="og:url" content="https://www.antere.com.br/' + f + '">'), f + ': endereço com www');
+      assert.ok(termo.test(main.match(/<h1>(.*?)<\/h1>/)[1]), f + ': h1 com o termo');
+      assert.strictEqual(cssDe(h), cssDe(base), f + ': mesmo tema'); assert.strictEqual(cab(h), cab(base), f + ': mesmo cabeçalho'); assert.strictEqual(rod(h), rod(base), f + ': mesmo rodapé');
+      assert.ok(!/prefers-color-scheme:\s*dark/.test(h) && h.includes('<meta name="color-scheme" content="light">'), f + ': sempre claro');
+      assert.strictEqual([...main.matchAll(/class="btn btn-primary"/g)].length, 1, f + ': um botão principal');
+      assert.ok(!h.includes('id="wa-float"') && h.includes('href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional" data-local="'), f + ': proposta e sem bolha');
+      for (const n of NUM) assert.ok(main.includes(n), f + ': ' + n);
+      assert.strictEqual([...main.matchAll(/<ul class="numeros">/g)].length, 1, f + ': só os quatro números de processo');
+      assert.ok(!/qualquer banco|(mais de|\+)\s*\d+\s*(estabelecimentos|clientes)/i.test(main), f + ': sem Pix genérico, volume ou cliente');
+      if (/Pix grátis/.test(main)) assert.ok(main.includes(PIX) || main.includes('Pix grátis e ilimitado somente no C6 Bank; nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.'), f + ': Pix na regra de 13/12');
+      const menu = h.slice(h.indexOf('<nav class="menu"'), h.indexOf('</nav>', h.indexOf('<nav class="menu"')));
+      assert.ok(menu.includes('href="solucoes.html"') && !menu.includes('href="' + f + '"'), f + ': fora do menu');
+      assert.ok(sol.includes('<a href="' + f + '">'), f + ': link em Soluções');
+      assert.ok(mapa.includes('<loc>https://www.antere.com.br/' + f + '</loc>'), f + ': no sitemap');
+      for (const g of Object.keys(BUSCA)) if (g !== f) assert.ok(main.includes('href="' + g + '"'), f + ': link para ' + g);
+    }
+    assert.ok(ler('pix-no-caixa.html').includes(PIX), 'Pix no caixa: frase da regra');
+    // 13/12 22h15 (Rodrigo): não é só C6. C6 primeiro; depois os outros bancos e adquirentes, com os nomes do formulário de ativação
+    // (antere-automacao, n8n/lib/implantacao_paygo.js), sem bandeiras nem logos
+    const CART = 'Além do C6 Pay, o TEF funciona com Cielo, Rede, Getnet, Stone, PagSeguro, Safra, Vero, Banrisul, Bin, Sipag, Global Payments, Mercado Pago, Banesecard, DMCard e Conductor/Dock, e com vouchers e frotas como Ticket Log, CTF e Credishop.';
+    const PIXO = 'Também recebemos Pix integrado pelo Bradesco, Itaú, Sicredi, Sicoob e Cielo.';
+    for (const f of ['tef-integrado.html', 'maquininha-integrada.html']) assert.ok(ler(f).includes(CART), f + ': outros adquirentes');
+    for (const f of Object.keys(BUSCA)) { const h = ler(f), main = h.slice(h.indexOf('<main>'), h.indexOf('</main>'));
+      assert.ok(main.includes(PIXO), f + ': outros bancos do Pix');
+      assert.ok(main.indexOf('C6') < Math.min(...[main.indexOf('Cielo'), main.indexOf('Bradesco')].filter(i => i >= 0)), f + ': C6 primeiro');
+      assert.ok(!/\b(visa|mastercard|master|elo|amex|american express|hipercard|diners|discover|jcb|cabal)\b/i.test(main), f + ': sem bandeiras');
+      assert.ok(!/<img[^>]+(cielo|rede|getnet|stone|pagseguro|bradesco|ita[uú]|sicredi|sicoob|c6)/i.test(main), f + ': sem logos'); }
+    const LIB_PAYGO = path.join(__dirname, '..', '..', 'antere-automacao', 'n8n', 'lib', 'implantacao_paygo.js');
+    if (fs.existsSync(LIB_PAYGO)) {
+      const src = fs.readFileSync(LIB_PAYGO, 'utf8'), bloco = (n) => src.slice(src.indexOf('const ' + n + ' = {'), src.indexOf('};', src.indexOf('const ' + n + ' = {')));
+      const chaves = (n) => [...bloco(n).matchAll(/^\s*'([^']+)':/gm)].map(m => m[1]);
+      const nrm = (x) => x.split(' (')[0].replace(/\s*\/\s*/g, '/').toLowerCase();
+      const adq = chaves('ADQUIRENTES').map(nrm), bancos = chaves('BANCOS_PIX').map(nrm);
+      const nomes = (frase, de) => frase.replace(/^.*?funciona com |^.*?pelo /, '').replace(/,? e com vouchers e frotas como /, ', ').replace(/\.$/, '').split(/, | e /).map(nrm);
+      const nc = nomes(CART), np = nomes(PIXO);
+      for (const n of nc) assert.ok(adq.includes(n), 'adquirente fora do formulário: ' + n);
+      for (const n of np) assert.ok(bancos.includes(n), 'banco fora do formulário: ' + n);
+      assert.deepStrictEqual([...nc].sort(), adq.filter(n => n !== 'c6 pay').sort(), 'todos os adquirentes do formulário, nenhum a mais');
+      assert.deepStrictEqual([...np].sort(), bancos.filter(n => n !== 'c6 bank').sort(), 'todos os bancos do formulário, nenhum a mais');
+    } else console.log('  (sem ../antere-automacao: nomes dos bancos e adquirentes não conferidos com o formulário de ativação)');
+    const cx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
+    await cx.route('**/*', r => { const u = new URL(r.request().url()); return u.origin === BASE ? r.fulfill({ body: fs.readFileSync(path.join(PUB, u.pathname.slice(1) || 'index.html')), contentType: 'text/html' }) : r.abort(); });
+    for (const f of Object.keys(BUSCA)) {
+      const q = await cx.newPage(); await q.goto(BASE + '/' + f);
+      assert.strictEqual(await q.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)', f + ': claro com o aparelho escuro');
+      assert.ok(await q.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), f + ': sem rolagem lateral no celular');
+      await q.close();
+    }
+    await cx.close();
+  });
+
   await t('layout novo em todas as páginas (13/12 17h34): sempre claras, mesmo tema, cabeçalho e rodapé; um botão principal; calculadora com os estados', async () => {
     const ler = (f) => fs.readFileSync(path.join(PUB, f), 'utf8'), cssDe = (h) => h.match(/<style>([\s\S]*?)<\/style>/)[1];
     const cab = (h) => h.slice(h.indexOf('<header class="top">'), h.indexOf('</header>')).replace(/ aria-current="page"/g, '');

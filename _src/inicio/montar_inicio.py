@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Monta as páginas do site na linguagem "Operação" (SIT-05, 13/12/2026): a página inicial e as internas (como-funciona, solucoes,
-# calculadora, sobre, contato e 404), todas com o mesmo cabeçalho, rodapé, tema (inicio.css) e scripts de sempre.
+# calculadora, sobre, contato e 404) e as páginas de busca do MKT-08 (tef-integrado, pix-no-caixa e maquininha-integrada), todas com o mesmo cabeçalho, rodapé, tema (inicio.css) e scripts de sempre.
 #   casca_antes.html: head (tag do Google, site-config.js, fontes) e barra do topo, com título, descrição, endereço e item do menu
 #                     trocados por página; {{CSS}} recebe inicio.css.
 #   inicio_main.html (página inicial) e paginas/<página>.html (internas): o conteúdo de cada página.
@@ -27,6 +27,10 @@ PAGINAS = {
     'calculadora.html': ('Calculadora de economia · Antere', 'Simule quanto sua empresa economiza com as taxas do C6 Pay e o Pix grátis e ilimitado no C6 Bank, comparando com o que paga hoje.', 'calculadora.html', 'paginas/calculadora.html', 'paginas/calculadora.js.html'),
     'sobre.html': ('Sobre · Antere', 'A Antere é uma consultoria de automação comercial: pagamentos integrados, do caixa ao pagamento, sem trabalho manual.', 'sobre.html', 'paginas/sobre.html', None),
     'contato.html': ('Contato · Antere', 'Fale com a Antere para dúvidas gerais e parcerias.', 'contato.html', 'paginas/contato.html', 'paginas/contato.js.html'),
+    # MKT-08 (13/12, 22h): páginas para buscas com intenção; fora do menu, com links a partir de Soluções e no sitemap
+    'tef-integrado.html': ('TEF integrado ao PDV: venda sem redigitar o valor · Antere', 'TEF integrado ao seu sistema de vendas: o valor vai do caixa à maquininha sem redigitar, com débito, crédito, voucher e Pix e conciliação automática.', 'tef-integrado.html', 'paginas/tef-integrado.html', None),
+    'pix-no-caixa.html': ('Pix no caixa integrado ao PDV e ao TEF · Antere', 'Receba Pix no caixa pelo TEF, integrado ao sistema de vendas e com conciliação automática. Pix grátis e ilimitado somente no C6 Bank.', 'pix-no-caixa.html', 'paginas/pix-no-caixa.html', None),
+    'maquininha-integrada.html': ('Maquininha integrada ao sistema de vendas · Antere', 'Maquininha integrada ao PDV pelo TEF: o valor chega ao terminal sem redigitar. C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%.', 'maquininha-integrada.html', 'paginas/maquininha-integrada.html', None),
     '404.html': ('Página não encontrada · Antere', 'Fale com a Antere para dúvidas gerais e parcerias.', 'contato.html', 'paginas/404.html', None),
 }
 
