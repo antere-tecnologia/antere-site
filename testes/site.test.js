@@ -747,6 +747,29 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       for (const g of Object.keys(BUSCA)) if (g !== f) assert.ok(main.includes('href="' + g + '"'), f + ': link para ' + g);
     }
     assert.ok(ler('pix-no-caixa.html').includes(PIX), 'Pix no caixa: frase da regra');
+    // 13/12 22h15 (Rodrigo): não é só C6. C6 primeiro; depois os outros bancos e adquirentes, com os nomes do formulário de ativação
+    // (antere-automacao, n8n/lib/implantacao_paygo.js), sem bandeiras nem logos
+    const CART = 'Além do C6 Pay, o TEF funciona com Cielo, Rede, Getnet, Stone, PagSeguro, Safra, Vero, Banrisul, Bin, Sipag, Global Payments, Mercado Pago, Banesecard, DMCard e Conductor/Dock, e com vouchers e frotas como Ticket Log, CTF e Credishop.';
+    const PIXO = 'Também recebemos Pix integrado pelo Bradesco, Itaú, Sicredi, Sicoob e Cielo.';
+    for (const f of ['tef-integrado.html', 'maquininha-integrada.html']) assert.ok(ler(f).includes(CART), f + ': outros adquirentes');
+    for (const f of Object.keys(BUSCA)) { const h = ler(f), main = h.slice(h.indexOf('<main>'), h.indexOf('</main>'));
+      assert.ok(main.includes(PIXO), f + ': outros bancos do Pix');
+      assert.ok(main.indexOf('C6') < Math.min(...[main.indexOf('Cielo'), main.indexOf('Bradesco')].filter(i => i >= 0)), f + ': C6 primeiro');
+      assert.ok(!/\b(visa|mastercard|master|elo|amex|american express|hipercard|diners|discover|jcb|cabal)\b/i.test(main), f + ': sem bandeiras');
+      assert.ok(!/<img[^>]+(cielo|rede|getnet|stone|pagseguro|bradesco|ita[uú]|sicredi|sicoob|c6)/i.test(main), f + ': sem logos'); }
+    const LIB_PAYGO = path.join(__dirname, '..', '..', 'antere-automacao', 'n8n', 'lib', 'implantacao_paygo.js');
+    if (fs.existsSync(LIB_PAYGO)) {
+      const src = fs.readFileSync(LIB_PAYGO, 'utf8'), bloco = (n) => src.slice(src.indexOf('const ' + n + ' = {'), src.indexOf('};', src.indexOf('const ' + n + ' = {')));
+      const chaves = (n) => [...bloco(n).matchAll(/^\s*'([^']+)':/gm)].map(m => m[1]);
+      const nrm = (x) => x.split(' (')[0].replace(/\s*\/\s*/g, '/').toLowerCase();
+      const adq = chaves('ADQUIRENTES').map(nrm), bancos = chaves('BANCOS_PIX').map(nrm);
+      const nomes = (frase, de) => frase.replace(/^.*?funciona com |^.*?pelo /, '').replace(/,? e com vouchers e frotas como /, ', ').replace(/\.$/, '').split(/, | e /).map(nrm);
+      const nc = nomes(CART), np = nomes(PIXO);
+      for (const n of nc) assert.ok(adq.includes(n), 'adquirente fora do formulário: ' + n);
+      for (const n of np) assert.ok(bancos.includes(n), 'banco fora do formulário: ' + n);
+      assert.deepStrictEqual([...nc].sort(), adq.filter(n => n !== 'c6 pay').sort(), 'todos os adquirentes do formulário, nenhum a mais');
+      assert.deepStrictEqual([...np].sort(), bancos.filter(n => n !== 'c6 bank').sort(), 'todos os bancos do formulário, nenhum a mais');
+    } else console.log('  (sem ../antere-automacao: nomes dos bancos e adquirentes não conferidos com o formulário de ativação)');
     const cx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
     await cx.route('**/*', r => { const u = new URL(r.request().url()); return u.origin === BASE ? r.fulfill({ body: fs.readFileSync(path.join(PUB, u.pathname.slice(1) || 'index.html')), contentType: 'text/html' }) : r.abort(); });
     for (const f of Object.keys(BUSCA)) {
