@@ -699,3 +699,10 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
 - **Dom 13/12, 23h38 (Brasília): PR de C a F aberto**, https://github.com/antere-tecnologia/antere-site/pull/11 (`944f4bf`, push às 23h38 em
   `claude/redesenho-inicio`). Prévia publicada e conferida: 200, `noindex`, idêntica ao branch nas páginas mudadas; capturas da prévia
   enviadas (inclui o aviso neutro). `mergeable` clean. Teste 39 ok. O merge é do Rodrigo.
+- **Dom 13/12, 23h44 (Brasília): merge do PR #11** (itens B a F e aviso neutro), `main` em `b1f596e`. O merge caiu na janela fechada :42–:46.
+  Deploy do Cloudflare com sucesso (antere-site e antere-legal). Conferência às ~23h45 (só leitura): 11 páginas em `www` iguais byte a byte à
+  `main`. No navegador, celular e computador, aparelho em modo escuro: Soluções com o bloco de adquirentes e Pix (C6 antes das listas); inicial com
+  "Fase 01/02/03", "Ver as sete etapas", a linha nova e a frase da implantação; "Pular para o conteúdo" no primeiro Tab; rodapé com "Termos de
+  Serviço" e sem logos escuros; aviso neutro (sem `aria-invalid`, R$ 44); Contato pede a caixa antes de enviar; formulário com um só `h1`; fundo
+  branco. Webhooks bloqueados: nenhum envio. Capturas enviadas ao Rodrigo.
+  - Volta: rollback no Cloudflare para o deploy da `1c331c3` e revert do PR #11.
