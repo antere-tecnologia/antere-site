@@ -660,3 +660,5 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   sem rolagem lateral. Nada enviado. Capturas enviadas ao Rodrigo.
   - Volta: rollback no Cloudflare para o deploy da `92c4ae7` e revert do PR #9.
   - Lembrete de seg 14/12 21h40 já inclui as três páginas. Lembrete novo do TEC-57: qua 16/12, 20h20.
+- **Dom 13/12, 22h52 (Brasília), Rodrigo: TEC-57 às 20h40 da qua 16/12**, com a conferência "antes" às 20h38 (lembrete movido de 20h20 para 20h38).
+  Roteiro ajustado: a janela :42–:46 começa 2 minutos depois do início; passo 1 (domínios) até 20h42, passo 2 (Unlink) e o aviso a partir de 20h47.
