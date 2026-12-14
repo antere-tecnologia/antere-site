@@ -664,3 +664,18 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   Roteiro ajustado: a janela :42–:46 começa 2 minutos depois do início; passo 1 (domínios) até 20h42, passo 2 (Unlink) e o aviso a partir de 20h47.
 - **Dom 13/12, 22h54 (Brasília), Rodrigo: TEC-57 de uma vez a partir das 20h47 da qua 16/12**, com a conferência "antes" às 20h38 (mantida).
   Roteiro ajustado: se não terminar até 20h53 (janela :54–:01), continua às 21h02.
+- **Dom 13/12, 23h a 23h21 (Brasília), pedidos do Rodrigo das 23h (QA de produção):**
+  - **A, calculadoras (BUG-01 a 04):** PR https://github.com/antere-tecnologia/antere-site/pull/10 (`bc37ed6`, branch `claude/redesenho-inicio`),
+    pronto para o merge. Leitura separada em `_src/inicio/calc_leitura.js`; taxa com ponto ou vírgula decimal; limites (taxa 0,1% a 30%, valor até
+    R$ 10 milhões); faixa da mini simulação pelo total em cartão, com bloqueio de crédito maior que o total; mensagem por campo, sem letras. Teste 38 ok.
+    Prévia conferida (igual ao branch; "1.5" e "1,5" iguais; mensagens).
+  - **B, BUG-05:** tabela conferida com a aba `c6pay_taxas` (Leads Site, gid 1018233910), só leitura da aba de taxas, às 23h15: igual linha a linha.
+    Na D+1, "8 mil a 30 mil" e "acima de 30 mil" têm as mesmas taxas na própria tabela oficial (débito 0,82%, crédito 2,95%, parcelado 2 a 6 2,14%,
+    7 a 12 2,44%). Não é linha faltando. A aba tem hoje 30 linhas: as 27 de 15/10 mais "Adicional por parcela" na D+31 a 0,00%. Nenhuma taxa mudou.
+  - **C a F:** prontos no branch local `claude/pr-b-1312` (`64c40a1`, em cima do `bc37ed6`), teste 39 ok. Vão para `claude/redesenho-inicio` e
+    num PR novo depois do merge do #10 (o único branch com prévia).
+  - **D, celular 390 px:** nenhuma página com rolagem lateral; na inicial, o cupom começa a 532 px e as três linhas (PDV, terminal, APROVADA)
+    ficam visíveis na primeira tela, mesmo com a faixa de cookies; a nota e o código de barras ficam abaixo.
+  - Pendências: bandeiras de cartão saem da lista (decisão do Rodrigo: não listar). Pix da Sipag fica para depois da confirmação da PayGo, junto
+    com o formulário de ativação.
+  - **G (TEC-57):** roteiro já estava como pedido (tudo de uma vez a partir das 20h47 da qua 16/12; conferência às 20h38).
