@@ -630,3 +630,11 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - Lembrete de seg 14/12 21h40 (Brasília): passa a conferir as 7 páginas e o formulário, todos já publicados. Ajuste feito às 19h24, dentro
     da janela fechada :24–:37 (escorregão; mudança só no agendamento, nada no site nem no n8n).
   - Volta do #7: rollback no Cloudflare para o deploy do `d30e91e` e revert do PR #7.
+- **Dom 13/12, 22h, pedido do Rodrigo: adiantar o que estava para janeiro, só no repositório e na prévia, sem merge.**
+  - **MKT-08 (22h09):** três páginas de busca (`tef-integrado`, `pix-no-caixa`, `maquininha-integrada`) no layout novo, no branch
+    `claude/redesenho-inicio` (avançado para a `main` `5680665` e depois o commit `d32b1f6`). Links a partir de Soluções e no sitemap;
+    fora do menu. Teste 37 ok. Prévia: 200, `noindex`, idêntica ao branch. Build de produção simulado sem `noindex` nem aviso, com proposta
+    e `wa.me` reais. PR em rascunho: https://github.com/antere-tecnologia/antere-site/pull/9. Texto das páginas enviado para aprovação.
+  - **TEC-57:** passo a passo do desligamento do Netlify (seg 21/12, 21h02) em `propostas/tec57_desligar_netlify.md`. Conferido em
+    13/12 22h10, só leitura: `www` e `legal` em CNAME do Pages, raiz no encaminhamento, nada aponta para o Netlify; o projeto `antere-site`
+    do Netlify segue com o deploy `6af285dcb4cfb040afd35be3` (`f1e7879`). O roteiro antigo, mais acima, fica como histórico.
