@@ -42,6 +42,7 @@ def ctas(m):
             PROP, l, 'inicio' if l in ('topo', 'final') else 'pagina', l, WA, ICONE)
 
 ANTES, DEPOIS, CSS, JS = ler('casca_antes.html'), ler('casca_depois.html'), ler('inicio.css'), ler('inicio.js').strip()
+LEITURA = ler('calc_leitura.js').strip()
 D_INICIO = 'Automação comercial, do caixa ao pagamento: TEF, maquininha, Pix e link de pagamento integrados ao seu sistema de vendas.'
 for arq, (titulo, desc, canon, main_arq, js_arq) in PAGINAS.items():
     a = ANTES
@@ -55,6 +56,8 @@ for arq, (titulo, desc, canon, main_arq, js_arq) in PAGINAS.items():
         a = a.replace('<a href="%s">' % arq, '<a href="%s" aria-current="page">' % arq, 1)
     main = re.sub(r'\{\{CTAS:([a-z_]+)\}\}', ctas, ler(main_arq)).replace('{{NOME_EMPRESA}}', NOME_EMPRESA)
     js = (ler(js_arq).strip() + '\n' if js_arq else '') + JS
+    if arq in ('index.html', 'calculadora.html'):  # QA de 13/12: leitura e limites dos campos das duas calculadoras
+        js = LEITURA + '\n' + js
     pagina = a.replace('{{CSS}}', '<style>\n' + CSS + '</style>') + main + DEPOIS.replace('{{JS}}', js)
     assert '{{' not in pagina, arq
     open(os.path.join(PUB, arq), 'w', encoding='utf-8').write(pagina)

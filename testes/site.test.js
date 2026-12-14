@@ -682,7 +682,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     const DEB = { ate_8k: '1,07', '8k_30k': '0,82', acima_30k: '0,82' };
     for (const [total, fat, taxa, faixa] of [['5000', '5000', '3,99', 'ate_8k'], ['20000', '8000', '3,5', '8k_30k'], ['45000', '15000', '4,2', 'acima_30k']]) {
       await p.fill('#sim-total', total); await p.fill('#sim-fat', fat); await p.fill('#sim-taxa', taxa);
-      await c.fill('#fatDebito', String(Number(total) - Number(fat))); await c.fill('#taxaDebito', DEB[faixa]); await c.fill('#fatCredito', fat); await c.fill('#taxaCredito', taxa); await c.evaluate(() => calcular());
+      await c.fill('#fatDebito', Number(total) > Number(fat) ? String(Number(total) - Number(fat)) : ''); /* QA de 13/12: 0 é entrada inválida; sem débito, o campo fica vazio */ await c.fill('#taxaDebito', DEB[faixa]); await c.fill('#fatCredito', fat); await c.fill('#taxaCredito', taxa); await c.evaluate(() => calcular());
       assert.strictEqual(await p.textContent('#sim-res'), await c.textContent('#econMensal'), total + '/' + fat + ' a ' + taxa);
     }
     await p.fill('#sim-total', '20000'); await p.fill('#sim-fat', '8000'); await p.fill('#sim-taxa', '2,5');
@@ -779,6 +779,54 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       await q.close();
     }
     await cx.close();
+  });
+
+  await t('calculadoras (QA de produção de 13/12): BUG-01 taxa com ponto ou vírgula; BUG-02 limites; BUG-03 faixa pelo total em cartão; BUG-04 entrada inválida com mensagem e sem letras', async () => {
+    const { ctx } = await contexto(b, { viewport: { width: 390, height: 844 } });
+    const p = await ctx.newPage(); await p.goto(BASE + '/'); await semNavegar(p);
+    const c = await ctx.newPage(); await c.goto(BASE + '/calculadora.html');
+    // leitura pura (a mesma nas duas páginas)
+    const L = (pg, fn, v, z) => pg.evaluate(([fn, v, z]) => window.antereLeitura[fn](v, z), [fn, v, z]);
+    for (const pg of [p, c]) {
+      for (const [v, n] of [['1.5', 1.5], ['1,5', 1.5], ['1,55', 1.55], ['1.55', 1.55], ['2', 2], ['0,1', 0.1], ['30', 30], ['3,5 %', 3.5]]) assert.strictEqual((await L(pg, 'lerTaxa', v)).valor, n, 'taxa ' + v);
+      for (const [v, n] of [['12.500', 12500], ['12.500,50', 12500.5], ['12500', 12500], ['R$ 1.000', 1000], ['1.000.000', 1000000]]) assert.strictEqual((await L(pg, 'lerValor', v)).valor, n, 'valor ' + v);
+      for (const [v, m] of [['0', /pelo menos 0,1%/], ['0,05', /pelo menos 0,1%/], ['31', /no máximo 30%/], ['1.500', /no máximo 30%/], ['1,555', /Confira a taxa/], ['-2', /só números/], ['abc', /só números/]]) { const r = await L(pg, 'lerTaxa', v); assert.ok(!r.ok && m.test(r.erro), 'taxa inválida ' + v + ': ' + r.erro); }
+      for (const [v, m] of [['0', /maior que zero/], ['-100', /só números/], ['dez mil', /só números/], ['12.50', /Confira o número/], ['10.000.001', /10 milhões/]]) { const r = await L(pg, 'lerValor', v); assert.ok(!r.ok && m.test(r.erro), 'valor inválido ' + v + ': ' + r.erro); }
+      assert.ok((await L(pg, 'lerTaxa', '0', true)).ok, 'tarifa Pix 0 = sem tarifa');
+    }
+    // BUG-01: "1.5" e "1,5" dão o mesmo resultado, nas duas calculadoras
+    const sim = async (t, f, x) => { await p.fill('#sim-total', t); await p.fill('#sim-fat', f); await p.fill('#sim-taxa', x); return p.textContent('#sim-res'); };
+    assert.strictEqual(await sim('20000', '8000', '3.5'), await sim('20000', '8000', '3,5'));
+    assert.match(await sim('20000', '8000', '3.5'), /^R\$\s44$/);
+    assert.match(await sim('20.000', '8.000', '3,50'), /^R\$\s44$/, 'ponto de milhar nos valores');
+    await c.fill('#fatCredito', '20000'); await c.fill('#taxaCredito', '3.5'); assert.match(await c.textContent('#econMensal'), /^R\$\s110$/);
+    await c.fill('#taxaCredito', '3,5'); assert.match(await c.textContent('#econMensal'), /^R\$\s110$/);
+    // BUG-02: fora dos limites, mensagem no campo e nenhum resultado
+    for (const [t, f, x, campo, m] of [['20000', '8000', '45', '#e-sim-taxa', /no máximo 30%/], ['20000', '8000', '0,05', '#e-sim-taxa', /pelo menos 0,1%/], ['20000000', '8000', '3', '#e-sim-total', /10 milhões/]]) {
+      assert.strictEqual(await sim(t, f, x), 'Corrija os campos marcados para simular.', t + '/' + f + '/' + x);
+      assert.match(await p.textContent(campo), m); assert.strictEqual(await p.getAttribute(campo.replace('#e-', '#'), 'aria-invalid'), 'true');
+    }
+    await c.fill('#taxaCredito', '35'); assert.strictEqual(await c.textContent('#calc-estado'), 'Corrija os campos marcados para simular.');
+    assert.ok(await c.isHidden('#calc-valores'), 'sem resultado com taxa fora do limite'); assert.match(await c.textContent('#e-taxaCredito'), /no máximo 30%/);
+    await c.fill('#taxaCredito', '3,5'); assert.ok(await c.isVisible('#calc-valores')); assert.strictEqual(await c.textContent('#e-taxaCredito'), '', 'mensagem some quando corrige');
+    // BUG-03: a faixa sai do total em cartão; crédito maior que o total é bloqueado
+    await sim('20000', '5000', '3,5'); assert.strictEqual(await p.textContent('#sim-faixa'), 'R$ 8 mil a R$ 30 mil/mês');
+    await sim('5000', '5000', '3,5'); assert.strictEqual(await p.textContent('#sim-faixa'), 'até R$ 8 mil/mês');
+    assert.strictEqual(await sim('20000', '25000', '3,5'), 'Corrija os campos marcados para simular.');
+    assert.strictEqual(await p.textContent('#e-sim-fat'), 'O crédito à vista não pode ser maior que o total em cartão.');
+    assert.strictEqual(await p.evaluate(() => window.antereSimInicio(7000, 7000, 3.99).faixa), 'ate_8k');
+    assert.strictEqual(await p.evaluate(() => window.antereSimInicio(40000, 5000, 3.99).faixa), 'acima_30k');
+    // BUG-04: 0, negativo e letras mostram o que está errado; letras e sinal de menos não entram no campo
+    assert.strictEqual(await sim('0', '8000', '3'), 'Corrija os campos marcados para simular.'); assert.match(await p.textContent('#e-sim-total'), /maior que zero/);
+    await p.fill('#sim-total', '20000'); await p.fill('#sim-fat', '8000'); await p.fill('#sim-taxa', '');
+    await p.locator('#sim-taxa').type('a-3,5x'); assert.strictEqual(await p.inputValue('#sim-taxa'), '3,5', 'letras e sinal de menos saem do campo');
+    assert.match(await p.textContent('#e-sim-taxa'), /só números/, 'avisa que tirou');
+    await c.fill('#fatDebito', ''); await c.locator('#fatDebito').type('-500'); assert.strictEqual(await c.inputValue('#fatDebito'), '500');
+    await c.fill('#fatDebito', '0'); assert.match(await c.textContent('#e-fatDebito'), /maior que zero/); assert.strictEqual(await c.textContent('#calc-estado'), 'Corrija os campos marcados para simular.');
+    for (const pg of [p, c]) for (const id of await pg.$$eval('input[data-leitura]', es => es.map(e => e.id))) assert.strictEqual(await pg.getAttribute('#' + id, 'inputmode'), 'decimal', id + ': teclado com vírgula');
+    // sem rolagem lateral com as mensagens no celular
+    for (const pg of [p, c]) assert.strictEqual(await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), 0);
+    await ctx.close();
   });
 
   await t('layout novo em todas as páginas (13/12 17h34): sempre claras, mesmo tema, cabeçalho e rodapé; um botão principal; calculadora com os estados', async () => {

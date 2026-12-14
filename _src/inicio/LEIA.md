@@ -16,3 +16,6 @@ Prévia: endereços de branch do Cloudflare (`https://<branch>.antere-site.pages
 
 Páginas de busca (MKT-08, 13/12/2026): `tef-integrado`, `pix-no-caixa` e `maquininha-integrada`, em `paginas/`, montadas pelo mesmo script.
 Ficam fora do menu; os links saem de Soluções e das próprias páginas, e os endereços estão no `public/sitemap.xml` (que é editado à mão).
+
+Calculadoras (QA de 13/12, BUG-01 a BUG-04): a leitura e os limites dos campos ficam em `calc_leitura.js`, incluído antes do script da
+inicial e da calculadora. Valor: ponto é milhar e vírgula é centavo; taxa: ponto ou vírgula decimal; taxa entre 0,1% e 30%; valor até R$ 10 milhões.

@@ -242,14 +242,14 @@ footer .legal a{text-decoration:underline}
 .toggle-opt{border-bottom:2px solid transparent}
 .toggle-opt.active{background:var(--cupom);color:var(--tinta);border-bottom-color:var(--roxo)}
 .linhas-calc{list-style:none;margin:0 0 1rem;padding:0}
-.linhas-calc li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:.6rem 1rem;padding:.9rem 0;border-bottom:1px dotted var(--fio);align-items:end}
+.linhas-calc li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:.6rem 1rem;padding:.9rem 0;border-bottom:1px dotted var(--fio);align-items:start}
 .linhas-calc li:first-child{border-top:1px dotted var(--fio)}
 .linhas-calc .n{font-family:var(--mono);color:var(--roxo);font-weight:600;align-self:center}
 .linhas-calc b{align-self:center}
-.linhas-calc label{display:grid;gap:.3rem;font-size:.88rem;font-weight:600;color:var(--tinta-2)}
+.linhas-calc label{display:grid;gap:.3rem;font-size:.88rem;font-weight:600;color:var(--tinta-2);grid-template-rows:auto auto auto;align-items:end} /* QA 13/12: rótulo de até 2 linhas embaixo, campo alinhado na linha, mensagem de erro abaixo sem empurrar o vizinho */
 .linhas-calc input{font:inherit;font-family:var(--mono);min-height:46px;padding:.55rem .7rem;border:1px solid var(--fio);border-radius:2px;background:var(--cupom);color:var(--tinta)}
 .linhas-calc input:focus{border-color:var(--roxo);outline:none}
-@media (max-width:700px){.linhas-calc li{grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1fr)}.linhas-calc b{grid-column:2 / 4}.linhas-calc label:first-of-type{grid-column:2}.linhas-calc label:last-of-type{grid-column:3}}
+@media (max-width:700px){.linhas-calc li{grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1fr)}.linhas-calc b{grid-column:2 / 4}.linhas-calc label:first-of-type{grid-column:2}.linhas-calc label:last-of-type{grid-column:3}.linhas-calc label{grid-template-rows:minmax(3.2em,auto) auto auto}}
 .btn-sec{background:transparent;color:var(--tinta);border:1px solid var(--tinta);min-height:44px}
 .btn-sec:hover{background:var(--cupom)}
 .extrato .valores{display:grid;gap:.3rem;font-family:var(--sans)}
@@ -262,6 +262,11 @@ footer .legal a{text-decoration:underline}
 @media (max-width:900px){.calc{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 .linhas-calc input,.sim input,.form input,.form textarea{width:100%;min-width:0}
+/* QA de 13/12 (BUG-02 e BUG-04): mensagem por campo nas calculadoras, em vermelho escuro com contraste AA; resultado bloqueado */
+.erro-campo{display:block;margin-top:.3rem;color:#B42318;font-family:var(--sans);font-size:.85rem;font-weight:600;line-height:1.35}
+.erro-campo:empty{display:none}
+.sim input[aria-invalid="true"],.linhas-calc input[aria-invalid="true"]{border-color:#B42318}
+.extrato .res .erro,#calc-estado.erro{color:#B42318}
 .link-wa{font-family:var(--sans)}
 </style>
 </head>
@@ -329,14 +334,15 @@ footer .legal a{text-decoration:underline}
   <p class="nota-homolog">Compatível com os principais sistemas de PDV do mercado. Se o seu ainda não estiver homologado, a homologação faz parte da implantação. <a href="como-funciona.html">Ver o passo a passo completo</a></p>
 </div></section>
 
-<!-- 4. Mini simulação: o total de cartão define a faixa; a economia é sobre o crédito à vista, taxa com taxa (mesma tabela da calculadora). -->
+<!-- 4. Mini simulação: o total de cartão define a faixa; a economia é sobre o crédito à vista, taxa com taxa (mesma tabela da calculadora).
+     Leitura e limites dos campos em calc_leitura.js (QA de 13/12). -->
 <section id="simulacao"><div class="wrap">
   <div class="cab"><h2>Quanto você economizaria no crédito?</h2><p class="lede">Uma estimativa rápida. É só uma simulação: nada é enviado.</p></div>
   <div class="sim">
     <form id="sim-form" onsubmit="event.preventDefault()">
-      <label for="sim-total">Total vendido em cartão por mês (débito, crédito e parcelado)<input id="sim-total" type="text" inputmode="numeric" autocomplete="off"></label>
-      <label for="sim-fat">Desse total, quanto é crédito à vista<input id="sim-fat" type="text" inputmode="numeric" autocomplete="off"></label>
-      <label for="sim-taxa">Taxa que você paga hoje no crédito à vista (%)<input id="sim-taxa" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label for="sim-total">Total vendido em cartão por mês (débito, crédito e parcelado)<input id="sim-total" type="text" inputmode="decimal" autocomplete="off" data-leitura="valor"></label>
+      <label for="sim-fat">Desse total, quanto é crédito à vista<input id="sim-fat" type="text" inputmode="decimal" autocomplete="off" data-leitura="valor"></label>
+      <label for="sim-taxa">Taxa que você paga hoje no crédito à vista (%)<input id="sim-taxa" type="text" inputmode="decimal" autocomplete="off" data-leitura="taxa"></label>
     </form>
     <div class="extrato" aria-live="polite">
       <div class="l"><span>BASE</span><span>crédito à vista</span></div>
@@ -523,6 +529,65 @@ if(!le())abre();
 })();
 </script>
 <script>
+/* Leitura dos campos das calculadoras (QA de produção, 13/12/2026, BUG-01 a BUG-04), usada pela calculadora e pela mini simulação da inicial.
+   Valores em R$: ponto é milhar e vírgula é centavo ("12.500", "12.500,50", "12500").
+   Taxas em %: um separador (ponto ou vírgula) seguido de 1 ou 2 dígitos é decimal ("1.5", "1,5", "1,55"); com os dois, ponto é milhar e
+   vírgula é decimal. Limites: taxa entre 0,1% e 30%; valor maior que zero e até R$ 10 milhões por mês. Fora disso, a mensagem diz o que
+   está errado e nenhum resultado aparece. Os campos não aceitam letras nem sinal de menos. Nada é enviado. */
+(function(){
+var TAXA_MIN = 0.1, TAXA_MAX = 30, VALOR_MAX = 10000000;
+var SO_NUMEROS = 'Use só números: letras e sinal de menos não valem aqui.';
+function limpo(s, tirar){ return String(s == null ? '' : s).replace(tirar, ''); }
+function lerValor(s){
+  s = limpo(s, /R\$|\s/g);
+  if (!s) return { vazio: true, ok: true, valor: 0 };
+  if (/[^0-9.,]/.test(s)) return { ok: false, erro: SO_NUMEROS };
+  if (!/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s) && !/^\d+(,\d{1,2})?$/.test(s)) return { ok: false, erro: 'Confira o número: ponto para milhar e vírgula para centavos (ex.: 12.500,00).' };
+  var v = parseFloat(s.replace(/\./g, '').replace(',', '.'));
+  if (!(v > 0)) return { ok: false, erro: 'Informe um valor maior que zero.' };
+  if (v > VALOR_MAX) return { ok: false, erro: 'Valor acima de R$ 10 milhões por mês: confira o número.' };
+  return { ok: true, valor: v };
+}
+function lerTaxa(s, zeroVale){
+  s = limpo(s, /%|\s/g);
+  if (!s) return { vazio: true, ok: true, valor: 0 };
+  if (/[^0-9.,]/.test(s)) return { ok: false, erro: SO_NUMEROS };
+  var v;
+  if (s.indexOf('.') >= 0 && s.indexOf(',') >= 0) {
+    if (!/^\d{1,3}(\.\d{3})*,\d{1,2}$/.test(s)) return { ok: false, erro: 'Confira a taxa: use vírgula ou ponto para as casas decimais (ex.: 1,5).' };
+    v = parseFloat(s.replace(/\./g, '').replace(',', '.'));
+  } else if (/^\d+([.,]\d{1,2})?$/.test(s)) v = parseFloat(s.replace(',', '.'));
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) v = parseFloat(s.replace(/\./g, ''));
+  else return { ok: false, erro: 'Confira a taxa: use vírgula ou ponto para as casas decimais (ex.: 1,5).' };
+  if (v === 0 && zeroVale) return { vazio: true, ok: true, valor: 0 };
+  if (v < TAXA_MIN) return { ok: false, erro: 'A taxa precisa ser de pelo menos 0,1%.' };
+  if (v > TAXA_MAX) return { ok: false, erro: 'A taxa precisa ser de no máximo 30%.' };
+  return { ok: true, valor: v };
+}
+/* mensagem do campo: um <span class="erro-campo"> logo depois do input, criado na primeira vez */
+function marca(input, erro){
+  var id = 'e-' + input.id, el = document.getElementById(id);
+  if (!el) { el = document.createElement('span'); el.className = 'erro-campo'; el.id = id; el.setAttribute('role', 'alert'); input.insertAdjacentElement('afterend', el); }
+  el.textContent = erro || '';
+  if (erro) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', id); } else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
+}
+/* tira letras, sinal de menos e outros caracteres na hora de digitar ou colar; avisa uma vez */
+function filtra(input){
+  var antes = input.value, depois = antes.replace(/[^0-9.,%R$\s]/g, '');
+  if (depois !== antes) { input.value = depois; input.dataset.filtrado = '1'; } else delete input.dataset.filtrado;
+}
+document.addEventListener('input', function(e){ var t = e.target; if (t && t.matches && t.matches('input[data-leitura]')) filtra(t); }, true);
+/* lê um campo: tipo 'valor' ou 'taxa' (data-leitura); data-zero-vale="1" aceita 0 como "sem tarifa" */
+function le(input){
+  var r = input.dataset.leitura === 'taxa' ? lerTaxa(input.value, input.dataset.zeroVale === '1') : lerValor(input.value);
+  if (r.ok && input.dataset.filtrado === '1') r = { ok: true, valor: r.valor, vazio: r.vazio, aviso: SO_NUMEROS };
+  marca(input, r.ok ? (r.aviso || '') : r.erro);
+  return r;
+}
+window.antereLeitura = { lerValor: lerValor, lerTaxa: lerTaxa, le: le, marca: marca, TAXA_MIN: TAXA_MIN, TAXA_MAX: TAXA_MAX, VALOR_MAX: VALOR_MAX };
+})();
+</script>
+<script>
 /* Página inicial (SIT-05, linguagem "Operação", 13/12/2026).
    Mini simulação: a mesma tabela de /calculadora (TABELA_C6, getFaixa, recebimento D+1). O total vendido em cartão (débito + crédito
    à vista + parcelado) define só a faixa; a economia é calculada sobre o volume de crédito à vista, comparando a taxa atual com a taxa
@@ -536,16 +601,18 @@ var TABELA_C6 = {
 };
 var NOME_FAIXA = { ate_8k: "até R$ 8 mil/mês", "8k_30k": "R$ 8 mil a R$ 30 mil/mês", acima_30k: "acima de R$ 30 mil/mês" };
 var MODO = 'D1';
-function parseNumero(str){if(!str)return 0;var l=String(str).replace(/[R$\s]/g,'').replace(/\./g,'').replace(',','.').replace('%','');var n=parseFloat(l);return isNaN(n)?0:n}
 function getFaixa(t){if(t<=8000)return 'ate_8k';if(t<=30000)return '8k_30k';return 'acima_30k'}
 function ev(nome,dados){try{if(typeof window.gtag==='function')window.gtag('event',nome,dados)}catch(e){}}
-/* total: cartão no mês (define a faixa); fat: crédito à vista (base); taxa: taxa atual no crédito à vista, em % */
-window.antereSimInicio=function(total,fat,taxa){var f=getFaixa(Math.max(total,fat)),c6=TABELA_C6[MODO][f].credito;
+/* total: cartão no mês (define a faixa, como diz o rótulo; BUG-03 de 13/12); fat: crédito à vista (base, não pode passar do total);
+   taxa: taxa atual no crédito à vista, em %. Leitura e limites dos campos: calc_leitura.js (window.antereLeitura). */
+window.antereSimInicio=function(total,fat,taxa){var f=getFaixa(total),c6=TABELA_C6[MODO][f].credito;
  var d=Math.round((taxa-c6)*10000)/10000;return {faixa:f,estado:d>0?'economia':(d<0?'menor':'igual'),economia:Math.max(0,fat*(taxa-c6)/100)}};
 var tot=document.getElementById('sim-total'),fat=document.getElementById('sim-fat'),tx=document.getElementById('sim-taxa'),res=document.getElementById('sim-res'),fx=document.getElementById('sim-faixa'),usou=false;
 function mostra(cls,txt){res.className=cls;res.textContent=txt}
-function atualiza(){var T=parseNumero(tot.value),F=parseNumero(fat.value),X=parseNumero(tx.value);
- fx.textContent=T>0?NOME_FAIXA[getFaixa(Math.max(T,F))]:'pelo total em cartão';
+function atualiza(){var Lr=window.antereLeitura,rT=Lr.le(tot),rF=Lr.le(fat),rX=Lr.le(tx),T=rT.ok?rT.valor:0,F=rF.ok?rF.valor:0,X=rX.ok?rX.valor:0,erro=!(rT.ok&&rF.ok&&rX.ok);
+ if(rT.ok&&rF.ok&&T>0&&F>T){Lr.marca(fat,'O crédito à vista não pode ser maior que o total em cartão.');erro=true}
+ fx.textContent=T>0?NOME_FAIXA[getFaixa(T)]:'pelo total em cartão';
+ if(erro){mostra('msg erro','Corrija os campos marcados para simular.');return}
  if(!(T>0&&F>0&&X>0)){mostra('vazio','Preencha os campos para simular.');return}
  var r=window.antereSimInicio(T,F,X);
  if(r.estado==='economia')mostra('valor',r.economia.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}));

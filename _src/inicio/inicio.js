@@ -12,16 +12,18 @@ var TABELA_C6 = {
 };
 var NOME_FAIXA = { ate_8k: "até R$ 8 mil/mês", "8k_30k": "R$ 8 mil a R$ 30 mil/mês", acima_30k: "acima de R$ 30 mil/mês" };
 var MODO = 'D1';
-function parseNumero(str){if(!str)return 0;var l=String(str).replace(/[R$\s]/g,'').replace(/\./g,'').replace(',','.').replace('%','');var n=parseFloat(l);return isNaN(n)?0:n}
 function getFaixa(t){if(t<=8000)return 'ate_8k';if(t<=30000)return '8k_30k';return 'acima_30k'}
 function ev(nome,dados){try{if(typeof window.gtag==='function')window.gtag('event',nome,dados)}catch(e){}}
-/* total: cartão no mês (define a faixa); fat: crédito à vista (base); taxa: taxa atual no crédito à vista, em % */
-window.antereSimInicio=function(total,fat,taxa){var f=getFaixa(Math.max(total,fat)),c6=TABELA_C6[MODO][f].credito;
+/* total: cartão no mês (define a faixa, como diz o rótulo; BUG-03 de 13/12); fat: crédito à vista (base, não pode passar do total);
+   taxa: taxa atual no crédito à vista, em %. Leitura e limites dos campos: calc_leitura.js (window.antereLeitura). */
+window.antereSimInicio=function(total,fat,taxa){var f=getFaixa(total),c6=TABELA_C6[MODO][f].credito;
  var d=Math.round((taxa-c6)*10000)/10000;return {faixa:f,estado:d>0?'economia':(d<0?'menor':'igual'),economia:Math.max(0,fat*(taxa-c6)/100)}};
 var tot=document.getElementById('sim-total'),fat=document.getElementById('sim-fat'),tx=document.getElementById('sim-taxa'),res=document.getElementById('sim-res'),fx=document.getElementById('sim-faixa'),usou=false;
 function mostra(cls,txt){res.className=cls;res.textContent=txt}
-function atualiza(){var T=parseNumero(tot.value),F=parseNumero(fat.value),X=parseNumero(tx.value);
- fx.textContent=T>0?NOME_FAIXA[getFaixa(Math.max(T,F))]:'pelo total em cartão';
+function atualiza(){var Lr=window.antereLeitura,rT=Lr.le(tot),rF=Lr.le(fat),rX=Lr.le(tx),T=rT.ok?rT.valor:0,F=rF.ok?rF.valor:0,X=rX.ok?rX.valor:0,erro=!(rT.ok&&rF.ok&&rX.ok);
+ if(rT.ok&&rF.ok&&T>0&&F>T){Lr.marca(fat,'O crédito à vista não pode ser maior que o total em cartão.');erro=true}
+ fx.textContent=T>0?NOME_FAIXA[getFaixa(T)]:'pelo total em cartão';
+ if(erro){mostra('msg erro','Corrija os campos marcados para simular.');return}
  if(!(T>0&&F>0&&X>0)){mostra('vazio','Preencha os campos para simular.');return}
  var r=window.antereSimInicio(T,F,X);
  if(r.estado==='economia')mostra('valor',r.economia.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}));

@@ -3,12 +3,10 @@
    cartão (débito + crédito à vista + parcelado) e a comparação do custo de hoje com o custo na tabela, meio a meio. Estados como os da
    mini simulação da página inicial: inicial neutro, economia, "Sua taxa atual já é menor neste cenário" e taxa igual. Nada é enviado.
    Medição (13/12, ponto 18): calculadora_uso, uma vez por página, só faixa e modo; nenhum valor digitado sai do navegador. */
-function parseNumero(str) {
-  if (!str) return 0;
-  let limpo = str.replace(/[R$\s]/g, '').replace(/\./g, '').replace(',', '.').replace('%', '');
-  const num = parseFloat(limpo);
-  return isNaN(num) ? 0 : num;
-}
+/* 13/12 23h (QA de produção, BUG-01 a BUG-04): a leitura dos campos é a de calc_leitura.js (window.antereLeitura): valor com ponto de
+   milhar, taxa com ponto ou vírgula decimal, limites e mensagens por campo. Campo vazio vale 0; campo com erro bloqueia o resultado. */
+const L = () => window.antereLeitura;
+function valorDe(id) { const r = L().lerValor(document.getElementById(id).value); return r.ok ? r.valor : 0; }
 const TABELA_C6 = {
   D1: { ate_8k: { debito: 1.07, credito: 3.20, parcelado: 2.59 }, "8k_30k": { debito: 0.82, credito: 2.95, parcelado: 2.14 }, acima_30k: { debito: 0.82, credito: 2.95, parcelado: 2.14 } },
   D31: { ate_8k: { debito: 1.07, credito: 2.09, parcelado: 2.59 }, "8k_30k": { debito: 0.94, credito: 1.96, parcelado: 2.46 }, acima_30k: { debito: 0.82, credito: 1.84, parcelado: 2.34 } }
@@ -30,23 +28,21 @@ function getFaixa(totalCartao) {
   return 'acima_30k';
 }
 function atualizarFaixa() {
-  const totalCartao = parseNumero(document.getElementById('fatDebito').value) + parseNumero(document.getElementById('fatCredito').value) + parseNumero(document.getElementById('fatParcelado').value);
+  const totalCartao = valorDe('fatDebito') + valorDe('fatCredito') + valorDe('fatParcelado');
   document.getElementById('tierNote').textContent = totalCartao > 0 ? NOME_FAIXA[getFaixa(totalCartao)] : 'pelo total em cartão';
 }
 function calcular() {
-  const fatDebito = parseNumero(document.getElementById('fatDebito').value);
-  const taxaDebitoAtual = parseNumero(document.getElementById('taxaDebito').value);
-  const fatCredito = parseNumero(document.getElementById('fatCredito').value);
-  const taxaCreditoAtual = parseNumero(document.getElementById('taxaCredito').value);
-  const fatParcelado = parseNumero(document.getElementById('fatParcelado').value);
-  const taxaParceladoAtual = parseNumero(document.getElementById('taxaParcelado').value);
-  const fatPix = parseNumero(document.getElementById('fatPix').value);
-  const taxaPixAtual = parseNumero(document.getElementById('taxaPix').value);
+  const ids = ['fatDebito', 'taxaDebito', 'fatCredito', 'taxaCredito', 'fatParcelado', 'taxaParcelado', 'fatPix', 'taxaPix'], lido = {};
+  let comErro = false;
+  for (const id of ids) { const r = L().le(document.getElementById(id)); lido[id] = r.ok ? r.valor : 0; if (!r.ok) comErro = true; }
+  const fatDebito = lido.fatDebito, taxaDebitoAtual = lido.taxaDebito, fatCredito = lido.fatCredito, taxaCreditoAtual = lido.taxaCredito;
+  const fatParcelado = lido.fatParcelado, taxaParceladoAtual = lido.taxaParcelado, fatPix = lido.fatPix, taxaPixAtual = lido.taxaPix;
   const totalCartao = fatDebito + fatCredito + fatParcelado;
   const faixa = getFaixa(totalCartao);
   const taxasC6 = TABELA_C6[recebimentoAtual][faixa];
   const estado = document.getElementById('calc-estado'), valores = document.getElementById('calc-valores'), pixNoteEl = document.getElementById('pixNote');
   const fmt = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  if (comErro) { estado.className = 'msg erro'; estado.textContent = 'Corrija os campos marcados para simular.'; valores.hidden = true; pixNoteEl.hidden = true; return; }
   /* só simula com pelo menos um meio completo (vendas e taxa atual) */
   const completo = (fatDebito > 0 && taxaDebitoAtual > 0) || (fatCredito > 0 && taxaCreditoAtual > 0) || (fatParcelado > 0 && taxaParceladoAtual > 0) || (fatPix > 0 && taxaPixAtual > 0);
   if (!completo) { estado.className = 'vazio'; estado.textContent = 'Preencha os campos para simular.'; valores.hidden = true; pixNoteEl.hidden = true; return; }
