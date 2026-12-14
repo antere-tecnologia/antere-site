@@ -638,3 +638,9 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - **TEC-57:** passo a passo do desligamento do Netlify (seg 21/12, 21h02) em `propostas/tec57_desligar_netlify.md`. Conferido em
     13/12 22h10, só leitura: `www` e `legal` em CNAME do Pages, raiz no encaminhamento, nada aponta para o Netlify; o projeto `antere-site`
     do Netlify segue com o deploy `6af285dcb4cfb040afd35be3` (`f1e7879`). O roteiro antigo, mais acima, fica como histórico.
+- **Dom 13/12, 22h15 a 22h38 (Brasília), MKT-08 com outros bancos e adquirentes:** C6 primeiro; frase de cartão ("Além do C6 Pay, o TEF
+  funciona com …") em TEF e maquininha; "Também recebemos Pix integrado pelo Bradesco, Itaú, Sicredi, Sicoob e Cielo." nas três, com a frase
+  de custo mantida. Nomes conferidos com `n8n/lib/implantacao_paygo.js` (antere-automacao, `main`): todos, nenhum a mais; sem bandeiras e
+  sem logos. Teste 37 ok (confere os nomes com o formulário de ativação). Aprovado pelo Rodrigo às 22h27. Push `ff215a1` às 22h38; prévia
+  conferida (200, `noindex`, idêntica ao branch). PR #9 fora do rascunho às 22h38, `mergeable` clean; o merge é do Rodrigo.
+  - Fica para um PR à parte: bandeiras de cartão (lista do Rodrigo) e o Pix da Sipag (confirmação da PayGo).
