@@ -208,7 +208,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.deepStrictEqual(c2, { lead_id: 'a'.repeat(24), pedido_token: 'b'.repeat(32), razao_social: 'EMPRESA EXEMPLO LTDA', sistema_pdv: 'PDVet', website: '', lojas: 2, vendas_cartao: '8_30mil', recebimento: 'd1', faixa_link: '201_600' });
     assert.ok(!('conta_pj_c6' in c2), 'conta_pj_c6 saiu do contrato em 17/10');
     if (libNova) assert.ok(lib.validarEtapa2(c2, { lead_id: c2.lead_id, pedido_token: c2.pedido_token, procura: 'proposta', produtos: 'tef,c6pay,link,pdvet' }).ok, JSON.stringify(lib.validarEtapa2(c2, { lead_id: c2.lead_id, pedido_token: c2.pedido_token, procura: 'proposta', produtos: 'tef,c6pay,link,pdvet' })));
-    assert.strictEqual(await p.textContent('#pf-fim h1'), 'Sua proposta foi enviada.');
+    assert.strictEqual(await p.textContent('#pf-fim .pf-titulo'), 'Sua proposta foi enviada.');
     assert.ok(await p.isVisible('#pdvet-adicional'), 'PDVet junto: oferta do portal na tela final'); assert.strictEqual(await p.getAttribute('#l-pdvet-adicional', 'href'), 'https://portal.pdvet.com.br/cadastro');
     assert.strictEqual(await p.textContent('#v-email'), 'maria@empresa.com.br');
     assert.match(await p.textContent('#t-fim'), /Spam e Promoções/);
@@ -328,7 +328,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
         : { status: 200, body: { ok: true, status: 'proposta_enviada', email: 'maria@empresa.com.br', escalonar: false, ...(comPdvet ? { interesse_adicional: ['pdvet'], url_pdvet: URL_E2 } : {}) } } });
       const p = await x.ctx.newPage(); await p.goto(BASE + '/proposta.html?previa=1'); await preencheE1(p, prods); await p.click('#b1');
       await p.waitForSelector('#pf-e2:not([hidden])'); await p.selectOption('#f-faixa', 'ate_200'); await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])');
-      assert.strictEqual(await p.textContent('#pf-fim h1'), 'Sua proposta foi enviada.');
+      assert.strictEqual(await p.textContent('#pf-fim .pf-titulo'), 'Sua proposta foi enviada.');
       assert.strictEqual(await p.isVisible('#pdvet-adicional'), comPdvet, prods.join('+'));
       if (comPdvet) { assert.strictEqual(await p.getAttribute('#l-pdvet-adicional', 'href'), URL_E2); assert.strictEqual(await p.textContent('#l-pdvet-adicional'), 'Continuar no site da PDVet'); }
       await x.ctx.close();
@@ -355,7 +355,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
   await t('formulário PDVet: tela "Seu contato está registrado" com o botão para o portal da PDVet; 1 conversão', async () => {
     const { ctx } = await contexto(b, { webhooks: etapa1Ok(EMP) }); const p = await ctx.newPage();
     await p.goto(BASE + '/proposta.html?previa=1'); await preencheE1(p, 'pdvet'); await p.click('#b1'); await p.waitForSelector('#pf-pdvet:not([hidden])');
-    assert.strictEqual(await p.textContent('#pf-pdvet h1'), 'Seu contato está registrado.');
+    assert.strictEqual(await p.textContent('#pf-pdvet .pf-titulo'), 'Seu contato está registrado.');
     assert.match(await p.textContent('#pf-pdvet'), /Para conhecer e contratar o sistema PDV, continue no formulário da PDVet\./);
     assert.strictEqual(await p.textContent('#l-pdvet'), 'Continuar no site da PDVet'); assert.strictEqual(await p.getAttribute('#l-pdvet', 'href'), 'https://portal.pdvet.com.br/cadastro');
     assert.strictEqual((await eventos(p, 'conversion')).length, 1);
@@ -588,14 +588,14 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     const conv = await eventos(p, 'conversion'); assert.strictEqual(conv.length, 1); assert.strictEqual(conv[0].send_to, SEND_TO);
     await p.fill('#f-sistema', 'Linx'); await p.fill('#f-lojas', '1'); await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])');
     assert.strictEqual(reqs.length, 2); assert.strictEqual(reqs[1].corpo.sistema_pdv, 'Linx');
-    assert.strictEqual(await p.textContent('#pf-fim h1'), 'Sua proposta foi enviada.');
+    assert.strictEqual(await p.textContent('#pf-fim .pf-titulo'), 'Sua proposta foi enviada.');
     assert.strictEqual(new URL(await p.getAttribute('#pf-fim a[data-wa]', 'href')).origin, 'https://wa.me');
     await ctx.close();
   });
-  await t('rodapé (05/11): "Política de Privacidade" e "Termos de uso" nas 7 páginas, no formulário e no 404, para legal.antere.com.br; frase da LGPD com o link da política', async () => {
+  await t('rodapé (05/11): "Política de Privacidade" e "Termos de Serviço" (13/12 23h; era "Termos de uso") nas 7 páginas, no formulário e no 404, para legal.antere.com.br; frase da LGPD com o link da política', async () => {
     for (const pg of [...PAGINAS, 'proposta.html']) {
       const s = fs.readFileSync(path.join(PUB, pg), 'utf8'), rod = s.slice(s.indexOf('<footer'));
-      assert.ok(rod.includes('<a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>\n    <a href="https://legal.antere.com.br/termos.html">Termos de uso</a>\n    ' + IG), pg);
+      assert.ok(rod.includes('<a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>\n    <a href="https://legal.antere.com.br/termos.html">Termos de Serviço</a>\n    ' + IG), pg);
       assert.ok(rod.includes('<div class="legal">' + MARCA + ' Tratamos seus dados conforme a LGPD e a nossa <a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>.</div>'), pg);
       assert.ok(!/exclusivamente para elaborar/.test(s), pg);
     }
@@ -726,7 +726,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     const NUM = ['<li><b>0</b> redigitação de valor</li>', '<li><b>minutos</b> na conciliação, em vez de horas</li>', '<li><b>&lt; 2 min</b> para o diagnóstico</li>', '<li><b>até 10</b> dias úteis para a ativação</li>'];
     const BUSCA = { 'tef-integrado.html': /TEF integrado/, 'pix-no-caixa.html': /Pix no caixa/, 'maquininha-integrada.html': /Maquininha integrada/ };
     for (const [f, termo] of Object.entries(BUSCA)) {
-      const h = ler(f), main = h.slice(h.indexOf('<main>'), h.indexOf('</main>'));
+      const h = ler(f), main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
       const titulo = h.match(/<title>(.*?)<\/title>/)[1], desc = h.match(/<meta name="description" content="(.*?)">/)[1];
       assert.ok(termo.test(titulo) && titulo.length <= 60 && titulo.endsWith(' · Antere'), f + ': título');
       assert.ok(desc.length >= 110 && desc.length <= 160, f + ': descrição com ' + desc.length);
@@ -752,7 +752,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     const CART = 'Além do C6 Pay, o TEF funciona com Cielo, Rede, Getnet, Stone, PagSeguro, Safra, Vero, Banrisul, Bin, Sipag, Global Payments, Mercado Pago, Banesecard, DMCard e Conductor/Dock, e com vouchers e frotas como Ticket Log, CTF e Credishop.';
     const PIXO = 'Também recebemos Pix integrado pelo Bradesco, Itaú, Sicredi, Sicoob e Cielo.';
     for (const f of ['tef-integrado.html', 'maquininha-integrada.html']) assert.ok(ler(f).includes(CART), f + ': outros adquirentes');
-    for (const f of Object.keys(BUSCA)) { const h = ler(f), main = h.slice(h.indexOf('<main>'), h.indexOf('</main>'));
+    for (const f of Object.keys(BUSCA)) { const h = ler(f), main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
       assert.ok(main.includes(PIXO), f + ': outros bancos do Pix');
       assert.ok(main.indexOf('C6') < Math.min(...[main.indexOf('Cielo'), main.indexOf('Bradesco')].filter(i => i >= 0)), f + ': C6 primeiro');
       assert.ok(!/\b(visa|mastercard|master|elo|amex|american express|hipercard|diners|discover|jcb|cabal)\b/i.test(main), f + ': sem bandeiras');
@@ -829,6 +829,55 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await ctx.close();
   });
 
+  await t('13/12 23h (B a F): adquirentes e Pix em Soluções e na inicial; logos escuros fora; Termos de Serviço; pular para o conteúdo; um só h1 no formulário; consentimento no Contato; FASE e a frase da implantação', async () => {
+    const ler = (f) => fs.readFileSync(path.join(PUB, f), 'utf8');
+    const TODAS = [...PAGINAS, 'proposta.html', 'tef-integrado.html', 'pix-no-caixa.html', 'maquininha-integrada.html'];
+    const PIXC = 'Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.';
+    // C: Soluções com o bloco; C6 antes das listas; nomes do formulário de ativação; sem bandeiras
+    const sol = ler('solucoes.html'), bl = sol.slice(sol.indexOf('<section id="adquirentes-e-pix">'), sol.indexOf('</section>', sol.indexOf('<section id="adquirentes-e-pix">')));
+    assert.ok(bl.includes('<h2>Adquirentes e Pix que funcionam no nosso TEF</h2>'), 'bloco em Soluções');
+    assert.ok(bl.indexOf('<b>C6 Pay</b>') > 0 && bl.indexOf('<b>C6 Bank</b>') < bl.indexOf('Cielo'), 'C6 Pay e C6 Bank primeiro');
+    assert.ok(bl.includes(PIXC), 'frase de custo do Pix como está');
+    const listas = { adq: 'Cielo, Rede, Getnet, Stone, PagSeguro, Safra, Vero, Banrisul, Bin, Sipag, Global Payments, Mercado Pago, Banesecard, DMCard e Conductor/Dock', vou: 'Ticket Log, CTF e Credishop', pix: 'Bradesco, Itaú, Sicredi, Sicoob e Cielo' };
+    for (const v of Object.values(listas)) assert.ok(bl.includes(v), 'lista ' + v);
+    assert.ok(!/\b(visa|mastercard|elo|amex|hipercard|diners)\b/i.test(bl) && !/<img/.test(bl), 'sem bandeiras e sem logos');
+    const LIB = path.join(__dirname, '..', '..', 'antere-automacao', 'n8n', 'lib', 'implantacao_paygo.js');
+    if (fs.existsSync(LIB)) {
+      const src = fs.readFileSync(LIB, 'utf8'), ch = (n) => [...src.slice(src.indexOf('const ' + n + ' = {'), src.indexOf('};', src.indexOf('const ' + n + ' = {'))).matchAll(/^\s*'([^']+)':/gm)].map(m => m[1].split(' (')[0].replace(/\s*\/\s*/g, '/').toLowerCase());
+      const sep = (x) => x.split(/, | e /).map(n => n.toLowerCase());
+      assert.deepStrictEqual([...sep(listas.adq), ...sep(listas.vou)].sort(), ch('ADQUIRENTES').filter(n => n !== 'c6 pay').sort(), 'adquirentes = formulário de ativação');
+      assert.deepStrictEqual(sep(listas.pix).sort(), ch('BANCOS_PIX').filter(n => n !== 'c6 bank').sort(), 'bancos Pix = formulário de ativação');
+    }
+    assert.ok(sol.includes('<a href="#adquirentes-e-pix">'), 'índice de Soluções');
+    const ini = ler('index.html');
+    assert.ok(ini.includes('<p class="nota-homolog">Funciona com o C6 Pay e com as principais adquirentes; Pix pelo C6 Bank e por outros bancos. <a href="solucoes.html#adquirentes-e-pix">Ver a lista</a></p>'), 'linha curta na inicial');
+    // F: FASE, "Ver as sete etapas" e a meia frase da implantação; o que não muda
+    for (const n of ['Fase 01 · Diagnóstico', 'Fase 02 · Proposta', 'Fase 03 · Ativação']) assert.ok(ini.includes('<span class="rotulo">' + n + '</span>'), n);
+    assert.ok(!/Etapa 0[123] ·/.test(ini) && ini.includes('<a href="como-funciona.html">Ver as sete etapas</a>'));
+    for (const f of ['index.html', 'tef-integrado.html', 'pix-no-caixa.html']) assert.ok(ler(f).includes('R$ 10 mil por mês em C6 Pay ou Pix (limite só da isenção, diferente das faixas de taxa da calculadora), e a isenção não depende de conta PJ no C6.'), f + ': implantação');
+    assert.ok(ini.includes('<li><b>minutos</b> na conciliação, em vez de horas</li>') && ini.includes('Antere é o nome comercial de') && ini.includes(PIXC.replace('C6 Bank. Nos', 'C6 Bank; nos')) || ini.includes(PIXC), 'números, Quem implanta e Pix sem mudança');
+    // E: logos escuros, Termos de Serviço, pular para o conteúdo
+    for (const f of TODAS) { const h = ler(f);
+      assert.ok(!h.includes('logo-dark'), f + ': sem logo escuro');
+      assert.ok(h.includes('>Termos de Serviço</a>') && !/<footer>[\s\S]*Termos de uso[\s\S]*<\/footer>/.test(h), f + ': Termos de Serviço no rodapé');
+      assert.ok(h.includes('<a class="pular" href="#conteudo">Pular para o conteúdo</a>') && /<main[^>]* id="conteudo"/.test(h), f + ': pular para o conteúdo'); }
+    // E: um só h1 no formulário (as outras telas com h2 do mesmo tamanho)
+    assert.strictEqual((ler('proposta.html').match(/<h1[ >]/g) || []).length, 1, 'um só h1 no formulário');
+    const { ctx } = await contexto(b, { viewport: { width: 390, height: 844 } });
+    const p = await ctx.newPage(); await p.goto(BASE + '/index.html'); await p.keyboard.press('Tab');
+    assert.strictEqual(await p.evaluate(() => document.activeElement.className), 'pular', 'primeiro Tab no link');
+    assert.ok(await p.evaluate(() => document.activeElement.getBoundingClientRect().top >= 0), 'visível com o foco');
+    await p.keyboard.press('Enter'); assert.strictEqual(await p.evaluate(() => location.hash), '#conteudo');
+    // E: consentimento explícito no Contato; o corpo enviado ao n8n não muda
+    const reqs = []; await ctx.route('https://raregoat-n8n.cloudfy.live/webhook/site-contato', r => { reqs.push(JSON.parse(r.request().postData())); r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+    const c = await ctx.newPage(); await c.goto(BASE + '/contato.html');
+    await c.fill('#c-nome', 'ZZ TESTE'); await c.fill('#c-email', 'teste@exemplo.com.br'); await c.fill('#c-msg', 'teste'); await c.click('#c-btn');
+    assert.strictEqual(await c.textContent('#c-status'), 'Marque a caixa de consentimento para enviar.'); assert.strictEqual(reqs.length, 0, 'sem consentimento, nada sai');
+    await c.check('#c-lgpd'); await c.click('#c-btn'); await c.waitForFunction(() => /Recebemos/.test(document.getElementById('c-status').textContent));
+    assert.strictEqual(reqs.length, 1); assert.deepStrictEqual(Object.keys(reqs[0]).sort(), ['email', 'mensagem', 'nome', 'telefone', 'website'], 'mesmo corpo de antes');
+    await ctx.close();
+  });
+
   await t('layout novo em todas as páginas (13/12 17h34): sempre claras, mesmo tema, cabeçalho e rodapé; um botão principal; calculadora com os estados', async () => {
     const ler = (f) => fs.readFileSync(path.join(PUB, f), 'utf8'), cssDe = (h) => h.match(/<style>([\s\S]*?)<\/style>/)[1];
     const cab = (h) => h.slice(h.indexOf('<header class="top">'), h.indexOf('</header>')).replace(/ aria-current="page"/g, '');
@@ -840,7 +889,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok(!/prefers-color-scheme:\s*dark/.test(h) && h.includes('<meta name="color-scheme" content="light">'), f + ': sempre claro');
       assert.strictEqual(cab(h), cab(base), f + ': mesmo cabeçalho'); assert.strictEqual(rod(h), rod(base), f + ': mesmo rodapé');
       assert.ok(!h.includes('id="wa-float"') && !/class="eyebrow"/.test(h), f + ': sem bolha e sem sobrancelhas');
-      const principais = [...h.slice(h.indexOf('<main>'), h.indexOf('</main>')).matchAll(/class="btn btn-primary"/g)].length;
+      const principais = [...h.slice(h.indexOf('<main'), h.indexOf('</main>')).matchAll(/class="btn btn-primary"/g)].length;
       assert.strictEqual(principais, f === 'index.html' ? 2 : 1, f + ': botões principais no conteúdo');
       assert.ok(!/(mais de|\+)\s*\d+\s*(estabelecimentos|clientes)|atende parceiros como/i.test(h), f + ': sem volume nem cliente citado');
     }

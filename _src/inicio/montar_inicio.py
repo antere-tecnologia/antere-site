@@ -58,6 +58,7 @@ for arq, (titulo, desc, canon, main_arq, js_arq) in PAGINAS.items():
     js = (ler(js_arq).strip() + '\n' if js_arq else '') + JS
     if arq in ('index.html', 'calculadora.html'):  # QA de 13/12: leitura e limites dos campos das duas calculadoras
         js = LEITURA + '\n' + js
+    main = main.replace('<main>', '<main id="conteudo">', 1)  # 13/12 23h: alvo do "Pular para o conteúdo"
     pagina = a.replace('{{CSS}}', '<style>\n' + CSS + '</style>') + main + DEPOIS.replace('{{JS}}', js)
     assert '{{' not in pagina, arq
     open(os.path.join(PUB, arq), 'w', encoding='utf-8').write(pagina)

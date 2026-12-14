@@ -61,7 +61,6 @@ a{color:var(--roxo)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--topo)}
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand img{display:block;height:30px;width:auto}
-.brand img.logo-dark,.slogan img.logo-dark{display:none}
 .menu{display:flex;gap:1.4rem;align-items:center}
 .menu a{color:var(--tinta-2);text-decoration:none;font-weight:500;font-size:.96rem;padding:.3rem 0}
 .menu a[aria-current="page"]{color:var(--tinta)}
@@ -268,18 +267,28 @@ footer .legal a{text-decoration:underline}
 .sim input[aria-invalid="true"],.linhas-calc input[aria-invalid="true"]{border-color:#B42318}
 .extrato .res .erro,#calc-estado.erro{color:#B42318}
 .link-wa{font-family:var(--sans)}
+/* 13/12 23h: link "Pular para o conteúdo", escondido até receber o foco do teclado */
+.pular{position:absolute;left:var(--gutter);top:-100px;z-index:50;background:var(--papel);color:var(--roxo-ink);font-weight:700;padding:.6rem .9rem;border:2px solid var(--roxo);text-decoration:none}
+.pular:focus{top:.5rem}
+/* 13/12 23h: bloco "Adquirentes e Pix que funcionam no nosso TEF" (Soluções): C6 Pay e C6 Bank em destaque, com fundo de cupom */
+.destaque-c6{margin-bottom:1.6rem}
+.destaque-c6 li{background:var(--cupom);padding-inline:1rem}
+.destaque-c6 b{font-size:1.1rem}
+.form .consent{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;color:var(--tinta-2);font-size:.95rem}
+.form .consent input{width:20px;height:20px;min-height:0;flex:none;margin:.15rem 0 0;accent-color:var(--roxo)}
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Antere, página inicial"><img class="logo-light" src="assets/logo-h-light.png" alt="Antere" width="560" height="178"><img class="logo-dark" src="assets/logo-h-dark.png" alt="" aria-hidden="true" width="560" height="178"></a>
+  <a class="brand" href="index.html" aria-label="Antere, página inicial"><img class="logo-light" src="assets/logo-h-light.png" alt="Antere" width="560" height="178"></a>
   <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="menu" id="menu" aria-label="Principal"><a href="index.html">Home</a><a href="como-funciona.html">Como funciona</a><a href="solucoes.html">Soluções</a><a href="calculadora.html">Calculadora</a><a href="sobre.html">Sobre</a><a href="contato.html" aria-current="page">Contato</a><a class="btn btn-primary menu-cta" href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional" data-local="menu">Receber proposta</a></nav>
   <a class="nav-cta" href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional" data-local="cabecalho">Receber proposta →</a>
 </div></header>
 
-<main>
+<main id="conteudo">
 <section class="hero hero-int"><div class="wrap">
   <div>
     <h1>Dúvidas gerais? Fale com a gente</h1>
@@ -295,7 +304,7 @@ footer .legal a{text-decoration:underline}
       <label for="c-tel">Telefone (opcional)<input id="c-tel" name="telefone" type="tel" autocomplete="tel" maxlength="40"></label>
       <label for="c-msg">Mensagem<textarea id="c-msg" name="mensagem" required maxlength="2000"></textarea></label>
       <label class="hp" aria-hidden="true">Site<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-      <p class="lgpd-note">Ao enviar, você concorda com a nossa <a href="https://legal.antere.com.br/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p><div><button class="btn btn-primary" type="submit" id="c-btn">Enviar mensagem</button></div>
+      <label class="consent" for="c-lgpd"><input type="checkbox" id="c-lgpd" name="consentimento_lgpd" required> <span>Concordo com o uso dos meus dados para responder a este contato, conforme a LGPD e a <a href="https://legal.antere.com.br/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label><div><button class="btn btn-primary" type="submit" id="c-btn">Enviar mensagem</button></div>
       <p id="c-status" role="status" aria-live="polite"></p>
     </form>
 
@@ -312,7 +321,7 @@ footer .legal a{text-decoration:underline}
 
 
 <footer><div class="wrap">
-  <div class="slogan"><img class="logo-light" src="assets/logo-slogan-light.png" alt="Antere. Automação comercial, do caixa ao pagamento." width="720" height="186" loading="lazy"><img class="logo-dark" src="assets/logo-slogan-dark.png" alt="" aria-hidden="true" width="720" height="186" loading="lazy"></div>
+  <div class="slogan"><img class="logo-light" src="assets/logo-slogan-light.png" alt="Antere. Automação comercial, do caixa ao pagamento." width="720" height="186" loading="lazy"></div>
   <div class="cols">
     <a href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional">Solicitar proposta</a>
     <a href="como-funciona.html">Como funciona</a>
@@ -321,7 +330,7 @@ footer .legal a{text-decoration:underline}
     <a href="sobre.html">Sobre</a>
     <a href="contato.html">Contato</a>
     <a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>
-    <a href="https://legal.antere.com.br/termos.html">Termos de uso</a>
+    <a href="https://legal.antere.com.br/termos.html">Termos de Serviço</a>
     <a href="https://www.instagram.com/antere.oficial/" target="_blank" rel="noopener">Instagram</a>
   </div>
   <div class="contato"><a href="mailto:comercial@antere.com.br">comercial@antere.com.br</a><a data-wa="rodape" href="https://wa.me/5511955032670?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Antere" target="_blank" rel="noopener">WhatsApp (11) 95503-2670</a><a href="sobre.html">Quem somos</a></div>
@@ -426,6 +435,8 @@ if(!le())abre();
 var f=document.getElementById('contact-form'),s=document.getElementById('c-status'),b=document.getElementById('c-btn');
 f.addEventListener('submit',function(e){
   e.preventDefault();
+  /* 13/12 23h: consentimento explícito, como na proposta; só libera o envio (o corpo enviado ao n8n não mudou) */
+  if(!f.consentimento_lgpd.checked){s.textContent='Marque a caixa de consentimento para enviar.';f.consentimento_lgpd.focus();return;}
   if(!f.checkValidity()){s.textContent='Preencha nome, e-mail e mensagem para enviar.';return;}
   var d={nome:f.nome.value.trim(),email:f.email.value.trim(),telefone:f.telefone.value.trim(),mensagem:f.mensagem.value.trim(),website:f.website.value};
   b.disabled=true;s.textContent='Enviando…';
@@ -447,6 +458,8 @@ f.addEventListener('submit',function(e){
    Medição (ponto 18): proposta_click (com o local) e simulacao_uso (só faixa e modo, uma vez por página). O clique no WhatsApp já vira
    whatsapp_click. Nenhum valor digitado sai do navegador. */
 (function(){
+/* Fonte: aba c6pay_taxas da planilha Leads Site (gid 1018233910), conferida em 13/12/2026 23h15: igual linha a linha. Na D+1, as faixas
+   "8 mil a 30 mil" e "acima de 30 mil" têm as mesmas taxas na própria tabela oficial (BUG-05 do QA de 13/12: não é linha faltando). */
 var TABELA_C6 = {
   D1: { ate_8k: { debito: 1.07, credito: 3.20, parcelado: 2.59 }, "8k_30k": { debito: 0.82, credito: 2.95, parcelado: 2.14 }, acima_30k: { debito: 0.82, credito: 2.95, parcelado: 2.14 } },
   D31: { ate_8k: { debito: 1.07, credito: 2.09, parcelado: 2.59 }, "8k_30k": { debito: 0.94, credito: 1.96, parcelado: 2.46 }, acima_30k: { debito: 0.82, credito: 1.84, parcelado: 2.34 } }
