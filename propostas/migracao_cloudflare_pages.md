@@ -679,3 +679,13 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - Pendências: bandeiras de cartão saem da lista (decisão do Rodrigo: não listar). Pix da Sipag fica para depois da confirmação da PayGo, junto
     com o formulário de ativação.
   - **G (TEC-57):** roteiro já estava como pedido (tudo de uma vez a partir das 20h47 da qua 16/12; conferência às 20h38).
+- **Dom 13/12, 23h24 (Brasília), respostas do Rodrigo:**
+  - "PR #10 mergeado às HHhMM": a API mostra o #10 aberto e a `main` em `23fc37a`. A checagem de produção das calculadoras espera o merge real.
+  - Aviso neutro na calculadora: quando o campo só apagou uma letra, a mensagem fica sem borda vermelha e sem `aria-invalid` (o valor que ficou
+    entra na conta). Commit `claude/pr-b-1312`; vai no PR de C a F. Teste 39 ok.
+  - **Consentimento do Contato:** fica só a caixa na tela. **Item novo para janeiro, com a Operação:** gravar o "sim" do Contato no n8n (data e
+    texto aceito). O envio do site não muda até lá.
+  - **BUG-05, pedido à Operação:** a aba `c6pay_taxas` (Leads Site, gid 1018233910) tem **30 linhas** de taxa, não 27: as 27 de 15/10 mais 3 de
+    "Adicional por parcela" na D+31, a 0,00%. A calculadora do site confere com ela, linha a linha (13/12, 23h15). **Operação: corrigir o número
+    de linhas em `docs/afirmacoes_aprovadas.md` (seção 1, "Leitura de 15/10/2026": "27 linhas").** A sessão do Site não escreve no antere-automacao.
+  - **Pix da Sipag:** continua aguardando a confirmação da PayGo; não entra no site antes disso.
