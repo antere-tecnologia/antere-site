@@ -689,3 +689,10 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     "Adicional por parcela" na D+31, a 0,00%. A calculadora do site confere com ela, linha a linha (13/12, 23h15). **Operação: corrigir o número
     de linhas em `docs/afirmacoes_aprovadas.md` (seção 1, "Leitura de 15/10/2026": "27 linhas").** A sessão do Site não escreve no antere-automacao.
   - **Pix da Sipag:** continua aguardando a confirmação da PayGo; não entra no site antes disso.
+- **Dom 13/12, 23h27 (Brasília): merge do PR #10** (calculadoras), `main` em `1c331c3`. O merge caiu na janela fechada :24–:37. Deploy do
+  Cloudflare com sucesso (antere-site e antere-legal). Conferência às ~23h29 (só leitura): inicial e calculadora em `www` iguais byte a byte à `main`.
+  No navegador, celular e computador, aparelho em modo escuro: mini simulação "1.5" → "Sua taxa atual já é menor"; "3.5" → R$ 44; crédito maior
+  que o total → bloqueado com mensagem; taxa 45% → "no máximo 30%"; calculadora 5.000 a 1.5 + 20.000 a 3.5 → R$ 144; taxa 45% → bloqueado. Nada
+  enviado. Capturas enviadas ao Rodrigo.
+  - Volta: rollback no Cloudflare para o deploy da `23fc37a` e revert do PR #10.
+  - `claude/pr-b-1312` rebaseado sobre a `1c331c3` (C a F + aviso neutro), teste 39 ok; sobe para `claude/redesenho-inicio` às 23h38 ou depois.
