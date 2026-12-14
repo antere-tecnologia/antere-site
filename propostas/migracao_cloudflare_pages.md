@@ -718,3 +718,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   https://github.com/antere-tecnologia/antere-site/pull/13 (`2056c7b`). `description` e `og:description` da calculadora com "ilimitado somente no
   C6 Bank" (137 caracteres). Teste novo: toda descrição com "ilimitado" tem o "somente" e cabe em 160 caracteres; 40 ok. Prévia publicada,
   idêntica ao branch. `mergeable` clean. Merge do Rodrigo, fora das janelas.
+- **Seg 14/12, 0h08 (Brasília): merge do PR #13** (descrição da calculadora), `main` em `d51edba`, fora das janelas. Deploy do Cloudflare com
+  sucesso (antere-site e antere-legal). Conferência às ~0h09 (só leitura): `calculadora` em `www` igual byte a byte à `main`, sem `noindex`;
+  `description` e `og:description` = "Simule quanto sua empresa economiza com as taxas do C6 Pay e o Pix grátis e ilimitado somente no C6 Bank,
+  comparando com o que paga hoje." (137 caracteres). Volta: rollback para o deploy da `a25f86e` e revert do PR #13.
