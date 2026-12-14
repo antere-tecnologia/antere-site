@@ -696,3 +696,6 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   enviado. Capturas enviadas ao Rodrigo.
   - Volta: rollback no Cloudflare para o deploy da `23fc37a` e revert do PR #10.
   - `claude/pr-b-1312` rebaseado sobre a `1c331c3` (C a F + aviso neutro), teste 39 ok; sobe para `claude/redesenho-inicio` às 23h38 ou depois.
+- **Dom 13/12, 23h38 (Brasília): PR de C a F aberto**, https://github.com/antere-tecnologia/antere-site/pull/11 (`944f4bf`, push às 23h38 em
+  `claude/redesenho-inicio`). Prévia publicada e conferida: 200, `noindex`, idêntica ao branch nas páginas mudadas; capturas da prévia
+  enviadas (inclui o aviso neutro). `mergeable` clean. Teste 39 ok. O merge é do Rodrigo.
