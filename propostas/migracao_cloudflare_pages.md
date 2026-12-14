@@ -371,6 +371,8 @@ volta para `site-no-ar-f1e7879`. DNS não muda em nenhum caso.
 
 ## Roteiro de seg 21/12, 21h02: desligar o Netlify
 
+**Substituído (13/12):** roteiro novo em `propostas/tec57_desligar_netlify.md`, com a data de qua 16/12, 20h30.
+
 **Condição:** `www`, `legal` e raiz fora do Netlify desde 07/12 (cumprida) e produção do Cloudflare na `main` estável desde 10/12.
 
 **Antes (sessão, só leitura):** GoDaddy responde `www` → `antere-site.pages.dev`, `legal` → `antere-legal.pages.dev`, `@` A
@@ -644,3 +646,10 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   sem logos. Teste 37 ok (confere os nomes com o formulário de ativação). Aprovado pelo Rodrigo às 22h27. Push `ff215a1` às 22h38; prévia
   conferida (200, `noindex`, idêntica ao branch). PR #9 fora do rascunho às 22h38, `mergeable` clean; o merge é do Rodrigo.
   - Fica para um PR à parte: bandeiras de cartão (lista do Rodrigo) e o Pix da Sipag (confirmação da PayGo).
+- **Dom 13/12, 22h41 (Brasília), Rodrigo:**
+  - "Merge do PR #9 às __h", de novo sem a hora; a API mostra o #9 aberto. A `main` está em `92c4ae7` (PR #8, CLAUDE.md), que o branch do #9 já contém. Conferência de produção das páginas de busca fica para depois do merge real.
+  - Lembrete de seg 14/12 21h40: confere também as três páginas de busca, se o #9 tiver entrado.
+  - **TEC-57 remarcado:** o desligamento do Netlify sai de seg 21/12 21h02 (choque com gravação de risco da Operação) e vai para
+    **qua 16/12, 20h30**. Conferência "antes" pela sessão às 20h20 (lembrete). Roteiro atualizado em `propostas/tec57_desligar_netlify.md`.
+    20h30 cai na janela fechada :24–:37; a proposta é começar às 20h38. Fica a decisão do Rodrigo.
+  - Bandeiras de cartão e Pix da Sipag: PR à parte, com a lista do Rodrigo e a confirmação da PayGo.

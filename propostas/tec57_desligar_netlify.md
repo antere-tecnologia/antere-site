@@ -1,14 +1,19 @@
-# TEC-57: desligar o Netlify, seg 21/12/2026, 21h02 (Brasília)
+# TEC-57: desligar o Netlify, qua 16/12/2026, 20h30 (Brasília)
 
 Para o Rodrigo executar no painel do Netlify. A sessão do Site confere antes e depois (só leitura). Substitui o rascunho
 "Roteiro de seg 21/12, 21h02" de `migracao_cloudflare_pages.md`, que fica como histórico.
 
+**Data (decisão do Rodrigo, 13/12 22h41):** saiu de seg 21/12 21h02, que chocava com uma gravação de risco da Operação, e foi para
+**qua 16/12, às 20h30**. Conferência "antes" pela sessão às 20h20 (lembrete marcado). **Atenção:** 20h30 cai na janela fechada
+:24–:37 dos detectores. O desligamento não toca no n8n, mas a regra vale para toda gravação. Proposta: começar às **20h38**, ou às 20h17
+se a conferência das 20h20 for antecipada. Fica a decisão do Rodrigo.
+
 **O que muda:** o Netlify deixa de ter os domínios da Antere e para de vez de publicar. **O que não muda:** o site no ar. Desde 07/12,
 `www`, `legal` e a raiz já são servidos pelo Cloudflare e pelo encaminhamento da GoDaddy; o Netlify não recebe visita nenhuma pelos domínios.
 
-**Duração:** uns 10 minutos, entre 21h02 e 21h23 (fora das janelas fechadas :24–:37, :42–:46, :54–:01).
+**Duração:** uns 10 minutos. Começando às 20h38, termina antes das 20h42 ou continua das 20h47 às 20h53 (janelas fechadas: :24–:37, :42–:46, :54–:01).
 
-## 1. Antes (sessão do Site, 20h50–21h00, só leitura)
+## 1. Antes (sessão do Site, qua 16/12 às 20h20, só leitura)
 
 Estado conferido em 13/12, 22h10, e repetido no dia:
 
