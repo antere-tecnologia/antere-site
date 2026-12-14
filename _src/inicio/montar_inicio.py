@@ -24,7 +24,7 @@ PAGINAS = {
     'index.html': ('Antere', 'Automação comercial, do caixa ao pagamento: TEF, maquininha, Pix e link de pagamento integrados ao seu sistema de vendas.', '', 'inicio_main.html', None),
     'como-funciona.html': ('Como funciona · Antere', 'Sete passos da primeira conversa até sua operação rodando com cartão e Pix integrados, sem burocracia e sem retrabalho.', 'como-funciona.html', 'paginas/como-funciona.html', None),
     'solucoes.html': ('Soluções · Antere', 'Automação comercial, meios de pagamento (TEF e link), banking e adquirência integrados ao seu caixa.', 'solucoes.html', 'paginas/solucoes.html', None),
-    'calculadora.html': ('Calculadora de economia · Antere', 'Simule quanto sua empresa economiza com as taxas do C6 Pay e o Pix grátis e ilimitado no C6 Bank, comparando com o que paga hoje.', 'calculadora.html', 'paginas/calculadora.html', 'paginas/calculadora.js.html'),
+    'calculadora.html': ('Calculadora de economia · Antere', 'Simule quanto sua empresa economiza com as taxas do C6 Pay e o Pix grátis e ilimitado somente no C6 Bank, comparando com o que paga hoje.', 'calculadora.html', 'paginas/calculadora.html', 'paginas/calculadora.js.html'),
     'sobre.html': ('Sobre · Antere', 'A Antere é uma consultoria de automação comercial: pagamentos integrados, do caixa ao pagamento, sem trabalho manual.', 'sobre.html', 'paginas/sobre.html', None),
     'contato.html': ('Contato · Antere', 'Fale com a Antere para dúvidas gerais e parcerias.', 'contato.html', 'paginas/contato.html', 'paginas/contato.js.html'),
     # MKT-08 (13/12, 22h): páginas para buscas com intenção; fora do menu, com links a partir de Soluções e no sitemap
