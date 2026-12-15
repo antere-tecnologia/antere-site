@@ -722,3 +722,12 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   sucesso (antere-site e antere-legal). Conferência às ~0h09 (só leitura): `calculadora` em `www` igual byte a byte à `main`, sem `noindex`;
   `description` e `og:description` = "Simule quanto sua empresa economiza com as taxas do C6 Pay e o Pix grátis e ilimitado somente no C6 Bank,
   comparando com o que paga hoje." (137 caracteres). Volta: rollback para o deploy da `a25f86e` e revert do PR #13.
+- **Seg 14/12, 21h41–21h43 (Brasília), conferência pós-publicação do lembrete (só leitura, uma vez):** `main` em `d51edba` (PR #13), sem mudança
+  desde 0h08; deploys do Cloudflare com sucesso. Em `www`: as 7 páginas, `proposta.html` e as três páginas de busca (o PR #9 entrou em 13/12 22h43)
+  com 200, servidor `cloudflare`, sem `noindex` no cabeçalho e iguais byte a byte à `main`; `sitemap.xml`, `robots.txt` e `site-config.js` iguais;
+  páginas legais 200. No navegador, celular e computador, aparelho em modo escuro: fundo branco em tudo; "Receber proposta" com ref e UTM;
+  WhatsApp com "Olá! Vim pelo site da Antere" e a origem; sem aviso de demonstração nem bolha; tag do Google carregada; formulário com os
+  campos, os 4 produtos, controles claros e a validação na tela (webhooks bloqueados, nenhum envio); calculadoras com os estados ("1.5", R$ 44,
+  crédito maior que o total e taxa 45% bloqueados; R$ 144 na calculadora); páginas de busca com links de Soluções, no sitemap, C6 antes dos
+  outros bancos e adquirentes, sem rolagem lateral. Pix na regra de 13/12 no corpo das 11 páginas. Link da bio do Instagram com `www`
+  (`/proposta.html?utm_source=instagram…`): 200; sem `www`: 404, como esperado até o TEC-75. Capturas enviadas ao Rodrigo.
