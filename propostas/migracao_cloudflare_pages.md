@@ -731,3 +731,11 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   crédito maior que o total e taxa 45% bloqueados; R$ 144 na calculadora); páginas de busca com links de Soluções, no sitemap, C6 antes dos
   outros bancos e adquirentes, sem rolagem lateral. Pix na regra de 13/12 no corpo das 11 páginas. Link da bio do Instagram com `www`
   (`/proposta.html?utm_source=instagram…`): 200; sem `www`: 404, como esperado até o TEC-75. Capturas enviadas ao Rodrigo.
+- **Respostas do Rodrigo à conferência de seg 14/12 (aceita):**
+  - Capturas `*_proposta_faixa_pix.png`: há dois envios com o mesmo nome. Os de 0h02 (13/12→14/12) são da **prévia** do PR #12
+    (`claude-redesenho-inicio.antere-site.pages.dev`), por isso têm o aviso "Prévia de demonstração"; os de 0h05 são da **produção** (`www`, `main`
+    `a25f86e`), sem o aviso. Daqui em diante, capturas de prévia e de produção vão com prefixo no nome (`previa_` e `producao_`).
+  - Correção de 27 para 30 linhas em `docs/afirmacoes_aprovadas.md`: feita pela Operação em 14/12 (branch `claude/operacao-1112-nova`); entra na
+    `main` do antere-automacao no próximo PR dela. Sai da lista do Site.
+  - Consentimento do Contato gravado no n8n: virou o **AUT-153** (Operação). Sai da lista do Site.
+  - TEC-57 confirmado: qua 16/12, "pode desligar" às 20h38 (lembrete `trig_011THdgMhk8BmPNgoHjFSouJ`) e desligamento a partir das 20h47.
