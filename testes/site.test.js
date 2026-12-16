@@ -656,7 +656,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8').match(/— Antere \(([^)]+)\)/)[1];
     assert.ok(h.includes('Antere é o nome comercial de ' + pol + '. <a href="sobre.html">Conheça a Antere</a> · <a href="https://legal.antere.com.br/termos.html">Termos de uso</a>'), 'Quem implanta com o nome da política e os Termos de uso');
     assert.ok(h.includes('<summary>Tem mensalidade?</summary><p>Sim. A mensalidade varia conforme o número de caixas e os produtos que você escolher. O valor exato vem na sua proposta, sem compromisso.</p>'), 'mensalidade (Rodrigo, 13/12)');
-    assert.ok(fs.readFileSync(path.join(PUB, 'site-config.js'), 'utf8').includes("if(/^(www\\.)?antere\\.com\\.br$/.test(window.location.hostname))return;"), 'prévia: formulários desligados fora do site oficial, em todas as páginas');
+    assert.ok(fs.readFileSync(path.join(PUB, 'site-config.js'), 'utf8').includes("if(/^((www|legal)\\.)?antere\\.com\\.br$/.test(window.location.hostname))return;"), 'prévia: formulários desligados fora do site oficial, em todas as páginas');
     assert.ok(fs.readFileSync(path.join(PUB, '_headers'), 'utf8').includes('https://:branch.antere-site.pages.dev/*\n  X-Robots-Tag: noindex'), 'prévia com noindex');
     for (const id of ['produtos', 'pdvet', 'tef-paygo', 'gateway', 'c6-pay', 'c6-bank']) assert.ok(h.includes('id="' + id + '"'), 'âncora ' + id);
     // linguagem "Operação" (13/12, 16h40): cupom com o mesmo valor e a legenda, mono só onde indicado, sem sombra, verde só em sucesso
@@ -935,6 +935,22 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8');
     assert.ok(pol.includes('conforme a seção 5 dos nossos <a href="./termos.html#comunicacao">Termos de Serviço</a>'), 'Política, seção 4');
     assert.ok(pol.slice(pol.indexOf('<h2>7.'), pol.indexOf('<h2>8.')).includes('responda <strong>SAIR</strong> no WhatsApp'), 'Política, seção 7');
+  });
+
+  await t('proteção da prévia (16/12): não age no site oficial, inclusive em legal.antere.com.br (sem aviso de demonstração, WhatsApp e proposta funcionam); age nos endereços de prévia', async () => {
+    const cfg = fs.readFileSync(path.join(PUB, 'site-config.js'), 'utf8');
+    for (const [host, ativo] of [['www.antere.com.br', false], ['antere.com.br', false], ['legal.antere.com.br', false], ['claude-redesenho-inicio.antere-site.pages.dev', true], ['antere-legal.pages.dev', true]]) {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+      await ctx.route('**/*', r => { const u = new URL(r.request().url());
+        if (u.hostname === host && u.pathname === '/t.html') return r.fulfill({ contentType: 'text/html', body: '<!doctype html><html><head><script>' + cfg + '</script></head><body><a id="wa" href="https://wa.me/5511955032670">WhatsApp</a> <a id="pr" href="/proposta.html">Proposta</a></body></html>' });
+        return r.abort(); });
+      const p = await ctx.newPage(); await p.goto('https://' + host + '/t.html');
+      const aviso = await p.evaluate(() => { const a = document.getElementById('aviso-demo'); return !!a && !a.hidden; });
+      const bloqueado = await p.evaluate(() => { const e = new MouseEvent('click', { bubbles: true, cancelable: true }); document.getElementById('wa').dispatchEvent(e); return e.defaultPrevented; });
+      assert.strictEqual(aviso, ativo, host + ': aviso de demonstração');
+      assert.strictEqual(bloqueado, ativo, host + ': clique no WhatsApp ' + (ativo ? 'bloqueado' : 'livre'));
+      await ctx.close();
+    }
   });
 
   await t('layout novo em todas as páginas (13/12 17h34): sempre claras, mesmo tema, cabeçalho e rodapé; um botão principal; calculadora com os estados', async () => {
