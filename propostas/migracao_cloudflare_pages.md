@@ -739,3 +739,14 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     `main` do antere-automacao no próximo PR dela. Sai da lista do Site.
   - Consentimento do Contato gravado no n8n: virou o **AUT-153** (Operação). Sai da lista do Site.
   - TEC-57 confirmado: qua 16/12, "pode desligar" às 20h38 (lembrete `trig_011THdgMhk8BmPNgoHjFSouJ`) e desligamento a partir das 20h47.
+- **Qua 16/12, 0h01–0h04 (Brasília), consentimento pelos termos** (decisão do Rodrigo de 15/12 23h56: "Falou conosco, tem permissão para falarmos no
+  WhatsApp"): PR https://github.com/antere-tecnologia/antere-site/pull/14 (`4b3be30`, `claude/redesenho-inicio`).
+  - Formulário, etapa 1: "Ao enviar, você aceita receber contato da Antere por e-mail, telefone e WhatsApp. Veja os termos." acima do "Continuar",
+    com link para `legal.antere.com.br/termos.html#comunicacao`; sem caixa nova. Corpo da etapa 1 igual ao da `main` (17 chaves, teste).
+  - Termos: seção 5 "Comunicação com você" (e-mail, telefone e WhatsApp sobre a proposta e o serviço; parar com SAIR ou pelo e-mail); seções
+    seguintes renumeradas; data 16/12/2026. Política: item na seção 4 e como parar na seção 7; data 16/12/2026. Endereços das páginas legais iguais.
+  - Fica fora: a versão de 27/11 do commit `0d10166` (branch `claude/kind-galileo-2wjuc2`), que tirava a caixa opcional do WhatsApp e mandava
+    campos `optin_*` no envio (mudaria o payload). A caixa opcional atual continua como está.
+  - Teste 41 ok; builds de produção simulados (www e legal) corretos; prévia publicada, idêntica ao branch; capturas enviadas.
+  - **Escorregão:** o push do `4b3be30` saiu às 0h01, dentro da janela :54–:01 (faltou conferir a hora antes do push). Só no branch de prévia;
+    nada na `main` nem no n8n.
