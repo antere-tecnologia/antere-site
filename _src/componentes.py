@@ -38,8 +38,10 @@ window.ANTERE_COOKIES = true;  /* ligada em 17/10/2026, com o Consent Mode v2 (a
 /* Prévia (13/12/2026): fora do site oficial (endereços de prévia do Cloudflare), nada de destino real. O build da prévia
    (cloudflare/previa.sh) já tira do HTML os links de proposta e do WhatsApp; aqui fica a camada extra: cliques em proposta, WhatsApp
    ou "#demonstracao" mostram o aviso de demonstração, e nenhum envio sai para os webhooks do n8n. O aviso aparece compacto uma vez
-   por sessão. No site oficial, não faz nada. */
-(function(){if(/^(www\\.)?antere\\.com\\.br$/.test(window.location.hostname))return;
+   por sessão. No site oficial, não faz nada.
+   16/12: "site oficial" inclui legal.antere.com.br, onde as páginas legais também carregam este arquivo (antes, ali o aviso aparecia e o
+   WhatsApp ficava travado). */
+(function(){if(/^((www|legal)\\.)?antere\\.com\\.br$/.test(window.location.hostname))return;
 var TXT='Prévia de demonstração: formulários e WhatsApp desligados. No site oficial (www.antere.com.br) funcionam normalmente.';
 function aviso(){var a=document.getElementById('aviso-demo');if(!a){a=document.createElement('div');a.id='aviso-demo';a.setAttribute('role','status');
  a.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:60;max-width:560px;margin:0 auto;background:#101010;color:#F6F6F3;font:500 14px/1.4 system-ui,sans-serif;padding:10px 40px 10px 14px;border-radius:3px';
