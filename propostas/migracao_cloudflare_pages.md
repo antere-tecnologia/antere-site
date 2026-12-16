@@ -767,3 +767,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   Teste 42 ok. Merge do Rodrigo fora das janelas; depois, conferência das 3 páginas legais em produção.
   - **Caixa opcional do WhatsApp no formulário:** continua por enquanto; sai junto com o AUT-133, no patch do `Formulario_Site_Proposta` de
     dom 27/12, coordenado com a Operação.
+- **Qua 16/12, 0h13 (Brasília): merge do PR #15**, `main` em `be88ccc`, fora das janelas. Deploy com sucesso (antere-site e antere-legal).
+  Conferência às ~6h33 (só leitura): `site-config.js` e as 3 páginas legais em produção iguais byte a byte à `main`. Em `legal.antere.com.br`
+  (privacidade, termos e exclusão de dados): sem a faixa "Prévia de demonstração" e o clique no WhatsApp abre (WhatsApp interceptado, nada
+  enviado). No www (inicial e formulário), também sem a faixa. Capturas `producao_*` enviadas. O erro durou de 13/12 17h29 a 16/12 0h13.
+  Volta: rollback para o deploy da `bf349c4` e revert do PR #15.
