@@ -910,6 +910,33 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.ok(fs.readFileSync(path.join(PUB, 'proposta.html'), 'utf8').includes('<p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>'), 'faixa roxa do formulário, com o C6 Pay como estava');
   });
 
+  // corpo da etapa 1 na main de 15/12 (d51edba), lido com o envio simulado: o consentimento pelos termos não muda nada nele
+  const CAMPOS_E1_1512 = ['caixas', 'cnpj', 'consentimento_lgpd', 'email', 'gclid', 'nome', 'optin_whatsapp', 'optin_whatsapp_texto', 'produtos', 'ref', 'utm_campaign', 'utm_content', 'utm_medium', 'utm_source', 'utm_term', 'website', 'whatsapp'];
+  await t('consentimento pelos termos (Rodrigo, 15/12 23h56): frase acima do "Continuar", sem caixa nova, link para os Termos; envio igual; Termos com a seção de comunicação e a Política com o mesmo aceite', async () => {
+    const FRASE = 'Ao enviar, você aceita receber contato da Antere por e-mail, telefone e WhatsApp. Veja os termos.';
+    const prop = fs.readFileSync(path.join(PUB, 'proposta.html'), 'utf8');
+    const e1 = prop.slice(prop.indexOf('<form id="f1"'), prop.indexOf('</form>', prop.indexOf('<form id="f1"')));
+    assert.ok(e1.indexOf('id="t-contato"') > 0 && e1.indexOf('id="t-contato"') < e1.indexOf('id="b1"'), 'frase antes do botão de enviar da etapa 1');
+    assert.ok(e1.includes('Veja os <a href="https://legal.antere.com.br/termos.html#comunicacao" target="_blank" rel="noopener">termos</a>.</p>'), 'link para os termos');
+    assert.strictEqual((e1.match(/type="checkbox"/g) || []).length, 2 + 4, 'sem caixa nova: só a opcional do WhatsApp, a da LGPD e os 4 produtos');
+    const { ctx, reqs } = await contexto(b, { viewport: { width: 390, height: 844 }, webhooks: etapa1Ok(EMP) }); const p = await ctx.newPage();
+    await p.goto(BASE + '/proposta.html?previa=1');
+    assert.strictEqual((await p.textContent('#t-contato')).replace(/\s+/g, ' ').trim(), FRASE);
+    assert.ok(await p.isVisible('#t-contato'));
+    await preencheE1(p, 'c6pay'); await p.click('#b1'); await p.waitForSelector('#pf-e2:not([hidden])');
+    assert.deepStrictEqual(Object.keys(reqs[0].corpo).sort(), CAMPOS_E1_1512, 'o corpo da etapa 1 é o mesmo de antes');
+    await ctx.close();
+    const ter = fs.readFileSync(path.join(PUB, 'legal', 'termos.html'), 'utf8');
+    assert.ok(ter.includes('<h2 id="comunicacao">5. Comunicação com você</h2>'), 'seção nova nos Termos');
+    assert.ok(/autoriza a Antere a entrar em contato por e-mail, telefone e WhatsApp sobre a proposta que pediu e sobre o serviço/.test(ter));
+    assert.ok(ter.includes('responda <strong>SAIR</strong> no WhatsApp ou escreva para <strong>comercial@antere.com.br</strong>'), 'como parar');
+    assert.deepStrictEqual([...ter.matchAll(/<h2[^>]*>(\d+)\./g)].map(m => Number(m[1])), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 'seções renumeradas');
+    assert.match(ter, /Última atualização: 16 de dezembro de 2026 —/);
+    const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8');
+    assert.ok(pol.includes('conforme a seção 5 dos nossos <a href="./termos.html#comunicacao">Termos de Serviço</a>'), 'Política, seção 4');
+    assert.ok(pol.slice(pol.indexOf('<h2>7.'), pol.indexOf('<h2>8.')).includes('responda <strong>SAIR</strong> no WhatsApp'), 'Política, seção 7');
+  });
+
   await t('layout novo em todas as páginas (13/12 17h34): sempre claras, mesmo tema, cabeçalho e rodapé; um botão principal; calculadora com os estados', async () => {
     const ler = (f) => fs.readFileSync(path.join(PUB, f), 'utf8'), cssDe = (h) => h.match(/<style>([\s\S]*?)<\/style>/)[1];
     const cab = (h) => h.slice(h.indexOf('<header class="top">'), h.indexOf('</header>')).replace(/ aria-current="page"/g, '');
@@ -950,7 +977,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.deepStrictEqual(itens, ['RD Station', 'Google (Google Sheets)', 'Meta (WhatsApp Business Platform)', 'Google (Google Ads)', 'Google (Gemini)', 'Resend', 'Chatwoot', 'Brevo e Emailable', 'Slack', 'Anthropic (Claude)', 'Cloudflare', 'Provedor de hospedagem (Cloudfy)']);
     for (const x of ['Chatwoot</strong> — plataforma de atendimento onde a nossa equipe conversa com você por WhatsApp e e-mail.', 'Brevo e Emailable</strong> — envio de e-mails de campanhas comerciais e verificação de endereços de e-mail.', 'Slack</strong> — avisos internos para a nossa equipe sobre o andamento do seu atendimento.', 'Anthropic (Claude)</strong> — assistentes de inteligência artificial usados pela nossa equipe na operação interna, como a organização de relatórios e o apoio ao atendimento.', 'Cloudflare</strong> — hospedagem do nosso site e das páginas legais.', '<p>Quando você contrata um serviço de parceiros que atendemos, como a PayGo, o C6 Bank ou o PDVet, seus dados são compartilhados com eles para o cadastro, a ativação, a cobrança e a continuidade do serviço contratado.</p>']) assert.ok(s5.includes(x), x);
     // a data é a do dia em que a política foi publicada em legal.antere.com.br, depois da troca do DNS (04/11/2026, Brasília)
-    assert.match(pol, /Última atualização: 9 de dezembro de 2026 —/); assert.ok(!pol.includes('__DATA_PUBLICACAO__'));
+    assert.match(pol, /Última atualização: 16 de dezembro de 2026 —/); // 16/12: comunicação pelos termos (seções 4 e 7) assert.ok(!pol.includes('__DATA_PUBLICACAO__'));
   });
   await t('marca (10/11, Meta): "Antere é uma marca de … — CNPJ …" no rodapé das 8 páginas e das 3 legais; CNPJ válido e igual ao da documentação', async () => {
     const cnpj = MARCA.match(/CNPJ (\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})\.$/)[1], d = cnpj.replace(/\D/g, '').split('').map(Number);
