@@ -321,6 +321,7 @@ footer .legal a{text-decoration:underline}
 .pf .acoes{display:grid;gap:.75rem}
 @media (min-width:600px){.pf .acoes{grid-template-columns:auto auto;justify-content:start}}
 .pf .aviso{color:var(--ink-2);font-size:.95rem}
+.pf .aviso-contato{color:var(--ink-2);font-size:.92rem;margin:0} /* 16/12 (Rodrigo, 15/12 23h56): aceite de contato pelos termos, sem caixa; o envio não muda */
 .pf .status{color:var(--ink);font-weight:600}
 .pf .status:empty{display:none}
 .pf .empresa{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;display:grid;gap:.5rem}
@@ -375,6 +376,7 @@ footer .legal a{text-decoration:underline}
     <div class="campo"><label class="opcao consent"><input type="checkbox" id="f-lgpd" name="consentimento_lgpd" required> <span>Concordo com o uso dos meus dados para elaboração da proposta, conforme a LGPD e a <a href="https://legal.antere.com.br/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label><p class="erro" id="e-consentimento_lgpd"></p></div>
     <label class="hp" aria-hidden="true">Site<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     <p class="status" id="s1" role="status" aria-live="polite"></p>
+    <p class="aviso-contato" id="t-contato">Ao enviar, você aceita receber contato da Antere por e-mail, telefone e WhatsApp. Veja os <a href="https://legal.antere.com.br/termos.html#comunicacao" target="_blank" rel="noopener">termos</a>.</p>
     <div class="acoes"><button class="btn btn-primary" type="submit" id="b1">Continuar</button></div>
   </form>
   <p><a class="btn btn-ghost" data-wa="formulario_etapa1" href="https://wa.me/5511955032670?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Antere" target="_blank" rel="noopener">Falar no WhatsApp</a></p>

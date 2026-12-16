@@ -254,6 +254,7 @@ FORM_BODY = r"""
     <div class="campo"><label class="opcao consent"><input type="checkbox" id="f-lgpd" name="consentimento_lgpd" required> <span>Concordo com o uso dos meus dados para elaboração da proposta, conforme a LGPD e a <a href="https://legal.antere.com.br/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label><p class="erro" id="e-consentimento_lgpd"></p></div>
     <label class="hp" aria-hidden="true">Site<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     <p class="status" id="s1" role="status" aria-live="polite"></p>
+    <p class="aviso-contato" id="t-contato">Ao enviar, você aceita receber contato da Antere por e-mail, telefone e WhatsApp. Veja os <a href="https://legal.antere.com.br/termos.html#comunicacao" target="_blank" rel="noopener">termos</a>.</p>
     <div class="acoes"><button class="btn btn-primary" type="submit" id="b1">Continuar</button></div>
   </form>
   <p><a class="btn btn-ghost" data-wa="formulario_etapa1" href="https://wa.me/__NUM__?text=__MSGQ__" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
