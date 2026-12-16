@@ -772,3 +772,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   (privacidade, termos e exclusão de dados): sem a faixa "Prévia de demonstração" e o clique no WhatsApp abre (WhatsApp interceptado, nada
   enviado). No www (inicial e formulário), também sem a faixa. Capturas `producao_*` enviadas. O erro durou de 13/12 17h29 a 16/12 0h13.
   Volta: rollback para o deploy da `bf349c4` e revert do PR #15.
+- **Qua 16/12, 20h38 (Brasília), TEC-57, conferência "antes" (só leitura):** DNS (resolvedor do Cloudflare): `www` CNAME `antere-site.pages.dev`,
+  `legal` CNAME `antere-legal.pages.dev`, raiz A `15.197.225.128` e `3.33.251.168` (encaminhamento); nada aponta para `antere-site.netlify.app`
+  nem `75.2.60.5`. `https://www.antere.com.br/` 200 (`cloudflare`), igual à `main` `be88ccc`; `legal/privacidade.html` 200 (`cloudflare`);
+  raiz → 301 `https://www.antere.com.br/`; `http://www` → 301 https. **"Pode desligar"** enviado ao Rodrigo às 20h39.
