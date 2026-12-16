@@ -760,3 +760,10 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     faixa "Prévia de demonstração" e o clique no WhatsApp ("Fale com a gente") não abre (conferido às ~0h09 nas 3 páginas). As conferências
     de 13 e 14/12 não abriram as páginas legais no navegador. Correção pronta no commit local `claude/redesenho-inicio` (site oficial inclui
     `legal.antere.com.br`; teste por endereço; 42 ok), **aguardando o "sim" do Rodrigo** para push, prévia e PR.
+- **Qua 16/12, 0h12 (Brasília), "sim" do Rodrigo:** push do `88b0148` em `claude/redesenho-inicio` às 0h12 (hora conferida antes) e PR
+  https://github.com/antere-tecnologia/antere-site/pull/15 (proteção da prévia não age em `legal.antere.com.br`). Prévia publicada; `site-config.js`
+  da prévia igual ao branch. Conferido simulando `legal.antere.com.br` (páginas legais de produção + `site-config.js` da prévia): nas 3 páginas, sem
+  a faixa e com o WhatsApp abrindo (WhatsApp interceptado, nada enviado); hoje em produção, com a faixa e o WhatsApp travado. Capturas enviadas.
+  Teste 42 ok. Merge do Rodrigo fora das janelas; depois, conferência das 3 páginas legais em produção.
+  - **Caixa opcional do WhatsApp no formulário:** continua por enquanto; sai junto com o AUT-133, no patch do `Formulario_Site_Proposta` de
+    dom 27/12, coordenado com a Operação.
