@@ -750,3 +750,13 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - Teste 41 ok; builds de produção simulados (www e legal) corretos; prévia publicada, idêntica ao branch; capturas enviadas.
   - **Escorregão:** o push do `4b3be30` saiu às 0h01, dentro da janela :54–:01 (faltou conferir a hora antes do push). Só no branch de prévia;
     nada na `main` nem no n8n.
+- **Qua 16/12, 0h04 (Brasília): merge do PR #14** (consentimento pelos termos), `main` em `bf349c4`. Deploy com sucesso (antere-site e antere-legal).
+  Conferência às ~0h07 (só leitura): `proposta.html`, `legal/termos.html` e `legal/privacidade.html` iguais byte a byte à `main`, 200, servidor
+  `cloudflare`, sem `x-robots-tag` (o `proposta.html` tem o `noindex` próprio de sempre, no HTML). Frase acima do "Continuar"; o link "termos" abre
+  `legal.antere.com.br/termos.html#comunicacao` já na seção 5; Termos e Política com o texto novo; fundo claro com o aparelho em modo escuro;
+  nada enviado. Capturas `producao_*` enviadas. Volta: rollback para o deploy da `d51edba` e revert do PR #14.
+  - **Erro encontrado (da sessão do Site, desde 13/12 17h29):** as 3 páginas legais carregam `https://www.antere.com.br/site-config.js`, e a
+    proteção da prévia (13/12) só tratava `www.antere.com.br` e `antere.com.br` como site oficial. Em `legal.antere.com.br`, em produção, aparece a
+    faixa "Prévia de demonstração" e o clique no WhatsApp ("Fale com a gente") não abre (conferido às ~0h09 nas 3 páginas). As conferências
+    de 13 e 14/12 não abriram as páginas legais no navegador. Correção pronta no commit local `claude/redesenho-inicio` (site oficial inclui
+    `legal.antere.com.br`; teste por endereço; 42 ok), **aguardando o "sim" do Rodrigo** para push, prévia e PR.
