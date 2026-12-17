@@ -793,3 +793,15 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   nenhum anúncio aponta para endereço sem `www` (Rodrigo).
 - **Qui 17/12, decisão do Rodrigo:** TEC-57 (desligar o Netlify) **depois do TEC-75** e da conferência pós-troca; dia e hora a combinar. Roteiro
   `propostas/tec57_desligar_netlify.md` atualizado (conferência "antes" refeita minutos antes, já com o DNS na Cloudflare).
+- **Qui 17/12, 19h42 (Brasília), TEC-57, correção do Rodrigo:** o Netlify **foi desligado em 16/12** (hora não registrada); substitui a anotação
+  de 19h41 ("depois do TEC-75"). Conferência "depois" (só leitura):
+  - Netlify (API, leitura): projeto `antere-site` com endereço principal `https://antere-site.netlify.app` (antes, `https://www.antere.com.br`):
+    os domínios saíram. O projeto segue existindo, com o deploy `6af285dcb4cfb040afd35be3` (`f1e7879`), e `antere-site.netlify.app` ainda
+    responde (200, servidor `Netlify`), como previsto no roteiro. `antere-tally-c6-guia` intocado.
+  - DNS: `www` → `antere-site.pages.dev`, `legal` → `antere-legal.pages.dev` (A e AAAA do Cloudflare), raiz → encaminhamento da GoDaddy;
+    nada aponta para o Netlify. `www` e `legal` 200 pelo `cloudflare`, iguais à `main` (`be88ccc`); `http://www` e a raiz → 301 para o `www`.
+  - Formulário (`proposta.html?ref=site_institucional&utm_...`): 200, campos e os 4 produtos, ref e UTM na URL, nada enviado. Páginas legais
+    (privacidade, termos, exclusão de dados): 200, sem a faixa de prévia, WhatsApp abrindo.
+  - Nada dependia do Netlify: nenhum registro de DNS, redirecionamento ou código de produção (site e antere-automacao) aponta para ele.
+  - Pendente (roteiro, seção 5, PR à parte com o "sim" do Rodrigo): tirar `netlify.toml` e o `public/_redirects` do Netlify do repositório e as
+    menções ao Netlify como hospedagem no README.
