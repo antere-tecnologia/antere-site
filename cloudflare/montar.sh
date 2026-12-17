@@ -2,7 +2,7 @@
 # Monta a saída de um projeto do Cloudflare Pages a partir de public/ (plano em propostas/migracao_cloudflare_pages.md).
 #   sh cloudflare/montar.sh www    -> dist-www/   (www.antere.com.br)
 #   sh cloudflare/montar.sh legal  -> dist-legal/ (legal.antere.com.br: as 3 páginas legais na raiz)
-# O public/_redirects é do Netlify (regras por domínio, que o Pages não aceita) e não vai para o Pages.
+# O public/_redirects ficou vazio em 17/12/2026 (as regras do Netlify saíram) e não vai para o Pages: aqui ele é trocado pelas regras abaixo.
 # O Pages redireciona /x.html para /x (308); as regras 200 abaixo servem cada página no endereço com .html, sem redirecionar.
 set -eu
 alvo="${1:-}"

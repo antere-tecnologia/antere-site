@@ -1,5 +1,3 @@
-# Mantém as URLs antigas das páginas legais (usadas no app da Meta) no novo host.
-# Requer legal.antere.com.br adicionado como domínio do projeto no Netlify.
-https://legal.antere.com.br/    /legal/privacidade.html  200!
-https://legal.antere.com.br/*   /legal/:splat            200!
-http://legal.antere.com.br/*    https://legal.antere.com.br/:splat  301!
+# Vazio de propósito (17/12/2026): as regras do Netlify saíram com o desligamento do Netlify (16/12/2026).
+# O arquivo fica porque o comando de build do Cloudflare Pages (antere-site) apaga dist-www/_redirects sem -f e escreve o seu próprio
+# (/<página>.html -> /<página>); sem este arquivo, o build pararia. Não pôr regras aqui: o build do Cloudflare as descarta.
