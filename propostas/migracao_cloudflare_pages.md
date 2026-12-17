@@ -776,3 +776,12 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   `legal` CNAME `antere-legal.pages.dev`, raiz A `15.197.225.128` e `3.33.251.168` (encaminhamento); nada aponta para `antere-site.netlify.app`
   nem `75.2.60.5`. `https://www.antere.com.br/` 200 (`cloudflare`), igual à `main` `be88ccc`; `legal/privacidade.html` 200 (`cloudflare`);
   raiz → 301 `https://www.antere.com.br/`; `http://www` → 301 https. **"Pode desligar"** enviado ao Rodrigo às 20h39.
+- **Qui 17/12, 19h37 (Brasília), SIT-06 (teste do Rodrigo das 19h16):** não reproduzido no `www`. Às 19h37, `https://www.antere.com.br/<página>` sem
+  `.html` responde 200 com a página certa nas 7 páginas (curl e navegador); com `.html` também; `/calculadora/` → 308 para `/calculadora`;
+  só `/Calculadora` (maiúscula) dá 404. `main` em `be88ccc`, sem mudança desde 16/12 0h13. Nada a corrigir no `_redirects` nem no gerador sem saber
+  como a falha apareceu (pedido ao Rodrigo: navegador/aparelho, endereço exato e o que a tela mostrou). Sem `www` (`antere.com.br/calculadora.html`,
+  `antere.com.br/como-funciona`): 404, como esperado até o TEC-75.
+  - Lista do que conferir depois da troca de DNS do TEC-75 (sáb 19/12 10h): `propostas/tec75_conferencia_pos_troca.md`.
+  - Links sem `www` ou sem `.html` (item 5): no repositório do site, nenhum. No antere-automacao (`main`), nenhum link que o cliente veja; só as
+    origens autorizadas (CORS) `https://antere.com.br` dos webhooks `Site_Contato_Webhook` e `Formulario_Site_Proposta` (corretas), domínio de
+    e-mail e testes. O n8n ao vivo não foi lido (leitura em massa só depois das 22h20).
