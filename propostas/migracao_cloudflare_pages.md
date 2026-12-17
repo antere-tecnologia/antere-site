@@ -805,3 +805,9 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - Nada dependia do Netlify: nenhum registro de DNS, redirecionamento ou código de produção (site e antere-automacao) aponta para ele.
   - Pendente (roteiro, seção 5, PR à parte com o "sim" do Rodrigo): tirar `netlify.toml` e o `public/_redirects` do Netlify do repositório e as
     menções ao Netlify como hospedagem no README.
+- **Qui 17/12 (Brasília):** a falha de `www.antere.com.br/calculadora` das 19h16 foi um teste do Chicão que não se confirmou (Rodrigo); nada a
+  investigar. **PR de limpeza do Netlify** ("sim" do Rodrigo): https://github.com/antere-tecnologia/antere-site/pull/16 (`f6aa253`, push às 20h02;
+  o commit é de 19h59, o push esperou a janela :54–:01). Sai o `netlify.toml`; o `public/_redirects` fica só com comentários (o comando do painel
+  apaga `dist-www/_redirects` com `rm` sem `-f`; sem o arquivo, o build pararia); README e `montar.sh` com o Netlify como histórico. `dist-www`
+  gerado com o comando do painel idêntico ao da `main`; `montar.sh www` e `legal` ok; 42 testes ok; prévia publicada (200). `mergeable` clean.
+  Merge do Rodrigo, fora das janelas.
