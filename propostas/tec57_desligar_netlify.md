@@ -1,5 +1,9 @@
 # TEC-57: desligar o Netlify, qua 16/12/2026, 20h47 (Brasília)
 
+**Atualização (17/12, Rodrigo):** o desligamento não aconteceu em 16/12 e fica para **depois da troca de DNS do TEC-75** (sáb 19/12 10h) e da
+conferência pós-troca (`propostas/tec75_conferencia_pos_troca.md`). Dia e hora a combinar, sem gravação de risco da Operação e fora das janelas
+fechadas. A conferência "antes" (seção 1) é refeita minutos antes, porque depois do TEC-75 o DNS fica na Cloudflare.
+
 Para o Rodrigo executar no painel do Netlify. A sessão do Site confere antes e depois (só leitura). Substitui o rascunho
 "Roteiro de seg 21/12, 21h02" de `migracao_cloudflare_pages.md`, que fica como histórico.
 

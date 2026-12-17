@@ -791,3 +791,5 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   código de produção do antere-automacao (workflows, src, dist, code, lib) nem em `public/`/`_src/` do site. Recomendação da sessão: desligar
   **depois** da troca de DNS do TEC-75 (sáb 19/12 10h) e da conferência pós-troca, num dia e hora sem gravação de risco da Operação. Google Ads:
   nenhum anúncio aponta para endereço sem `www` (Rodrigo).
+- **Qui 17/12, decisão do Rodrigo:** TEC-57 (desligar o Netlify) **depois do TEC-75** e da conferência pós-troca; dia e hora a combinar. Roteiro
+  `propostas/tec57_desligar_netlify.md` atualizado (conferência "antes" refeita minutos antes, já com o DNS na Cloudflare).
