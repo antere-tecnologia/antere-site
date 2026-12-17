@@ -785,3 +785,9 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - Links sem `www` ou sem `.html` (item 5): no repositório do site, nenhum. No antere-automacao (`main`), nenhum link que o cliente veja; só as
     origens autorizadas (CORS) `https://antere.com.br` dos webhooks `Site_Contato_Webhook` e `Formulario_Site_Proposta` (corretas), domínio de
     e-mail e testes. O n8n ao vivo não foi lido (leitura em massa só depois das 22h20).
+- **Qui 17/12, 19h40 (Brasília), TEC-57 remarcado:** o Netlify não foi desligado em 16/12. Pré-condições conferidas de novo às 19h40 (só leitura):
+  `www` CNAME `antere-site.pages.dev` (A e AAAA do Cloudflare), `legal` CNAME `antere-legal.pages.dev`, raiz A `15.197.225.128`/`3.33.251.168`
+  (encaminhamento); nada aponta para `antere-site.netlify.app` nem `75.2.60.5`; `www` 200 pelo `cloudflare`; nenhuma referência a `netlify` no
+  código de produção do antere-automacao (workflows, src, dist, code, lib) nem em `public/`/`_src/` do site. Recomendação da sessão: desligar
+  **depois** da troca de DNS do TEC-75 (sáb 19/12 10h) e da conferência pós-troca, num dia e hora sem gravação de risco da Operação. Google Ads:
+  nenhum anúncio aponta para endereço sem `www` (Rodrigo).
