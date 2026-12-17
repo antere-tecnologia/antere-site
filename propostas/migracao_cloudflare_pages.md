@@ -811,3 +811,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   apaga `dist-www/_redirects` com `rm` sem `-f`; sem o arquivo, o build pararia); README e `montar.sh` com o Netlify como histórico. `dist-www`
   gerado com o comando do painel idêntico ao da `main`; `montar.sh www` e `legal` ok; 42 testes ok; prévia publicada (200). `mergeable` clean.
   Merge do Rodrigo, fora das janelas.
+- **Qui 17/12, 20h06 (Brasília): merge do PR #16** (limpeza do Netlify), `main` em `9bac9f3`, fora das janelas. Deploys com sucesso (antere-site e
+  antere-legal). Conferência às ~20h07 (só leitura): no `www`, as 11 páginas (7 + formulário + 3 de busca) com e sem `.html`, 200 e iguais à `main`
+  (só `/404.html` → 308 para `/404`, como antes: o build não muda); endereço inexistente → 404; `sitemap.xml`, `robots.txt`, `site-config.js` 200;
+  `_redirects` e `_headers` não ficam públicos. Em `legal.antere.com.br`: as 3 páginas com e sem `.html` 200 (`cloudflare`), iguais à `main`; `/` abre a
+  privacidade; sem faixa de prévia; WhatsApp abrindo. Formulário com ref e UTM, campos e os 4 produtos, nada enviado. Volta: revert do PR #16.
