@@ -816,3 +816,15 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   (só `/404.html` → 308 para `/404`, como antes: o build não muda); endereço inexistente → 404; `sitemap.xml`, `robots.txt`, `site-config.js` 200;
   `_redirects` e `_headers` não ficam públicos. Em `legal.antere.com.br`: as 3 páginas com e sem `.html` 200 (`cloudflare`), iguais à `main`; `/` abre a
   privacidade; sem faixa de prévia; WhatsApp abrindo. Formulário com ref e UTM, campos e os 4 produtos, nada enviado. Volta: revert do PR #16.
+- **Dom 20/12, ~11h20–11h27 (Brasília), conferência do TEC-75 pedida pelo Rodrigo (só leitura, lista `tec75_conferencia_pos_troca.md`):**
+  - **A troca de DNS não aparece.** NS no registro.br e nos resolvedores: `ns25/ns26.domaincontrol.com` (GoDaddy); "last changed" do domínio no
+    registro.br: 13/08/2026; SOA com o mesmo serial de 08/12 (`2026120800`); raiz `@` A `15.197.225.128`/`3.33.251.168` (encaminhamento da GoDaddy).
+  - Raiz: `https://antere.com.br/` e `http://antere.com.br/` → 301 `https://www.antere.com.br/` (como desde 06/12). **Com caminho, 404 (página em
+    branco):** `/proposta.html` (com e sem ref/UTM), `/calculadora`, `/calculadora.html`, `/como-funciona`, também em `http://`.
+  - `www`: as 7 páginas, formulário com ref e UTM (campos, 4 produtos, nada enviado), WhatsApp com a mensagem padrão, sem aviso de prévia, fundo
+    claro com o aparelho em modo escuro. `legal.antere.com.br`: 3 páginas 200, sem faixa de prévia, WhatsApp abrindo.
+  - Certificados (transparência de certificados; o proxy da sessão intercepta o TLS): `www` Google Trust Services até 08/03/2027; `legal` Google
+    Trust Services até 06/03/2027; raiz GoDaddy até 27/02/2027. (Os Let's Encrypt eram do Netlify; não servem mais nada.)
+  - E-mail e demais registros iguais ao inventário de 08/12: MX (`smtp`/`mailstore1.secureserver.net`), SPF, Meta, DMARC (`p=quarantine`), DKIM
+    GoDaddy (`secureserver1/2`), Resend (`resend._domainkey`, `send` MX e SPF, `links`), Brevo (`contato`, `brevo1/2`), `email`, SRV autodiscover.
+  - Regra do CLAUDE.md sobre o 404 sem `www`: **continua valendo** até a troca acontecer; texto novo proposto ao Rodrigo para depois.
