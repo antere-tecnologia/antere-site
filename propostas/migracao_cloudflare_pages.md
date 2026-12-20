@@ -828,3 +828,6 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - E-mail e demais registros iguais ao inventário de 08/12: MX (`smtp`/`mailstore1.secureserver.net`), SPF, Meta, DMARC (`p=quarantine`), DKIM
     GoDaddy (`secureserver1/2`), Resend (`resend._domainkey`, `send` MX e SPF, `links`), Brevo (`contato`, `brevo1/2`), `email`, SRV autodiscover.
   - Regra do CLAUDE.md sobre o 404 sem `www`: **continua valendo** até a troca acontecer; texto novo proposto ao Rodrigo para depois.
+- **Dom 20/12, Rodrigo:** a troca de DNS do TEC-75 **ainda está pendente**. Até ela acontecer, vale a regra do CLAUDE.md (o endereço sem `www` dá
+  404 com caminho; links sempre com `www`). Depois da troca, a sessão roda de novo `propostas/tec75_conferencia_pos_troca.md` e propõe o texto
+  novo da regra (já redigido na conversa de 20/12).
