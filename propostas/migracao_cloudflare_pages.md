@@ -831,3 +831,9 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
 - **Dom 20/12, Rodrigo:** a troca de DNS do TEC-75 **ainda está pendente**. Até ela acontecer, vale a regra do CLAUDE.md (o endereço sem `www` dá
   404 com caminho; links sempre com `www`). Depois da troca, a sessão roda de novo `propostas/tec75_conferencia_pos_troca.md` e propõe o texto
   novo da regra (já redigido na conversa de 20/12).
+- **Dom 20/12, ~11h50 (Brasília), TEC-75 preparado (só repositório, sem gravar na `main`):** releitura pública às 11h48 igual ao inventário de 08/12
+  (23 registros + SOA; sem DS no `.br`, DNSSEC desligado). Arquivo de zona para importar na Cloudflare: `propostas/tec75_zona_cloudflare.txt` (BIND,
+  16 registros, validado com um leitor de zona; os 3 com código ou chave, que são a verificação da Meta, o código da Brevo e o DKIM do Resend, vão
+  comentados, sem valor, para criar à mão copiando da GoDaddy). Passo a passo e checklist: `propostas/tec75_passo_a_passo_cloudflare.md` (zona e
+  importação → conferência registro a registro, 19 na Cloudflare → regra de redirecionamento da raiz com caminho e query → troca dos servidores de
+  nomes no registro.br → aviso da hora para a conferência).
