@@ -837,3 +837,6 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   comentados, sem valor, para criar à mão copiando da GoDaddy). Passo a passo e checklist: `propostas/tec75_passo_a_passo_cloudflare.md` (zona e
   importação → conferência registro a registro, 19 na Cloudflare → regra de redirecionamento da raiz com caminho e query → troca dos servidores de
   nomes no registro.br → aviso da hora para a conferência).
+- **Seg 21/12, 20h40 (Brasília), após o aviso "NS trocados às 14h10" (só leitura):** a troca **não aparece**. RDAP do registro.br: servidores de
+  nomes `ns25/ns26.domaincontrol.com`, "last changed" 13/08/2026, status `active`; resolvedores do Cloudflare e do Google: os mesmos NS (TTL 3600).
+  Nada caiu: `www` e `legal` 200, raiz `/` → 301 para o `www`, MX iguais. Raiz com caminho segue em 404. A lista pós-troca não foi rodada (nada mudou).
