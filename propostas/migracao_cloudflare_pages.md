@@ -858,3 +858,18 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   `https://www.antere.com.br/`; `/como-funciona` → 301 `…/como-funciona`; `/calculadora.html` → 301 `…/calculadora.html`;
   `/proposta.html?ref=site_institucional&utm_…` → 301 `https://www.antere.com.br/proposta.html?ref=…&utm_…` (servidor `cloudflare`), final 200.
   Caminho e query preservados. Lista completa no lembrete de 8h10.
+- **Qua 23/12, 8h11–8h14 (Brasília), conferência completa pós-troca (`tec75_conferencia_pos_troca.md`, só leitura): tudo passou.**
+  - NS: `kimora/remy.ns.cloudflare.com` no Cloudflare e no Google (DoH) e no RDAP do registro.br (alterado 0h16). Raiz A/AAAA da Cloudflare (proxy).
+  - Páginas: as 7 + as 3 de busca + `sitemap.xml` e `robots.txt`. Com `www`: 200 (`/index.html` e `/404.html` → 308). Sem `www`: 301 para o `www`
+    com o mesmo caminho, final 200. `http://` (com e sem `www`) → 301 para `https://www…` com caminho. Endereço inexistente: 404 "Página não
+    encontrada" (sem `www`: 301 e depois 404). Servidor `cloudflare`. HTML de todas igual à `main` (9bac9f3).
+  - Proposta: `/proposta.html?ref=…&utm_…` e `/proposta?…` sem `www` → 301 com a query inteira, final 200; link da bio do Instagram idem.
+    "Receber proposta" da inicial (visita sem `www`, com UTM) leva `ref=site_institucional` e as 3 UTM.
+  - WhatsApp: `wa.me` com "Olá! Vim pelo site da Antere" nas 7 páginas; no formulário, com "Origem: teste / conferencia / tec75".
+  - Legal: 3 páginas com e sem `.html` + `/`: 200, iguais à `main`, sem faixa de prévia, botão do WhatsApp presente; `termos.html#comunicacao` abre na seção 5.
+  - Certificados (certspotter): emitidos pela Cloudflare em 23/12 para `antere.com.br` e `*.antere.com.br` (Let's Encrypt e SSL.com), até 23/03/2027.
+  - DNS de e-mail igual ao inventário: MX GoDaddy (0 smtp / 10 mailstore1), SPF raiz, DMARC, DKIM GoDaddy (secureserver1/2), Meta, `email`, SRV
+    autodiscover; Resend: `send` MX e TXT, `dc-fd741b8612._spfm.send`, `resend._domainkey` (218 caracteres), `links`; Brevo: `contato` e
+    `brevo1/2._domainkey.contato`.
+  - Tema claro no modo escuro (fundo branco), capturas `producao_` de celular e computador.
+  - Pendente: teste de recebimento de e-mail (envio do Rodrigo).
