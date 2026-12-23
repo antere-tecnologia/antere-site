@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/site-config.js"></script>
+<!-- Google Ads (09/10/2026): tag global gtag.js, ID AW-18479570694. Consent Mode v2 quando o aviso de cookies está ligado -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+window.antereConsentimento=function(sim){var v=sim?'granted':'denied';gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v});gtag('set','ads_data_redaction',!sim)};
+(function(){if(window.ANTERE_COOKIES!==true)return;var c=null;try{c=JSON.parse(window.localStorage.getItem('antere_cookies')||'null')}catch(e){c=null}
+var sim=!!(c&&c.escolha==='aceito'),v=sim?'granted':'denied';
+gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:v});gtag('set','ads_data_redaction',!sim)})();
+gtag('js',new Date());gtag('config','AW-18479570694');
+(function(){var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id=AW-18479570694';document.head.appendChild(t)})();</script>
+<title>Maquininha integrada ao sistema de vendas · Antere</title>
+<meta name="description" content="Maquininha integrada ao PDV pelo TEF: o valor chega ao terminal sem redigitar. C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%.">
+<link rel="canonical" href="https://www.antere.com.br/maquininha-integrada.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Antere"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Maquininha integrada ao sistema de vendas · Antere"><meta property="og:description" content="Maquininha integrada ao PDV pelo TEF: o valor chega ao terminal sem redigitar. C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%."><meta property="og:url" content="https://www.antere.com.br/maquininha-integrada.html">
+<meta property="og:image" content="https://www.antere.com.br/assets/og-image.png"><meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#FFFFFF"><meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Página inicial, linguagem visual "Operação" (SIT-05, Rodrigo, 13/12 16h40): extrato e cupom fiscal.
+   Papel claro, tinta quase preta, divisórias finas e pontilhadas; mono só em valores e rótulos técnicos; roxo só nas ações e na
+   numeração; verde só para sucesso. Sem degradê, sombra, card genérico, ícone decorativo ou painel inventado. Todas as cores aqui.
+   13/12 17h20: o site fica sempre claro, com fundo branco, mesmo com o aparelho no modo escuro (sem tema escuro). */
+:root{
+  --papel:#FFFFFF; --cupom:#F6F6F3; --tinta:#101010; /* 13/12 17h10: fundo branco; cupom e simulação no antigo papel */ --tinta-2:#5A5A55; --fio:#CFCEC7;
+  --roxo:#6D28D9; --roxo-ink:#5B21B6; --sobre-roxo:#FFFFFF; --sucesso:#15803D; --selo:#F1ECFB;
+  --sans:'Inter Tight',ui-sans-serif,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --gutter:clamp(16px,4vw,40px); --topo:64px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--topo) + 12px)}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--sans);margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:850;letter-spacing:-0.035em;line-height:1.02}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:800;letter-spacing:-0.025em;line-height:1.1;margin-bottom:1.3rem}
+h3{font-size:1.1rem;font-weight:700;letter-spacing:-0.01em}
+p{margin:0}
+a{color:var(--roxo)}
+[id]{scroll-margin-top:calc(var(--topo) + 12px)}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--mono);font-feature-settings:"tnum"}
+.lede{font-size:1.1rem;color:var(--tinta-2);max-width:60ch}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--roxo);outline-offset:3px}
+
+/* ações: um botão principal roxo retangular; WhatsApp como texto sublinhado na cor do texto */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;font-family:var(--sans);font-weight:700;font-size:1rem;min-height:48px;padding:.75rem 1.35rem;border-radius:3px;text-decoration:none;border:0;cursor:pointer}
+.btn-primary{background:var(--roxo);color:var(--sobre-roxo)}
+.btn-primary:hover{background:var(--roxo-ink)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;margin-top:1.8rem}
+.link-wa{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--tinta);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.link-wa svg{display:none}
+
+/* barra do topo */
+.top{position:sticky;top:0;z-index:20;background:var(--papel);border-bottom:1px solid var(--fio)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--topo)}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{display:block;height:30px;width:auto}
+.menu{display:flex;gap:1.4rem;align-items:center}
+.menu a{color:var(--tinta-2);text-decoration:none;font-weight:500;font-size:.96rem;padding:.3rem 0}
+.menu a[aria-current="page"]{color:var(--tinta)}
+.menu a:hover{color:var(--tinta)}
+.menu .menu-cta{display:none}
+.nav-cta{color:var(--roxo);font-weight:700;text-decoration:none;white-space:nowrap}
+.nav-cta:hover{text-decoration:underline;text-underline-offset:4px}
+.menu-toggle{display:none;background:none;border:1px solid var(--fio);border-radius:3px;padding:.45rem .8rem;color:var(--tinta);font:600 .95rem var(--sans);min-height:40px}
+@media (max-width:900px){
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--papel);border-bottom:1px solid var(--fio);flex-direction:column;align-items:stretch;padding:.4rem var(--gutter) 1rem;gap:0}
+  .menu.open{display:flex}
+  .menu a{padding:.8rem 0;border-bottom:1px dotted var(--fio)}
+  .menu .menu-cta{display:flex;margin-top:.9rem;border-bottom:0;color:var(--sobre-roxo)}
+  .menu-toggle{display:inline-block}
+  .nav-cta{display:none}
+}
+
+/* seções separadas por filete sólido; listas por pontilhado */
+section{padding-block:clamp(2.4rem,6vw,4rem);border-top:1px solid var(--fio)}
+section.hero{border-top:0}
+.cab{display:grid;gap:.5rem;margin-bottom:1.6rem;max-width:760px}
+.cab h2{margin-bottom:0}
+.rotulo{font-family:var(--mono);font-size:.76rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
+
+/* 1. topo com o cupom */
+.hero{padding-block:clamp(1.6rem,5vw,3.6rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.6rem,5vw,3.6rem);align-items:center}
+.hero .lede{margin-top:1rem}
+.hero .publico{margin-top:.8rem;color:var(--tinta-2);font-size:.97rem}
+.cupom{background:var(--cupom);border:1px solid var(--fio);border-radius:2px;padding:1.1rem 1.15rem 1rem;font-family:var(--mono);font-size:.84rem;line-height:1.5;color:var(--tinta);max-width:380px;justify-self:end;width:100%}
+.cupom .l{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-bottom:1px dashed var(--fio)}
+.cupom .l:last-of-type{border-bottom:0}
+.cupom .l span:last-child{text-align:right;font-weight:600}
+.cupom .cab-cupom{display:flex;justify-content:space-between;padding-bottom:.55rem;border-bottom:1px dashed var(--fio);color:var(--tinta-2)}
+.cupom .ok{color:var(--sucesso);font-weight:700;letter-spacing:.04em}
+.cupom .nota{margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--fio);color:var(--tinta-2);font-size:.78rem}
+.cupom .barras{display:block;width:100%;height:34px;margin-top:.8rem;color:var(--tinta)}
+.legenda{display:block;margin-top:.5rem;font-family:var(--sans);font-size:.78rem;color:var(--tinta-2);max-width:380px;justify-self:end;width:100%}
+.hero-cupom{display:grid;justify-items:end}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.cupom,.legenda{justify-self:start}.hero-cupom{justify-items:start}}
+
+/* fluxo PDV → maquininha → recebível, em linha de extrato */
+.fluxo{list-style:none;margin:0 0 1.8rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--tinta)}
+.fluxo li{padding:.8rem 1rem .4rem 0;display:grid;gap:.15rem}
+.fluxo li+li{padding-left:1rem;border-left:1px dotted var(--fio)}
+.fluxo .rotulo{color:var(--roxo)}
+.fluxo b{font-weight:700}
+.fluxo small{color:var(--tinta-2);font-size:.92rem}
+@media (max-width:700px){.fluxo{grid-template-columns:1fr}.fluxo li+li{padding-left:0;border-left:0;border-top:1px dotted var(--fio)}}
+
+/* 2. pares numerados e faixa de números */
+.pares{margin:0;padding:0;list-style:none}
+.pares li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1.3fr);gap:.3rem 1.4rem;padding:1rem 0;border-bottom:1px dotted var(--fio)}
+.pares li:first-child{border-top:1px dotted var(--fio)}
+.pares .n{font-family:var(--mono);color:var(--roxo);font-weight:600}
+.pares b{font-weight:700}
+.pares span:last-child{color:var(--tinta-2)}
+@media (max-width:700px){.pares li{grid-template-columns:2.6rem minmax(0,1fr)}.pares span:last-child{grid-column:2}}
+.numeros{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--tinta)}
+.numeros li{padding:.9rem 1rem 0 0;color:var(--tinta-2);font-size:.95rem}
+.numeros li+li{padding-left:1rem;border-left:1px dotted var(--fio)}
+.numeros b{display:block;font-family:var(--mono);font-weight:600;font-size:1.45rem;color:var(--tinta);letter-spacing:-0.01em}
+@media (max-width:760px){.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}.numeros li:nth-child(3){padding-left:0;border-left:0}.numeros li{padding-bottom:.8rem}}
+
+/* 3. etapas em colunas com filete no topo */
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
+.passo{border-top:2px solid var(--tinta);padding-top:.9rem;display:grid;gap:.45rem;align-content:start}
+.passo .rotulo{color:var(--roxo)}
+.passo .prazo{font-family:var(--mono);font-size:.84rem;color:var(--tinta)}
+.passo p{color:var(--tinta-2)}
+.nota-homolog{margin-top:1.4rem;color:var(--tinta-2)}
+@media (max-width:860px){.passos{grid-template-columns:1fr}}
+
+/* 4. mini simulação: formulário com borda fina e resultado em extrato */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem;align-items:start}
+.sim form{display:grid;gap:.95rem}
+.sim label{display:grid;gap:.35rem;font-weight:600}
+.sim input{font:inherit;font-family:var(--mono);font-weight:500;min-height:48px;padding:.6rem .75rem;border:1px solid var(--fio);border-radius:2px;background:var(--cupom);color:var(--tinta)}
+.sim input:focus{border-color:var(--roxo);outline:none}
+.extrato{background:var(--cupom);border:1px solid var(--fio);border-radius:2px;padding:1rem 1.1rem;font-family:var(--mono);font-size:.86rem}
+.extrato .l{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dashed var(--fio)}
+.extrato .l span:last-child{text-align:right}
+.extrato .res{display:grid;gap:.3rem;padding:.8rem 0 .3rem;font-family:var(--sans)}
+.extrato .res .valor{display:block;font-family:var(--mono);font-size:1.7rem;font-weight:600}
+.extrato .res .msg{font-weight:600}
+.extrato .res .vazio{color:var(--tinta-2);font-weight:500}
+.extrato small{display:block;margin-top:.5rem;font-family:var(--sans);color:var(--tinta-2);font-size:.86rem}
+.extrato .mais{display:inline-block;margin-top:.8rem;font-family:var(--sans);font-weight:700}
+@media (max-width:760px){.sim{grid-template-columns:1fr}}
+
+/* 5. segmentos e catálogo em linhas pontilhadas */
+.segmentos,.catalogo{list-style:none;margin:0 0 2rem;padding:0}
+.segmentos>li,.catalogo>li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1.3fr);gap:.3rem 1.4rem;padding:.95rem 0;border-bottom:1px dotted var(--fio);align-items:baseline}
+.segmentos>li:first-child,.catalogo>li:first-child{border-top:1px dotted var(--fio)}
+.segmentos .n,.catalogo .n{font-family:var(--mono);color:var(--roxo);font-weight:600}
+.segmentos span:last-child,.catalogo .txt{color:var(--tinta-2)}
+.catalogo .txt a{font-weight:600;white-space:nowrap}
+@media (max-width:700px){.segmentos>li,.catalogo>li{grid-template-columns:2.6rem minmax(0,1fr)}.segmentos span:last-child,.catalogo .txt{grid-column:2}}
+h3.sub{font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2);margin:2.2rem 0 .8rem}
+.soft-texto{max-width:760px}
+.soft-texto .selo{display:inline-block;background:var(--selo);color:var(--roxo);font-weight:700;font-size:.78rem;border-radius:2px;padding:.2rem .55rem;margin-bottom:.5rem}
+.soft-texto .tag{color:var(--tinta-2);font-size:.92rem}
+.soft-texto h3{font-size:1.35rem;margin:.2rem 0 .5rem}
+.soft-texto p{color:var(--tinta-2)}
+.soft-texto ul{margin:.8rem 0 1rem;padding-left:1.1rem;display:grid;gap:.3rem;color:var(--tinta-2)}
+
+/* 6. FAQ com divisórias pontilhadas */
+.faq{max-width:860px;border-top:1px dotted var(--fio)}
+.faq details{border-bottom:1px dotted var(--fio)}
+.faq summary{cursor:pointer;font-weight:700;padding:1rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--roxo);font-weight:600}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--tinta-2);padding-bottom:1rem}
+
+/* contato */
+.final{display:grid;gap:.8rem}
+.final p{color:var(--tinta-2);max-width:60ch}
+
+/* rodapé */
+footer{border-top:1px solid var(--fio);padding-block:2.2rem;color:var(--tinta-2);font-size:.92rem}
+footer .wrap{display:grid;gap:1.1rem}
+footer .slogan img{display:block;height:auto;width:min(100%,320px)}
+footer .cols,footer .contato{display:flex;flex-wrap:wrap;gap:.8rem 2rem}
+footer a{color:var(--tinta-2);text-decoration:none}
+footer a:hover{color:var(--tinta);text-decoration:underline}
+footer .legal a{text-decoration:underline}
+
+/* faixa de cookies mais baixa no celular, com o Recusar visível */
+@media (max-width:520px){body .cookie-faixa{padding:.55rem 12px calc(.55rem + env(safe-area-inset-bottom,0px));font-size:.82rem;line-height:1.35}
+ body .cookie-faixa .cf-in{gap:.45rem .8rem}body .cookie-faixa button{min-height:40px;padding:.45rem .9rem;font-size:.88rem}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* páginas internas (13/12 17h34): mesma estrutura, grade e componentes da inicial */
+.hero-int .wrap{grid-template-columns:minmax(0,1fr)}
+.hero-int h1{font-size:clamp(2rem,5vw,3rem);max-width:22ch}
+.hero-int .lede{max-width:64ch}
+.indice{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin-top:1.6rem;padding-top:1rem;border-top:1px dotted var(--fio)}
+.indice a{color:var(--tinta);font-weight:600;text-decoration:none}
+.indice a .mono{color:var(--roxo);margin-right:.25rem}
+.indice a:hover{text-decoration:underline;text-underline-offset:4px}
+.etapas{list-style:none;margin:0;padding:0}
+.etapas li{display:grid;grid-template-columns:7rem minmax(0,.8fr) minmax(0,1.4fr);gap:.3rem 1.4rem;padding:1rem 0;border-bottom:1px dotted var(--fio);align-items:baseline}
+.etapas li:first-child{border-top:1px solid var(--tinta)}
+.etapas .rotulo{color:var(--roxo)}
+.etapas h3{font-size:1.05rem}
+.etapas p{color:var(--tinta-2)}
+@media (max-width:760px){.etapas li{grid-template-columns:1fr}}
+.texto{display:grid;gap:1rem;max-width:68ch;color:var(--tinta-2);font-size:1.05rem}
+.produtos>li{align-items:start}
+.produtos>li>div:first-of-type{display:grid;gap:.2rem}
+.produtos small{color:var(--tinta-2);font-size:.88rem}
+.produtos .selo{justify-self:start;display:inline-block;background:var(--selo);color:var(--roxo);font-weight:700;font-size:.74rem;border-radius:2px;padding:.15rem .5rem}
+.produtos .txt p{margin-bottom:.5rem}
+.produtos .txt ul{margin:0 0 .6rem;padding-left:1.05rem;display:grid;gap:.25rem;list-style:disc}
+.produtos .txt a{font-weight:700}
+/* contato */
+.contato-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2.4rem;align-items:start}
+.form{display:grid;gap:.95rem}
+.form label{display:grid;gap:.35rem;font-weight:600}
+.form input,.form textarea{font:inherit;font-weight:400;min-height:48px;padding:.6rem .75rem;border:1px solid var(--fio);border-radius:2px;background:var(--cupom);color:var(--tinta)}
+.form textarea{min-height:140px;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--roxo);outline:none}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lgpd-note{font-size:.88rem;color:var(--tinta-2)}
+#c-status{color:var(--tinta-2);min-height:1.2em}
+.canais li{grid-template-columns:3.2rem minmax(0,1fr)}
+.canais span:last-child{grid-column:2}
+@media (max-width:860px){.contato-grid{grid-template-columns:1fr}}
+/* calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2rem;align-items:start}
+.modo{border:0;margin:0 0 1rem;padding:0}
+.modo legend{margin-bottom:.5rem}
+.toggle-group{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--fio);border-radius:2px}
+.toggle-opt{font:600 .95rem var(--sans);background:var(--papel);color:var(--tinta-2);border:0;padding:.7rem .8rem;min-height:56px;cursor:pointer;display:grid;gap:.1rem;text-align:left}
+.toggle-opt+.toggle-opt{border-left:1px solid var(--fio)}
+.toggle-opt .desc{font-weight:400;font-size:.82rem}
+.toggle-opt{border-bottom:2px solid transparent}
+.toggle-opt.active{background:var(--cupom);color:var(--tinta);border-bottom-color:var(--roxo)}
+.linhas-calc{list-style:none;margin:0 0 1rem;padding:0}
+.linhas-calc li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:.6rem 1rem;padding:.9rem 0;border-bottom:1px dotted var(--fio);align-items:start}
+.linhas-calc li:first-child{border-top:1px dotted var(--fio)}
+.linhas-calc .n{font-family:var(--mono);color:var(--roxo);font-weight:600;align-self:center}
+.linhas-calc b{align-self:center}
+.linhas-calc label{display:grid;gap:.3rem;font-size:.88rem;font-weight:600;color:var(--tinta-2);grid-template-rows:auto auto auto;align-items:end} /* QA 13/12: rótulo de até 2 linhas embaixo, campo alinhado na linha, mensagem de erro abaixo sem empurrar o vizinho */
+.linhas-calc input{font:inherit;font-family:var(--mono);min-height:46px;padding:.55rem .7rem;border:1px solid var(--fio);border-radius:2px;background:var(--cupom);color:var(--tinta)}
+.linhas-calc input:focus{border-color:var(--roxo);outline:none}
+@media (max-width:700px){.linhas-calc li{grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1fr)}.linhas-calc b{grid-column:2 / 4}.linhas-calc label:first-of-type{grid-column:2}.linhas-calc label:last-of-type{grid-column:3}.linhas-calc label{grid-template-rows:minmax(3.2em,auto) auto auto}}
+.btn-sec{background:transparent;color:var(--tinta);border:1px solid var(--tinta);min-height:44px}
+.btn-sec:hover{background:var(--cupom)}
+.extrato .valores{display:grid;gap:.3rem;font-family:var(--sans)}
+.extrato .valores b{font-size:1.5rem;color:var(--tinta)}
+.pix-note{margin-top:.6rem;font-family:var(--sans);color:var(--tinta-2);font-size:.9rem}
+.condicoes{margin-top:.8rem;font-family:var(--sans);border-top:1px dashed var(--fio);padding-top:.6rem}
+.condicoes summary{cursor:pointer;font-weight:600;color:var(--tinta)}
+.condicoes p{margin-top:.5rem;color:var(--tinta-2);font-size:.86rem}
+.extrato .ctas{margin-top:1.2rem}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.linhas-calc input,.sim input,.form input,.form textarea{width:100%;min-width:0}
+/* QA de 13/12 (BUG-02 e BUG-04): mensagem por campo nas calculadoras, em vermelho escuro com contraste AA; resultado bloqueado */
+.erro-campo{display:block;margin-top:.3rem;color:#B42318;font-family:var(--sans);font-size:.85rem;font-weight:600;line-height:1.35}
+.erro-campo:empty{display:none}
+.erro-campo.aviso{color:var(--tinta-2);font-weight:500} /* só apagou uma letra: aviso neutro, o valor que ficou vale */
+.sim input[aria-invalid="true"],.linhas-calc input[aria-invalid="true"]{border-color:#B42318}
+.extrato .res .erro,#calc-estado.erro{color:#B42318}
+.link-wa{font-family:var(--sans)}
+/* 13/12 23h: link "Pular para o conteúdo", escondido até receber o foco do teclado */
+.pular{position:absolute;left:var(--gutter);top:-100px;z-index:50;background:var(--papel);color:var(--roxo-ink);font-weight:700;padding:.6rem .9rem;border:2px solid var(--roxo);text-decoration:none}
+.pular:focus{top:.5rem}
+/* 13/12 23h: bloco "Adquirentes e Pix que funcionam no nosso TEF" (Soluções): C6 Pay e C6 Bank em destaque, com fundo de cupom */
+.destaque-c6{margin-bottom:1.6rem}
+.destaque-c6 li{background:var(--cupom);padding-inline:1rem}
+.destaque-c6 b{font-size:1.1rem}
+.form .consent{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;color:var(--tinta-2);font-size:.95rem}
+.form .consent input{width:20px;height:20px;min-height:0;flex:none;margin:.15rem 0 0;accent-color:var(--roxo)}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Antere, página inicial"><img class="logo-light" src="assets/logo-h-light.png" alt="Antere" width="560" height="178"></a>
+  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="menu" id="menu" aria-label="Principal"><a href="index.html">Home</a><a href="como-funciona.html">Como funciona</a><a href="solucoes.html">Soluções</a><a href="calculadora.html">Calculadora</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a class="btn btn-primary menu-cta" href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional" data-local="menu">Receber proposta</a></nav>
+  <a class="nav-cta" href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional" data-local="cabecalho">Receber proposta →</a>
+</div></header>
+
+<main id="conteudo">
+<section class="hero hero-int"><div class="wrap">
+  <div>
+    <span class="rotulo">Soluções · Banking e adquirência</span>
+    <h1>Maquininha integrada ao seu sistema de vendas</h1>
+    <p class="lede">Na maquininha integrada, o caixa manda o valor da venda para o terminal: ninguém digita duas vezes, e cada venda fica casada com o recebível.</p>
+    <p class="publico">Para varejo, restaurantes, pet shops e clínicas veterinárias.</p>
+  </div>
+</div></section>
+
+<section id="o-que-muda"><div class="wrap">
+  <h2>O que muda no caixa</h2>
+  <ol class="pares">
+    <li><span class="n">[01]</span><b>Valor digitado duas vezes?</b><span>Com o TEF integrado, o valor da venda vai do caixa à maquininha, sem redigitar.</span></li>
+    <li><span class="n">[02]</span><b>Difícil saber o que já caiu?</b><span>Confira as vendas e os recebíveis por adquirente, sem cruzar tudo à mão.</span></li>
+    <li><span class="n">[03]</span><b>Não sabe se paga caro?</b><span>Compare as taxas e os prazos de recebimento atuais com as condições da proposta do C6 Pay.</span></li>
+  </ol>
+  <ul class="numeros">
+    <li><b>0</b> redigitação de valor</li>
+    <li><b>minutos</b> na conciliação, em vez de horas</li>
+    <li><b>&lt; 2 min</b> para o diagnóstico</li>
+    <li><b>até 10</b> dias úteis para a ativação</li>
+  </ul>
+</div></section>
+
+<section id="c6-pay"><div class="wrap">
+  <div class="cab"><h2>C6 Pay integrado ao TEF</h2><p class="lede">Crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%, sujeito a análise. As taxas para a sua operação vêm na proposta.</p></div>
+  <ol class="catalogo">
+    <li><span class="n">[01]</span><div><b>PINPad integrado ao TEF PayGo</b></div><div class="txt"><p>O valor chega do PDV ao terminal. <a href="tef-integrado.html">TEF integrado →</a></p></div></li>
+    <li><span class="n">[02]</span><div><b>Cartão, voucher, aproximação e link</b></div><div class="txt"><p>As formas de pagamento do balcão e a venda a distância.</p></div></li>
+    <li><span class="n">[03]</span><div><b>Recebíveis direto na conta C6 Bank</b></div><div class="txt"><p>Agenda de recebíveis na própria conta. <a href="pix-no-caixa.html">Pix no caixa →</a></p></div></li>
+    <li><span class="n">[04]</span><div><b>Ou com a adquirente que você já usa</b></div><div class="txt"><p>Roteamento por adquirente no mesmo TEF, sem forçar troca de fornecedor.</p></div></li>
+  </ol>
+  <p class="lede">Além do C6 Pay, o TEF funciona com Cielo, Rede, Getnet, Stone, PagSeguro, Safra, Vero, Banrisul, Bin, Sipag, Global Payments, Mercado Pago, Banesecard, DMCard e Conductor/Dock, e com vouchers e frotas como Ticket Log, CTF e Credishop.</p>
+  <p class="nota-homolog">Quer saber quanto economizaria? <a href="calculadora.html">Simule na calculadora</a>: é só uma simulação, nada é enviado.</p>
+</div></section>
+
+<section id="como-implanta"><div class="wrap">
+  <h2>Como a Antere implanta</h2>
+  <div class="passos">
+    <div class="passo"><span class="rotulo">Etapa 01 · Diagnóstico</span><span class="prazo">menos de 2 minutos</span><p>Você conta como é a operação: caixas, canais de venda e soluções de interesse. Um formulário curto, sem reunião de descoberta.</p></div>
+    <div class="passo"><span class="rotulo">Etapa 02 · Proposta</span><p>A proposta chega no seu e-mail com as condições para a sua operação, sem esperar retorno de vendedor.</p></div>
+    <div class="passo"><span class="rotulo">Etapa 03 · Ativação</span><span class="prazo">até 10 dias úteis</span><p>Aceite eletrônico, dados de implantação, cadastro nas adquirentes e ativação no seu PDV, com acompanhamento em cada passo.</p></div>
+  </div>
+</div></section>
+
+<section id="perguntas"><div class="wrap">
+  <h2>Perguntas frequentes sobre maquininha integrada</h2>
+  <div class="faq">
+    <details><summary>Qual a diferença para uma maquininha comum?</summary><p>Na maquininha comum, o operador digita o valor que está na tela do caixa. Na integrada, o sistema de vendas manda o valor para o terminal pelo TEF, e a venda volta aprovada para o caixa.</p></details>
+    <details><summary>Quais são as taxas?</summary><p>C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%, sujeito a análise. Pix grátis e ilimitado somente no C6 Bank; nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco. Também recebemos Pix integrado pelo Bradesco, Itaú, Sicredi, Sicoob e Cielo. As taxas para a sua operação vêm na proposta.</p></details>
+    <details><summary>Em quanto tempo recebo as vendas?</summary><p>Você escolhe entre D+1 com antecipação, para receber rápido, e D+31 sem antecipação, com taxa menor. A taxa de cada opção vem na proposta.</p></details>
+    <details><summary>Preciso trocar de adquirente?</summary><p>Não. Integramos os parceiros que a sua operação já usa, com roteamento por adquirente no mesmo TEF e sem forçar troca de fornecedor. A proposta traz o comparativo de condições.</p></details>
+    <details><summary>Funciona com o meu PDV?</summary><p>Compatível com os principais sistemas de PDV do mercado, em Windows, Android, Linux e Web/API. Se o seu ainda não estiver homologado, a homologação faz parte da implantação.</p></details>
+  </div>
+</div></section>
+
+<section id="contato"><div class="wrap">
+  <div class="final">
+    <h2>Quer a maquininha integrada ao seu sistema?</h2>
+    <p>Conte como é o seu negócio e receba uma proposta com as condições para a sua operação.</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional" data-local="maquininha_integrada">Receber proposta</a><a class="link-wa" data-wa="pagina_maquininha_integrada" href="https://wa.me/5511955032670?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Antere" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.3.1.3.3.3.5 0 .5-.2 1.1-.7 1.4-.6.4-1.4.5-2.3.2-1.9-.6-3.6-2-4.6-3.8-.6-1-.8-2.4-.3-3.6z" fill="currentColor"/></svg><span>Falar no WhatsApp</span></a></div>
+  </div>
+  <nav class="indice" aria-label="Veja também"><a href="tef-integrado.html">TEF integrado</a><a href="pix-no-caixa.html">Pix no caixa</a><a href="solucoes.html">Todas as soluções</a></nav>
+</div></section>
+</main>
+
+
+<footer><div class="wrap">
+  <div class="slogan"><img class="logo-light" src="assets/logo-slogan-light.png" alt="Antere. Automação comercial, do caixa ao pagamento." width="720" height="186" loading="lazy"></div>
+  <div class="cols">
+    <a href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional">Solicitar proposta</a>
+    <a href="como-funciona.html">Como funciona</a>
+    <a href="solucoes.html">Soluções</a>
+    <a href="calculadora.html">Calculadora de economia</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="contato.html">Contato</a>
+    <a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>
+    <a href="https://legal.antere.com.br/termos.html">Termos de Serviço</a>
+    <a href="https://www.instagram.com/antere.oficial/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <div class="contato"><a href="mailto:comercial@antere.com.br">comercial@antere.com.br</a><a data-wa="rodape" href="https://wa.me/5511955032670?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Antere" target="_blank" rel="noopener">WhatsApp (11) 95503-2670</a><a href="sobre.html">Quem somos</a></div>
+  <div class="legal">Antere é uma marca de F de Carvalho Spahn Consultoria em Tecnologia da Informação Ltda — CNPJ 48.689.407/0001-02. Tratamos seus dados conforme a LGPD e a nossa <a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>.</div>
+</div></footer>
+<script>
+(function(){var b=document.getElementById('menu-toggle'),m=document.getElementById('menu');if(!b)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();
+</script>
+
+
+<script>
+/* UTM (28/09/2026): guarda utm_source, utm_medium, utm_campaign e gclid da chegada (sessionStorage, 1ª chegada da sessão) e acrescenta aos links de proposta (/form/proposta), mantendo o ref. */
+(function(){var K=['utm_source','utm_medium','utm_campaign','gclid'],S='antere_utm',g=null,q;
+try{q=new URLSearchParams(window.location.search)}catch(e){return}
+var c={},tem=false;for(var i=0;i<K.length;i++){var v=q.get(K[i]);if(v){c[K[i]]=String(v).slice(0,200);tem=true}}
+try{g=JSON.parse(window.sessionStorage.getItem(S)||'null')}catch(e){g=null}
+if(!g&&tem){g=c;try{window.sessionStorage.setItem(S,JSON.stringify(g))}catch(e){}}
+if(!g)return;
+var as=document.querySelectorAll('a[href*="/form/proposta"]');
+for(var j=0;j<as.length;j++){try{var u=new URL(as[j].href,window.location.href);for(var k=0;k<K.length;k++){if(g[K[k]]&&!u.searchParams.get(K[k]))u.searchParams.set(K[k],g[K[k]])}as[j].href=u.toString()}catch(e){}}
+})();
+</script>
+
+<script>
+/* Chave do formulário (15/10/2026): com window.ANTERE_FORM_NOVO === true (site-config.js), os links de proposta passam a
+   levar a /proposta.html com os mesmos parâmetros (ref e UTM). Desligada ou sem site-config.js, nada muda. */
+(function(){if(window.ANTERE_FORM_NOVO!==true)return;
+var as=document.querySelectorAll('a[href*="/form/proposta"]');
+for(var i=0;i<as.length;i++){try{var u=new URL(as[i].href,window.location.href);as[i].href='/proposta.html'+u.search}catch(e){}}
+})();
+</script>
+
+<script>
+/* Google Ads (09/10/2026): conversão no clique de qualquer link para /form/proposta. ATIVA desde 10/10/2026; esvaziar ROTULO desliga (send_to = AW-18479570694/<rótulo>).
+   15/10/2026: com a chave do formulário ligada (ANTERE_FORM_NOVO), a conversão passa a ser no envio da etapa 1 e o clique não conta. */
+(function(){var ROTULO='4-TPCPzV6ZcdEIa-3-tE';if(!ROTULO)return;
+document.addEventListener('click',function(e){if(window.ANTERE_FORM_NOVO===true)return;var a=e.target&&e.target.closest?e.target.closest('a[href*="/form/proposta"]'):null;if(!a||typeof window.gtag!=='function')return;
+try{window.gtag('event','conversion',{send_to:'AW-18479570694/'+ROTULO})}catch(x){}},true);
+})();
+</script>
+
+
+<script>
+/* WhatsApp (15/10/2026): links com data-wa levam ao atendimento com IA com a mensagem padrão e a origem (UTM) da visita;
+   o clique em qualquer link do WhatsApp vira o evento whatsapp_click no Google Ads, sem conversão. O botão flutuante some
+   quando estaria por cima de um botão de proposta. */
+(function(){var NUM='5511955032670',MSG='Olá! Vim pelo site da Antere',g=null,q=null;
+try{g=JSON.parse(window.sessionStorage.getItem('antere_utm')||'null')}catch(e){g=null}
+try{q=new URLSearchParams(window.location.search)}catch(e){q=null}
+function v(k){return String((q&&q.get(k))||(g&&g[k])||'').slice(0,100)}
+var o=[v('utm_source'),v('utm_medium'),v('utm_campaign')].filter(Boolean).join(' / ');
+var href='https://wa.me/'+NUM+'?text='+encodeURIComponent(MSG+(o?'\n\nOrigem: '+o:''));
+var ws=document.querySelectorAll('a[data-wa]');for(var i=0;i<ws.length;i++)ws[i].href=href;
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="wa.me/"]'):null;if(!a||typeof window.gtag!=='function')return;
+try{window.gtag('event','whatsapp_click',{local:a.getAttribute('data-wa')||'link',pagina:window.location.pathname,utm_source:v('utm_source'),utm_medium:v('utm_medium'),utm_campaign:v('utm_campaign'),gclid:v('gclid')})}catch(x){}},true);
+var f=document.getElementById('wa-float');if(!f)return;
+var SEL='a[href*="/form/proposta"],a[href*="proposta.html"],.btn',pend=false;
+function confere(){pend=false;f.classList.remove('wa-oculto');var r=f.getBoundingClientRect(),m=10,cobre=false,cs=document.querySelectorAll(SEL);
+for(var j=0;j<cs.length&&!cobre;j++){var c=cs[j];if(c===f||!c.offsetParent)continue;var b=c.getBoundingClientRect();
+if(b.width&&b.height&&b.left<r.right+m&&b.right>r.left-m&&b.top<r.bottom+m&&b.bottom>r.top-m)cobre=true}
+if(cobre)f.classList.add('wa-oculto')}
+function agenda(){if(!pend){pend=true;(window.requestAnimationFrame||setTimeout)(confere)}}
+window.addEventListener('scroll',agenda,{passive:true});window.addEventListener('resize',agenda);document.addEventListener('click',agenda);agenda();
+})();
+</script>
+
+<style>
+.cookie-faixa{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1C1E2A;color:#F1EFEA;border-top:1px solid #2C2F3E;box-shadow:0 -6px 20px rgba(0,0,0,.25);padding:1rem 16px calc(1rem + env(safe-area-inset-bottom,0px));font:400 .95rem/1.45 'Source Sans 3',ui-sans-serif,system-ui,sans-serif}
+.cookie-faixa .cf-in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;justify-content:space-between}
+.cookie-faixa p{margin:0;flex:1 1 320px}
+.cookie-faixa a{color:#A3A0F5}
+.cookie-faixa .cf-bt{display:flex;gap:.6rem;flex:0 0 auto}
+.cookie-faixa button{font:600 .95rem/1 'Sora',ui-sans-serif,system-ui,sans-serif;min-height:44px;padding:.65rem 1.2rem;border-radius:999px;border:2px solid #7B76F0;background:#7B76F0;color:#0F1020;cursor:pointer}
+.cookie-faixa button:focus-visible{outline:3px solid #D9822B;outline-offset:2px}
+@media (max-width:520px){.cookie-faixa .cf-bt{flex:1 1 100%}.cookie-faixa button{flex:1}}
+body.cookies-aberto{padding-bottom:calc(var(--faixa-cookies,0px) + 16px)}
+@media print{.cookie-faixa{display:none}}
+</style>
+<script>
+/* Aviso de cookies (15/10/2026), atrás da chave ANTERE_COOKIES (site-config.js). Desligada: não faz nada.
+   Ligada (Consent Mode v2, proposta de 16/10/2026): sem escolha guardada, mostra a faixa; "Aceitar" libera ad_storage, ad_user_data e
+   ad_personalization (antereConsentimento, no <head>) e "Recusar" os mantém negados; a tag carrega nos dois casos;
+   a escolha fica em localStorage "antere_cookies". O link "Preferências de cookies" no rodapé reabre a faixa. */
+(function(){if(window.ANTERE_COOKIES!==true)return;var K='antere_cookies',f=null;
+function le(){try{return JSON.parse(window.localStorage.getItem(K)||'null')}catch(e){return null}}
+function grava(v){try{window.localStorage.setItem(K,JSON.stringify({escolha:v,em:new Date().toISOString()}))}catch(e){}}
+function altura(){document.documentElement.style.setProperty('--faixa-cookies',(f&&!f.hidden?f.offsetHeight:0)+'px')}
+function fecha(){if(f)f.hidden=true;document.body.classList.remove('cookies-aberto');altura()}
+function abre(){if(!f){f=document.createElement('div');f.className='cookie-faixa';f.id='cookie-faixa';f.setAttribute('role','region');f.setAttribute('aria-label','Aviso de cookies');
+ f.innerHTML='<div class="cf-in"><p>Usamos cookies do Google Ads para medir o resultado dos nossos anúncios. Sem o seu aceite, nenhum cookie de anúncio é gravado e o Google recebe só sinais sem identificação. Saiba mais na <a href="https://legal.antere.com.br/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p><div class="cf-bt"><button type="button" id="cookie-recusar">Recusar</button><button type="button" id="cookie-aceitar">Aceitar</button></div></div>';
+ document.body.appendChild(f);
+ f.querySelector('#cookie-aceitar').addEventListener('click',function(){grava('aceito');fecha();if(window.antereConsentimento)window.antereConsentimento(true)});
+ f.querySelector('#cookie-recusar').addEventListener('click',function(){grava('recusado');fecha();if(window.antereConsentimento)window.antereConsentimento(false)});
+ window.addEventListener('resize',altura)}
+ f.hidden=false;document.body.classList.add('cookies-aberto');altura()}
+var cols=document.querySelector('footer .cols');if(cols){var a=document.createElement('a');a.href='#';a.id='cookie-preferencias';a.textContent='Preferências de cookies';a.addEventListener('click',function(e){e.preventDefault();abre()});cols.appendChild(a)}
+if(!le())abre();
+})();
+</script>
+<script>
+/* Página inicial (SIT-05, linguagem "Operação", 13/12/2026).
+   Mini simulação: a mesma tabela de /calculadora (TABELA_C6, getFaixa, recebimento D+1). O total vendido em cartão (débito + crédito
+   à vista + parcelado) define só a faixa; a economia é calculada sobre o volume de crédito à vista, comparando a taxa atual com a taxa
+   de crédito da faixa, na mesma base. Roda no navegador; nada é enviado.
+   Medição (ponto 18): proposta_click (com o local) e simulacao_uso (só faixa e modo, uma vez por página). O clique no WhatsApp já vira
+   whatsapp_click. Nenhum valor digitado sai do navegador. */
+(function(){
+/* Fonte: aba c6pay_taxas da planilha Leads Site (gid 1018233910), conferida em 13/12/2026 23h15: igual linha a linha. Na D+1, as faixas
+   "8 mil a 30 mil" e "acima de 30 mil" têm as mesmas taxas na própria tabela oficial (BUG-05 do QA de 13/12: não é linha faltando). */
+var TABELA_C6 = {
+  D1: { ate_8k: { debito: 1.07, credito: 3.20, parcelado: 2.59 }, "8k_30k": { debito: 0.82, credito: 2.95, parcelado: 2.14 }, acima_30k: { debito: 0.82, credito: 2.95, parcelado: 2.14 } },
+  D31: { ate_8k: { debito: 1.07, credito: 2.09, parcelado: 2.59 }, "8k_30k": { debito: 0.94, credito: 1.96, parcelado: 2.46 }, acima_30k: { debito: 0.82, credito: 1.84, parcelado: 2.34 } }
+};
+var NOME_FAIXA = { ate_8k: "até R$ 8 mil/mês", "8k_30k": "R$ 8 mil a R$ 30 mil/mês", acima_30k: "acima de R$ 30 mil/mês" };
+var MODO = 'D1';
+function getFaixa(t){if(t<=8000)return 'ate_8k';if(t<=30000)return '8k_30k';return 'acima_30k'}
+function ev(nome,dados){try{if(typeof window.gtag==='function')window.gtag('event',nome,dados)}catch(e){}}
+/* total: cartão no mês (define a faixa, como diz o rótulo; BUG-03 de 13/12); fat: crédito à vista (base, não pode passar do total);
+   taxa: taxa atual no crédito à vista, em %. Leitura e limites dos campos: calc_leitura.js (window.antereLeitura). */
+window.antereSimInicio=function(total,fat,taxa){var f=getFaixa(total),c6=TABELA_C6[MODO][f].credito;
+ var d=Math.round((taxa-c6)*10000)/10000;return {faixa:f,estado:d>0?'economia':(d<0?'menor':'igual'),economia:Math.max(0,fat*(taxa-c6)/100)}};
+var tot=document.getElementById('sim-total'),fat=document.getElementById('sim-fat'),tx=document.getElementById('sim-taxa'),res=document.getElementById('sim-res'),fx=document.getElementById('sim-faixa'),usou=false;
+function mostra(cls,txt){res.className=cls;res.textContent=txt}
+function atualiza(){var Lr=window.antereLeitura,rT=Lr.le(tot),rF=Lr.le(fat),rX=Lr.le(tx),T=rT.ok?rT.valor:0,F=rF.ok?rF.valor:0,X=rX.ok?rX.valor:0,erro=!(rT.ok&&rF.ok&&rX.ok);
+ if(rT.ok&&rF.ok&&T>0&&F>T){Lr.marca(fat,'O crédito à vista não pode ser maior que o total em cartão.');erro=true}
+ fx.textContent=T>0?NOME_FAIXA[getFaixa(T)]:'pelo total em cartão';
+ if(erro){mostra('msg erro','Corrija os campos marcados para simular.');return}
+ if(!(T>0&&F>0&&X>0)){mostra('vazio','Preencha os campos para simular.');return}
+ var r=window.antereSimInicio(T,F,X);
+ if(r.estado==='economia')mostra('valor',r.economia.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}));
+ else if(r.estado==='menor')mostra('msg','Sua taxa atual já é menor neste cenário.');
+ else mostra('msg','Neste cenário não há economia: sua taxa atual é igual à estimada.');
+ if(!usou){usou=true;ev('simulacao_uso',{local:'inicio',faixa:r.faixa,modo:MODO,pagina:window.location.pathname})}}
+if(tot&&fat&&tx){tot.addEventListener('input',atualiza);fat.addEventListener('input',atualiza);tx.addEventListener('input',atualiza)}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="/form/proposta"],a[href*="proposta.html"],a[data-destino="proposta"]'):null;if(!a)return;
+ ev('proposta_click',{local:a.getAttribute('data-local')||'link',pagina:window.location.pathname})},true);
+})();
+</script>
+</body>
+</html>

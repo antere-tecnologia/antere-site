@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Componentes do site (15/10/2026): chave do formulário em 2 etapas, conversão do Google Ads, WhatsApp flutuante e o formulário.
-# Usados por build_site.py e copiados iguais para as páginas de public/. Contrato do formulário com o n8n:
+# Usados pelo antigo build_site.py (retirado em 13/12/2026) e copiados iguais para as páginas de public/. Contrato do formulário com o n8n:
 # antere-automacao/docs/contrato_formulario_site.md.
 
 WHATSAPP_NUMERO = "5511955032670"  # atendimento com IA (o mesmo "WhatsApp comercial" da página de contato e da Campanha TEF)
@@ -34,6 +34,24 @@ window.ANTERE_FORM_NOVO = true;  /* religada em 17/10/2026, depois do teste fina
           libera; a escolha fica guardada no navegador.
    Voltar para false desliga a faixa e o Consent Mode (a tag segue carregando, como antes). */
 window.ANTERE_COOKIES = true;  /* ligada em 17/10/2026, com o Consent Mode v2 (anúncios negados até o "Aceitar") */
+
+/* Prévia (13/12/2026): fora do site oficial (endereços de prévia do Cloudflare), nada de destino real. O build da prévia
+   (cloudflare/previa.sh) já tira do HTML os links de proposta e do WhatsApp; aqui fica a camada extra: cliques em proposta, WhatsApp
+   ou "#demonstracao" mostram o aviso de demonstração, e nenhum envio sai para os webhooks do n8n. O aviso aparece compacto uma vez
+   por sessão. No site oficial, não faz nada.
+   16/12: "site oficial" inclui legal.antere.com.br, onde as páginas legais também carregam este arquivo (antes, ali o aviso aparecia e o
+   WhatsApp ficava travado). */
+(function(){if(/^((www|legal)\\.)?antere\\.com\\.br$/.test(window.location.hostname))return;
+var TXT='Prévia de demonstração: formulários e WhatsApp desligados. No site oficial (www.antere.com.br) funcionam normalmente.';
+function aviso(){var a=document.getElementById('aviso-demo');if(!a){a=document.createElement('div');a.id='aviso-demo';a.setAttribute('role','status');
+ a.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:60;max-width:560px;margin:0 auto;background:#101010;color:#F6F6F3;font:500 14px/1.4 system-ui,sans-serif;padding:10px 40px 10px 14px;border-radius:3px';
+ a.innerHTML='<span></span><button type="button" aria-label="Fechar" style="position:absolute;right:6px;top:4px;background:none;border:0;color:inherit;font-size:20px;cursor:pointer;min-width:32px;min-height:32px">×</button>';
+ a.firstChild.textContent=TXT;a.lastChild.addEventListener('click',function(){a.hidden=true});document.body.appendChild(a)}a.hidden=false}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="/form/proposta"],a[href*="proposta.html"],a[href*="wa.me/"],a[href="#demonstracao"]'):null;
+ if(!a)return;e.preventDefault();e.stopImmediatePropagation();aviso()},true);
+if(window.fetch){var f0=window.fetch;window.fetch=function(u,o){var s=String(u&&u.url||u||'');if(/raregoat-n8n\\.cloudfy\\.live\\/(webhook|form)\\//.test(s)){aviso();return Promise.reject(new Error('prévia'))}return f0.apply(this,arguments)}}
+document.addEventListener('DOMContentLoaded',function(){var k='antere_aviso_demo';try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}aviso()});
+})();
 """
 
 SWITCH_SCRIPT = r"""
@@ -179,7 +197,7 @@ FORM_HEAD = """<meta name="robots" content="noindex">
 .pf .opcao input{width:20px;height:20px;margin:.15rem 0 0;flex:none;accent-color:var(--indigo)}
 .pf .opcao:has(input:checked){border-color:var(--indigo);background:var(--indigo-tint)}
 .pf .consent{font-weight:400;font-size:.95rem;color:var(--ink-2)}
-.pf .aviso-optin{color:var(--ink-2);font-size:.9rem;margin:.2rem 0 .9rem}
+.pf .optin{margin-top:.55rem}
 .pf .erro{color:#C0392B;font-size:.92rem;font-weight:600;margin:0}
 .pf .erro:empty{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pf .erro{color:#FF8A7A}}
@@ -219,16 +237,17 @@ FORM_BODY = r"""
 <div class="pf-passo" id="pf-e1">
   <span class="eyebrow">Etapa 1 de 2</span>
   <h1 tabindex="-1">Quero minha proposta</h1>
-  <p class="pf-destaque">C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis e ilimitado.</p>
+  <p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>
   <form id="f1" novalidate>
     <div class="campo"><label for="f-nome">Nome completo</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required><p class="erro" id="e-nome"></p></div>
-    <div class="campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required><p class="erro" id="e-whatsapp"></p></div>
+    <div class="campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required><p class="erro" id="e-whatsapp"></p>
+      <label class="opcao consent optin"><input type="checkbox" id="f-optin" name="optin_whatsapp"> <span id="t-optin">Quero receber a proposta e o acompanhamento da Antere pelo WhatsApp</span></label></div>
     <div class="campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required><span class="dica">A proposta chega neste e-mail.</span><p class="erro" id="e-email"></p>
       <div class="sugestao" id="sug-email" role="status" aria-live="polite" hidden><span>Você quis dizer <strong id="sug-texto"></strong>?</span><div class="acoes"><button class="btn btn-primary" type="button" id="sug-sim">Sim, trocar</button><button class="btn btn-ghost" type="button" id="sug-nao">Não, está certo</button></div></div></div>
     <div class="campo"><label for="f-cnpj">CNPJ</label><input id="f-cnpj" name="cnpj" type="text" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" required><p class="erro" id="e-cnpj"></p></div>
     <fieldset class="campo" id="g-produtos"><legend>O que você procura?</legend><span class="dica">Marque uma ou mais opções.</span>
       <label class="opcao"><input type="checkbox" name="produtos" value="tef"> TEF integrado ao caixa</label>
-      <label class="opcao"><input type="checkbox" name="produtos" value="c6pay"> C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis</label>
+      <label class="opcao"><input type="checkbox" name="produtos" value="c6pay"> C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%</label>
       <label class="opcao"><input type="checkbox" name="produtos" value="link"> Link de pagamento / pagamento online</label>
       <label class="opcao"><input type="checkbox" name="produtos" value="pdvet"> Sistema PDV (PDVet)</label>
       <p class="aviso" id="n-c6tef" hidden>O C6 Pay é oferecido junto com o TEF integrado ao caixa.</p>
@@ -237,7 +256,7 @@ FORM_BODY = r"""
     <div class="campo"><label class="opcao consent"><input type="checkbox" id="f-lgpd" name="consentimento_lgpd" required> <span>Concordo com o uso dos meus dados para elaboração da proposta, conforme a LGPD e a <a href="https://legal.antere.com.br/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label><p class="erro" id="e-consentimento_lgpd"></p></div>
     <label class="hp" aria-hidden="true">Site<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     <p class="status" id="s1" role="status" aria-live="polite"></p>
-    <p class="aviso-optin" id="t-optin">Ao solicitar a proposta, você concorda em receber as comunicações da Antere sobre ela por e-mail e por WhatsApp. Para parar, responda SAIR a qualquer mensagem.</p>
+    <p class="aviso-contato" id="t-contato">Ao enviar, você aceita receber contato da Antere por e-mail, telefone e WhatsApp. Veja os <a href="https://legal.antere.com.br/termos.html#comunicacao" target="_blank" rel="noopener">termos</a>.</p>
     <div class="acoes"><button class="btn btn-primary" type="submit" id="b1">Continuar</button></div>
   </form>
   <p><a class="btn btn-ghost" data-wa="formulario_etapa1" href="https://wa.me/__NUM__?text=__MSGQ__" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
@@ -343,20 +362,10 @@ $('f1').addEventListener('change',function(e){if(e.target&&e.target.name==='prod
 $('f-whatsapp').addEventListener('input',function(){this.value=mZap(this.value)});
 function marcados(f,n){var r=[],cs=f.querySelectorAll('input[name="'+n+'"]:checked');for(var i=0;i<cs.length;i++)r.push(cs[i].value);return r}
 function radio(f,n){var r=f.querySelector('input[name="'+n+'"]:checked');return r?r.value:''}
-function envia(url,corpo){var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},ESPERA):0;
+function envia(url,corpo){var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},30000):0;
  return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),signal:c?c.signal:undefined})
   .then(function(r){clearTimeout(t);return r.json().catch(function(){return{}}).then(function(j){return{status:r.status,j:j||{}}})},function(e){clearTimeout(t);throw e})}
 var FALHA='Não foi possível enviar agora. Tente de novo em instantes ou fale com a gente no WhatsApp.';
-/* AUT-52 (12/11/2026): a tela espera até 60 s ("Estamos preparando sua proposta"). Sem resposta no prazo, sem rede no meio do envio ou
-   com erro do servidor, o pedido pode ter chegado: mostra "Recebemos seu pedido" e não deixa reenviar (evita lead em dobro).
-   "Não foi possível enviar" só quando é certo que nada saiu (sem internet antes de enviar). 422 e 429 seguem como antes. */
-/* Opt-in embutido (27/11/2026, aprovado pelo Rodrigo): o envio da etapa 1 vale como aceite das comunicações sobre a proposta por e-mail
-   e por WhatsApp (texto junto do botão, #t-optin). Vai optin_whatsapp=true e o texto (compatível com o n8n de hoje) e a versão do texto;
-   data e hora ficam com o servidor. Trocar OPTIN_VERSAO sempre que o texto mudar. */
-var OPTIN_VERSAO='site-v2-2711';
-var ESPERA=60000,PREPARANDO='Estamos preparando sua proposta…',SEM_REDE='Você está sem internet. Confira a conexão e tente de novo.';
-function semRede(){return navigator.onLine===false}
-function recebido(){st={};salva();mostra('pf-fim');$('pf-fim').querySelector('h1').textContent='Recebemos seu pedido.';$('t-fim').textContent='Vamos falar com você em instantes.';$('pdvet-adicional').hidden=true}
 function conversao(){if(typeof window.gtag==='function'){try{window.gtag('event','conversion',{send_to:SEND_TO})}catch(e){}}}
 
 // ---------- e-mail: sugestão de correção (o lead confirma) e dados do lead cadastrado
@@ -387,8 +396,8 @@ var cad=null;
 
 // ---------- etapa 1
 var f1=$('f1'),b1=$('b1'),s1=$('s1');
-f1.addEventListener('submit',function(e){e.preventDefault();if(b1.disabled)return;limpaErros(f1);s1.textContent='';
- var c={nome:f1.nome.value.trim(),whatsapp:f1.whatsapp.value.trim(),email:f1.email.value.trim(),cnpj:dig(f1.cnpj.value),caixas:f1.caixas.value.trim(),produtos:marcados(f1,'produtos'),consentimento_lgpd:$('f-lgpd').checked,optin_whatsapp:true,optin_whatsapp_texto:$('t-optin').textContent,optin_versao:OPTIN_VERSAO,website:f1.website.value};
+f1.addEventListener('submit',function(e){e.preventDefault();limpaErros(f1);s1.textContent='';
+ var c={nome:f1.nome.value.trim(),whatsapp:f1.whatsapp.value.trim(),email:f1.email.value.trim(),cnpj:dig(f1.cnpj.value),caixas:f1.caixas.value.trim(),produtos:marcados(f1,'produtos'),consentimento_lgpd:$('f-lgpd').checked,optin_whatsapp:$('f-optin').checked,optin_whatsapp_texto:$('t-optin').textContent,website:f1.website.value};
  var er=[];
  if(c.nome.length<2||!/[A-Za-zÀ-ÿ]/.test(c.nome))er.push({campo:'nome',erro:c.nome?'invalido':'obrigatorio'});
  if(!zapOk(c.whatsapp))er.push({campo:'whatsapp',erro:c.whatsapp?'invalido':'obrigatorio'});
@@ -401,16 +410,14 @@ f1.addEventListener('submit',function(e){e.preventDefault();if(b1.disabled)retur
  if(confereEmail()){$('sug-email').scrollIntoView({block:'center'});$('sug-sim').focus();return}
  if(temTef)c.caixas=cx;var o=origem();for(var k in o)c[k]=o[k];
  if(cad){c.lead_id_cadastro=cad.lead_id;c.token_cadastro=cad.token;c.email_alterado=c.email.toLowerCase()!==cad.email.toLowerCase()}
- if(semRede()){s1.textContent=SEM_REDE;return}
- b1.disabled=true;s1.textContent=PREPARANDO;
- envia(E1,c).then(function(x){var j=x.j;s1.textContent='';
+ b1.disabled=true;s1.textContent='Enviando e consultando o CNPJ…';
+ envia(E1,c).then(function(x){var j=x.j;b1.disabled=false;s1.textContent='';
   if(x.status===200&&j.ok){
    if(j.proximo==='pdvet'){conversao();$('l-pdvet').href=(j.url&&/^https:\/\//.test(j.url))?j.url:PDVET;mostra('pf-pdvet');return}
    if(j.proximo==='etapa2'&&j.lead_id&&j.pedido_token){conversao();st.lead_id=j.lead_id;st.pedido_token=j.pedido_token;st.produtos=(Array.isArray(j.produtos)&&j.produtos.length)?j.produtos:c.produtos;st.adicional=(Array.isArray(j.interesse_adicional)&&j.interesse_adicional.indexOf('pdvet')>=0)?((j.url_pdvet&&/^https:\/\//.test(j.url_pdvet))?j.url_pdvet:PDVET):'';st.email=c.email;st.cnpj=c.cnpj;st.empresa=j.empresa||{};salva();preparaE2();mostra('pf-e2');return}
    mostra('pf-fim');$('t-fim').textContent='Recebemos seus dados. Nossa equipe comercial entra em contato.';return}
-  if(x.status===422&&j.erros){b1.disabled=false;marca(j.erros);j.erros.forEach(function(y){if(y.campo==='email'&&y.sugestao){var sg=String(y.sugestao),v=$('f-email').value.trim();mostraSugestao(v,sg.indexOf('@')>0?sg:v.slice(0,v.lastIndexOf('@')+1)+sg)}});return}
-  if(x.status===429){b1.disabled=false;s1.textContent=j.mensagem||FALHA;return}
-  recebido()}).catch(function(){s1.textContent='';recebido()})});
+  if(x.status===422&&j.erros){marca(j.erros);j.erros.forEach(function(y){if(y.campo==='email'&&y.sugestao){var sg=String(y.sugestao),v=$('f-email').value.trim();mostraSugestao(v,sg.indexOf('@')>0?sg:v.slice(0,v.lastIndexOf('@')+1)+sg)}});return}
+  s1.textContent=j.mensagem||FALHA}).catch(function(){b1.disabled=false;s1.textContent=FALHA})});
 
 // ---------- etapa 2
 var f2=$('f2'),b2=$('b2'),s2=$('s2');
@@ -420,7 +427,7 @@ function preparaE2(){var em=st.empresa||{},conf=em.cnpj_confirmado===true&&em.ra
  else{$('bloco-empresa').hidden=true;$('c-razao').hidden=false;$('f-razao').value='';$('d-razao').textContent='Não conseguimos consultar o CNPJ agora. Digite a razão social da empresa.'}}
 $('b-correto').addEventListener('click',function(){$('acoes-empresa').hidden=true;$('m-correto').hidden=false;$('c-razao').hidden=true;$('f-razao').value=(st.empresa||{}).razao_social||''});
 $('b-corrigir').addEventListener('click',function(){$('acoes-empresa').hidden=true;$('m-correto').hidden=true;$('c-razao').hidden=false;$('d-razao').textContent='Digite a razão social correta.';$('f-razao').focus()});
-f2.addEventListener('submit',function(e){e.preventDefault();if(b2.disabled)return;limpaErros(f2);s2.textContent='';
+f2.addEventListener('submit',function(e){e.preventDefault();limpaErros(f2);s2.textContent='';
  // 17/10 (Rodrigo): os produtos vêm da etapa 1; a etapa 2 pede os campos dos produtos escolhidos (C6 Pay e link)
  // 18/10 (Rodrigo): sistema PDV e lojas só com TEF; os produtos ficam no pedido da etapa 1 (não vão de novo)
  var p=st.produtos||[],c={lead_id:st.lead_id,pedido_token:st.pedido_token,razao_social:$('f-razao').value.trim(),website:f2.website.value},er=[];
@@ -432,14 +439,12 @@ f2.addEventListener('submit',function(e){e.preventDefault();if(b2.disabled)retur
  if(p.indexOf('link')>=0){c.faixa_link=$('f-faixa').value;if(!c.faixa_link)er.push({campo:'faixa_link',erro:'obrigatorio'})}
  if(er.length){marca(er);return}
  if(CONTA_PJ)c.conta_pj_c6=CONTA_PJ;
- if(semRede()){s2.textContent=SEM_REDE;return}
- b2.disabled=true;s2.textContent=PREPARANDO;
- envia(E2,c).then(function(x){var j=x.j;s2.textContent='';
+ b2.disabled=true;s2.textContent='Enviando…';
+ envia(E2,c).then(function(x){var j=x.j;b2.disabled=false;s2.textContent='';
   if((x.status===200&&j.ok)||j.erro==='ja_enviado'){$('v-email').textContent=j.email||st.email||'';$('t-escalonar').hidden=!j.escalonar;var up=(Array.isArray(j.interesse_adicional)&&j.interesse_adicional.indexOf('pdvet')>=0&&j.url_pdvet&&/^https:\/\//.test(j.url_pdvet))?j.url_pdvet:st.adicional;$('pdvet-adicional').hidden=!up;if(up)$('l-pdvet-adicional').href=up;st={};salva();mostra('pf-fim');return}
-  if(x.status===422&&j.erros){b2.disabled=false;if(j.erros.some(function(y){return y.erro==='c6pay_sem_tef'})){s2.textContent=MSG.produtos.c6pay_sem_tef+' Volte à etapa 1 para ajustar.';return}marca(j.erros);return}
-  if(j.erro==='pedido_nao_encontrado'){b2.disabled=false;st={};salva();s2.textContent='Não encontramos seu pedido. Preencha a etapa 1 de novo.';setTimeout(function(){b1.disabled=false;mostra('pf-e1')},2500);return}
-  if(x.status===429){b2.disabled=false;s2.textContent=j.mensagem||FALHA;return}
-  recebido()}).catch(function(){s2.textContent='';recebido()})});
+  if(x.status===422&&j.erros){if(j.erros.some(function(y){return y.erro==='c6pay_sem_tef'})){s2.textContent=MSG.produtos.c6pay_sem_tef+' Volte à etapa 1 para ajustar.';return}marca(j.erros);return}
+  if(j.erro==='pedido_nao_encontrado'){st={};salva();s2.textContent='Não encontramos seu pedido. Preencha a etapa 1 de novo.';setTimeout(function(){mostra('pf-e1')},2500);return}
+  s2.textContent=j.mensagem||FALHA}).catch(function(){b2.disabled=false;s2.textContent=FALHA})});
 
 if(st.lead_id&&st.pedido_token&&st.produtos){preparaE2();mostra('pf-e2')}else if(st.lead_id){st={};salva()}
 })();

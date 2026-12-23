@@ -1,0 +1,20 @@
+<script>
+(function(){
+var f=document.getElementById('contact-form'),s=document.getElementById('c-status'),b=document.getElementById('c-btn');
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  /* 13/12 23h: consentimento explícito, como na proposta; só libera o envio (o corpo enviado ao n8n não mudou) */
+  if(!f.consentimento_lgpd.checked){s.textContent='Marque a caixa de consentimento para enviar.';f.consentimento_lgpd.focus();return;}
+  if(!f.checkValidity()){s.textContent='Preencha nome, e-mail e mensagem para enviar.';return;}
+  var d={nome:f.nome.value.trim(),email:f.email.value.trim(),telefone:f.telefone.value.trim(),mensagem:f.mensagem.value.trim(),website:f.website.value};
+  b.disabled=true;s.textContent='Enviando…';
+  fetch('https://raregoat-n8n.cloudfy.live/webhook/site-contato',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+   .then(function(r){return r.json().catch(function(){return {ok:r.ok};});})
+   .then(function(j){
+     if(j&&j.ok){s.textContent='Recebemos sua mensagem. Retornaremos em breve.';f.reset();f.classList.add('sent');}
+     else{s.textContent='Não foi possível enviar: '+((j&&j.erros)?j.erros.join(', '):'tente novamente em instantes.');b.disabled=false;}
+   })
+   .catch(function(){s.textContent='Falha de conexão. Tente novamente ou escreva para comercial@antere.com.br.';b.disabled=false;});
+});
+})();
+</script>

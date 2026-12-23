@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,126 +13,307 @@ gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:v});gta
 gtag('js',new Date());gtag('config','AW-18479570694');
 (function(){var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id=AW-18479570694';document.head.appendChild(t)})();</script>
 <title>Quero minha proposta · Antere</title>
-<meta name="description" content="Peça sua proposta C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis e ilimitado.">
+<meta name="description" content="C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank.">
 <link rel="canonical" href="https://www.antere.com.br/proposta.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Antere"><meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Quero minha proposta · Antere"><meta property="og:description" content="Peça sua proposta C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis e ilimitado."><meta property="og:url" content="https://www.antere.com.br/proposta.html">
+<meta property="og:title" content="Quero minha proposta · Antere"><meta property="og:description" content="C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank."><meta property="og:url" content="https://www.antere.com.br/proposta.html">
 <meta property="og:image" content="https://www.antere.com.br/assets/og-image.png"><meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#12131A">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#FFFFFF"><meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style id="tema">
+/* Página inicial, linguagem visual "Operação" (SIT-05, Rodrigo, 13/12 16h40): extrato e cupom fiscal.
+   Papel claro, tinta quase preta, divisórias finas e pontilhadas; mono só em valores e rótulos técnicos; roxo só nas ações e na
+   numeração; verde só para sucesso. Sem degradê, sombra, card genérico, ícone decorativo ou painel inventado. Todas as cores aqui.
+   13/12 17h20: o site fica sempre claro, com fundo branco, mesmo com o aparelho no modo escuro (sem tema escuro). */
 :root{
-  --indigo:#3A34D6; --indigo-ink:#2B27A8; --indigo-tint:#EDEBFC; --indigo-soft:#C7C6F5;
-  --petroleo:#12786B; --petroleo-tint:#E4F5F1; --ambar:#D9822B; --ambar-tint:#FBF0E0;
-  --ground:#F7F5F1; --surface:#FFFFFF; --line:#E5E1D8; --ink:#1B1E27; --ink-2:#4A4E5B; --ink-3:#8B8F9C;
-  --on-accent:#F7F5F1;
-  --font-display:'Sora',ui-sans-serif,system-ui,sans-serif; --font-body:'Source Sans 3',ui-sans-serif,system-ui,sans-serif;
-  --radius:14px; --gutter:clamp(16px,4vw,48px);
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --indigo:#7B76F0; --indigo-ink:#A3A0F5; --indigo-tint:#23244A; --indigo-soft:#3C3A7A;
-  --petroleo:#3FB39F; --petroleo-tint:#123530; --ambar:#E39A4E; --ambar-tint:#3A2A14;
-  --ground:#12131A; --surface:#1C1E2A; --line:#2C2F3E; --ink:#F1EFEA; --ink-2:#C4C6D0; --ink-3:#8B8F9C; --on-accent:#0F1020;
-}}
-:root[data-theme="dark"]{
-  --indigo:#7B76F0; --indigo-ink:#A3A0F5; --indigo-tint:#23244A; --indigo-soft:#3C3A7A;
-  --petroleo:#3FB39F; --petroleo-tint:#123530; --ambar:#E39A4E; --ambar-tint:#3A2A14;
-  --ground:#12131A; --surface:#1C1E2A; --line:#2C2F3E; --ink:#F1EFEA; --ink-2:#C4C6D0; --ink-3:#8B8F9C; --on-accent:#0F1020;
+  --papel:#FFFFFF; --cupom:#F6F6F3; --tinta:#101010; /* 13/12 17h10: fundo branco; cupom e simulação no antigo papel */ --tinta-2:#5A5A55; --fio:#CFCEC7;
+  --roxo:#6D28D9; --roxo-ink:#5B21B6; --sobre-roxo:#FFFFFF; --sucesso:#15803D; --selo:#F1ECFB;
+  --sans:'Inter Tight',ui-sans-serif,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --gutter:clamp(16px,4vw,40px); --topo:64px; color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
-h1,h2,h3{font-family:var(--font-display);line-height:1.12;letter-spacing:-0.015em;text-wrap:balance;margin:0}
-h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:700}
-h2{font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:600}
-h3{font-size:1.15rem;font-weight:600}
+html{scroll-padding-top:calc(var(--topo) + 12px)}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--sans);margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:850;letter-spacing:-0.035em;line-height:1.02}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:800;letter-spacing:-0.025em;line-height:1.1;margin-bottom:1.3rem}
+h3{font-size:1.1rem;font-weight:700;letter-spacing:-0.01em}
 p{margin:0}
-a{color:var(--indigo)}
+a{color:var(--roxo)}
+[id]{scroll-margin-top:calc(var(--topo) + 12px)}
 .wrap{max-width:1120px;margin:0 auto;padding-inline:var(--gutter)}
-.eyebrow{font-family:var(--font-display);font-size:.78rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--petroleo)}
-.lede{font-size:1.15rem;color:var(--ink-2);max-width:60ch}
-.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-display);font-weight:600;font-size:.98rem;padding:.85rem 1.35rem;border-radius:999px;text-decoration:none;border:2px solid transparent;transition:transform .15s ease,background .15s ease}
-.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
-.btn-primary{background:var(--indigo);color:var(--on-accent)}
-.btn-primary:hover{background:var(--indigo-ink);transform:translateY(-1px)}
-.btn-ghost{background:transparent;color:var(--indigo);border-color:var(--indigo-soft)}
-.btn-ghost:hover{background:var(--indigo-tint)}
-/* header */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
-.brand img{display:block;height:38px;width:auto}
-.brand img.logo-dark,.slogan img.logo-dark{display:none}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .brand img.logo-light,:root:not([data-theme="light"]) .slogan img.logo-light{display:none} :root:not([data-theme="light"]) .brand img.logo-dark,:root:not([data-theme="light"]) .slogan img.logo-dark{display:block} }
-:root[data-theme="dark"] .brand img.logo-light,:root[data-theme="dark"] .slogan img.logo-light{display:none}
-:root[data-theme="dark"] .brand img.logo-dark,:root[data-theme="dark"] .slogan img.logo-dark{display:block}
-@media (max-width:480px){ .brand img{height:32px} }
-nav.menu{display:flex;gap:1.3rem;align-items:center}
-nav.menu a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:.98rem;padding:.3rem 0;border-bottom:2px solid transparent}
-nav.menu a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--indigo)}
-nav.menu a:hover{color:var(--ink)}
-.top .btn{padding:.6rem 1.05rem;font-size:.9rem}
-.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;color:var(--ink);font:inherit}
-@media (max-width:760px){
-  nav.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:.5rem var(--gutter) 1rem;gap:.2rem}
-  nav.menu.open{display:flex}
-  nav.menu a{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.mono{font-family:var(--mono);font-feature-settings:"tnum"}
+.lede{font-size:1.1rem;color:var(--tinta-2);max-width:60ch}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--roxo);outline-offset:3px}
+
+/* ações: um botão principal roxo retangular; WhatsApp como texto sublinhado na cor do texto */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;font-family:var(--sans);font-weight:700;font-size:1rem;min-height:48px;padding:.75rem 1.35rem;border-radius:3px;text-decoration:none;border:0;cursor:pointer}
+.btn-primary{background:var(--roxo);color:var(--sobre-roxo)}
+.btn-primary:hover{background:var(--roxo-ink)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;margin-top:1.8rem}
+.link-wa{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--tinta);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.link-wa svg{display:none}
+
+/* barra do topo */
+.top{position:sticky;top:0;z-index:20;background:var(--papel);border-bottom:1px solid var(--fio)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--topo)}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{display:block;height:30px;width:auto}
+.menu{display:flex;gap:1.4rem;align-items:center}
+.menu a{color:var(--tinta-2);text-decoration:none;font-weight:500;font-size:.96rem;padding:.3rem 0}
+.menu a[aria-current="page"]{color:var(--tinta)}
+.menu a:hover{color:var(--tinta)}
+.menu .menu-cta{display:none}
+.nav-cta{color:var(--roxo);font-weight:700;text-decoration:none;white-space:nowrap}
+.nav-cta:hover{text-decoration:underline;text-underline-offset:4px}
+.menu-toggle{display:none;background:none;border:1px solid var(--fio);border-radius:3px;padding:.45rem .8rem;color:var(--tinta);font:600 .95rem var(--sans);min-height:40px}
+@media (max-width:900px){
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--papel);border-bottom:1px solid var(--fio);flex-direction:column;align-items:stretch;padding:.4rem var(--gutter) 1rem;gap:0}
+  .menu.open{display:flex}
+  .menu a{padding:.8rem 0;border-bottom:1px dotted var(--fio)}
+  .menu .menu-cta{display:flex;margin-top:.9rem;border-bottom:0;color:var(--sobre-roxo)}
   .menu-toggle{display:inline-block}
-  .top .btn-primary{display:none}
+  .nav-cta{display:none}
 }
-/* sections */
-section{padding-block:clamp(3rem,7vw,5.5rem)}
-.section-head{display:grid;gap:.75rem;max-width:64ch;margin-bottom:2.2rem}
-.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;display:grid;gap:.6rem;align-content:start}
-.card h3{color:var(--ink)}
-.card p{color:var(--ink-2)}
-.card .k{font-family:var(--font-display);font-size:1.7rem;font-weight:700;color:var(--indigo);font-variant-numeric:tabular-nums}
-footer{border-top:1px solid var(--line);padding-block:2.5rem;color:var(--ink-3);font-size:.92rem}
-footer .wrap{display:grid;gap:1.2rem}
-footer .slogan img{display:block;height:auto;width:min(100%,360px)}
-footer .cols{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem}
-footer a{color:var(--ink-2);text-decoration:none}
-footer a:hover{text-decoration:underline}
+
+/* seções separadas por filete sólido; listas por pontilhado */
+section{padding-block:clamp(2.4rem,6vw,4rem);border-top:1px solid var(--fio)}
+section.hero{border-top:0}
+.cab{display:grid;gap:.5rem;margin-bottom:1.6rem;max-width:760px}
+.cab h2{margin-bottom:0}
+.rotulo{font-family:var(--mono);font-size:.76rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2)}
+
+/* 1. topo com o cupom */
+.hero{padding-block:clamp(1.6rem,5vw,3.6rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.6rem,5vw,3.6rem);align-items:center}
+.hero .lede{margin-top:1rem}
+.hero .publico{margin-top:.8rem;color:var(--tinta-2);font-size:.97rem}
+.cupom{background:var(--cupom);border:1px solid var(--fio);border-radius:2px;padding:1.1rem 1.15rem 1rem;font-family:var(--mono);font-size:.84rem;line-height:1.5;color:var(--tinta);max-width:380px;justify-self:end;width:100%}
+.cupom .l{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-bottom:1px dashed var(--fio)}
+.cupom .l:last-of-type{border-bottom:0}
+.cupom .l span:last-child{text-align:right;font-weight:600}
+.cupom .cab-cupom{display:flex;justify-content:space-between;padding-bottom:.55rem;border-bottom:1px dashed var(--fio);color:var(--tinta-2)}
+.cupom .ok{color:var(--sucesso);font-weight:700;letter-spacing:.04em}
+.cupom .nota{margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--fio);color:var(--tinta-2);font-size:.78rem}
+.cupom .barras{display:block;width:100%;height:34px;margin-top:.8rem;color:var(--tinta)}
+.legenda{display:block;margin-top:.5rem;font-family:var(--sans);font-size:.78rem;color:var(--tinta-2);max-width:380px;justify-self:end;width:100%}
+.hero-cupom{display:grid;justify-items:end}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.cupom,.legenda{justify-self:start}.hero-cupom{justify-items:start}}
+
+/* fluxo PDV → maquininha → recebível, em linha de extrato */
+.fluxo{list-style:none;margin:0 0 1.8rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--tinta)}
+.fluxo li{padding:.8rem 1rem .4rem 0;display:grid;gap:.15rem}
+.fluxo li+li{padding-left:1rem;border-left:1px dotted var(--fio)}
+.fluxo .rotulo{color:var(--roxo)}
+.fluxo b{font-weight:700}
+.fluxo small{color:var(--tinta-2);font-size:.92rem}
+@media (max-width:700px){.fluxo{grid-template-columns:1fr}.fluxo li+li{padding-left:0;border-left:0;border-top:1px dotted var(--fio)}}
+
+/* 2. pares numerados e faixa de números */
+.pares{margin:0;padding:0;list-style:none}
+.pares li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1.3fr);gap:.3rem 1.4rem;padding:1rem 0;border-bottom:1px dotted var(--fio)}
+.pares li:first-child{border-top:1px dotted var(--fio)}
+.pares .n{font-family:var(--mono);color:var(--roxo);font-weight:600}
+.pares b{font-weight:700}
+.pares span:last-child{color:var(--tinta-2)}
+@media (max-width:700px){.pares li{grid-template-columns:2.6rem minmax(0,1fr)}.pares span:last-child{grid-column:2}}
+.numeros{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--tinta)}
+.numeros li{padding:.9rem 1rem 0 0;color:var(--tinta-2);font-size:.95rem}
+.numeros li+li{padding-left:1rem;border-left:1px dotted var(--fio)}
+.numeros b{display:block;font-family:var(--mono);font-weight:600;font-size:1.45rem;color:var(--tinta);letter-spacing:-0.01em}
+@media (max-width:760px){.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}.numeros li:nth-child(3){padding-left:0;border-left:0}.numeros li{padding-bottom:.8rem}}
+
+/* 3. etapas em colunas com filete no topo */
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
+.passo{border-top:2px solid var(--tinta);padding-top:.9rem;display:grid;gap:.45rem;align-content:start}
+.passo .rotulo{color:var(--roxo)}
+.passo .prazo{font-family:var(--mono);font-size:.84rem;color:var(--tinta)}
+.passo p{color:var(--tinta-2)}
+.nota-homolog{margin-top:1.4rem;color:var(--tinta-2)}
+@media (max-width:860px){.passos{grid-template-columns:1fr}}
+
+/* 4. mini simulação: formulário com borda fina e resultado em extrato */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem;align-items:start}
+.sim form{display:grid;gap:.95rem}
+.sim label{display:grid;gap:.35rem;font-weight:600}
+.sim input{font:inherit;font-family:var(--mono);font-weight:500;min-height:48px;padding:.6rem .75rem;border:1px solid var(--fio);border-radius:2px;background:var(--cupom);color:var(--tinta)}
+.sim input:focus{border-color:var(--roxo);outline:none}
+.extrato{background:var(--cupom);border:1px solid var(--fio);border-radius:2px;padding:1rem 1.1rem;font-family:var(--mono);font-size:.86rem}
+.extrato .l{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dashed var(--fio)}
+.extrato .l span:last-child{text-align:right}
+.extrato .res{display:grid;gap:.3rem;padding:.8rem 0 .3rem;font-family:var(--sans)}
+.extrato .res .valor{display:block;font-family:var(--mono);font-size:1.7rem;font-weight:600}
+.extrato .res .msg{font-weight:600}
+.extrato .res .vazio{color:var(--tinta-2);font-weight:500}
+.extrato small{display:block;margin-top:.5rem;font-family:var(--sans);color:var(--tinta-2);font-size:.86rem}
+.extrato .mais{display:inline-block;margin-top:.8rem;font-family:var(--sans);font-weight:700}
+@media (max-width:760px){.sim{grid-template-columns:1fr}}
+
+/* 5. segmentos e catálogo em linhas pontilhadas */
+.segmentos,.catalogo{list-style:none;margin:0 0 2rem;padding:0}
+.segmentos>li,.catalogo>li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1.3fr);gap:.3rem 1.4rem;padding:.95rem 0;border-bottom:1px dotted var(--fio);align-items:baseline}
+.segmentos>li:first-child,.catalogo>li:first-child{border-top:1px dotted var(--fio)}
+.segmentos .n,.catalogo .n{font-family:var(--mono);color:var(--roxo);font-weight:600}
+.segmentos span:last-child,.catalogo .txt{color:var(--tinta-2)}
+.catalogo .txt a{font-weight:600;white-space:nowrap}
+@media (max-width:700px){.segmentos>li,.catalogo>li{grid-template-columns:2.6rem minmax(0,1fr)}.segmentos span:last-child,.catalogo .txt{grid-column:2}}
+h3.sub{font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2);margin:2.2rem 0 .8rem}
+.soft-texto{max-width:760px}
+.soft-texto .selo{display:inline-block;background:var(--selo);color:var(--roxo);font-weight:700;font-size:.78rem;border-radius:2px;padding:.2rem .55rem;margin-bottom:.5rem}
+.soft-texto .tag{color:var(--tinta-2);font-size:.92rem}
+.soft-texto h3{font-size:1.35rem;margin:.2rem 0 .5rem}
+.soft-texto p{color:var(--tinta-2)}
+.soft-texto ul{margin:.8rem 0 1rem;padding-left:1.1rem;display:grid;gap:.3rem;color:var(--tinta-2)}
+
+/* 6. FAQ com divisórias pontilhadas */
+.faq{max-width:860px;border-top:1px dotted var(--fio)}
+.faq details{border-bottom:1px dotted var(--fio)}
+.faq summary{cursor:pointer;font-weight:700;padding:1rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--roxo);font-weight:600}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--tinta-2);padding-bottom:1rem}
+
+/* contato */
+.final{display:grid;gap:.8rem}
+.final p{color:var(--tinta-2);max-width:60ch}
+
+/* rodapé */
+footer{border-top:1px solid var(--fio);padding-block:2.2rem;color:var(--tinta-2);font-size:.92rem}
+footer .wrap{display:grid;gap:1.1rem}
+footer .slogan img{display:block;height:auto;width:min(100%,320px)}
+footer .cols,footer .contato{display:flex;flex-wrap:wrap;gap:.8rem 2rem}
+footer a{color:var(--tinta-2);text-decoration:none}
+footer a:hover{color:var(--tinta);text-decoration:underline}
 footer .legal a{text-decoration:underline}
-.note{display:flex;gap:.6rem;align-items:flex-start;background:var(--ambar-tint);border-left:4px solid var(--ambar);border-radius:8px;padding:.85rem 1rem;color:var(--ink);font-size:.95rem}
-.note b{font-family:var(--font-display);font-weight:600}
-.skeleton{border:2px dashed var(--line);border-radius:var(--radius);padding:1.5rem;color:var(--ink-3);display:grid;gap:.6rem}
-.skeleton .bar{height:12px;border-radius:6px;background:var(--line);width:78%}
-.skeleton .bar.s{width:46%}
+
+/* faixa de cookies mais baixa no celular, com o Recusar visível */
+@media (max-width:520px){body .cookie-faixa{padding:.55rem 12px calc(.55rem + env(safe-area-inset-bottom,0px));font-size:.82rem;line-height:1.35}
+ body .cookie-faixa .cf-in{gap:.45rem .8rem}body .cookie-faixa button{min-height:40px;padding:.45rem .9rem;font-size:.88rem}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* páginas internas (13/12 17h34): mesma estrutura, grade e componentes da inicial */
+.hero-int .wrap{grid-template-columns:minmax(0,1fr)}
+.hero-int h1{font-size:clamp(2rem,5vw,3rem);max-width:22ch}
+.hero-int .lede{max-width:64ch}
+.indice{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin-top:1.6rem;padding-top:1rem;border-top:1px dotted var(--fio)}
+.indice a{color:var(--tinta);font-weight:600;text-decoration:none}
+.indice a .mono{color:var(--roxo);margin-right:.25rem}
+.indice a:hover{text-decoration:underline;text-underline-offset:4px}
+.etapas{list-style:none;margin:0;padding:0}
+.etapas li{display:grid;grid-template-columns:7rem minmax(0,.8fr) minmax(0,1.4fr);gap:.3rem 1.4rem;padding:1rem 0;border-bottom:1px dotted var(--fio);align-items:baseline}
+.etapas li:first-child{border-top:1px solid var(--tinta)}
+.etapas .rotulo{color:var(--roxo)}
+.etapas h3{font-size:1.05rem}
+.etapas p{color:var(--tinta-2)}
+@media (max-width:760px){.etapas li{grid-template-columns:1fr}}
+.texto{display:grid;gap:1rem;max-width:68ch;color:var(--tinta-2);font-size:1.05rem}
+.produtos>li{align-items:start}
+.produtos>li>div:first-of-type{display:grid;gap:.2rem}
+.produtos small{color:var(--tinta-2);font-size:.88rem}
+.produtos .selo{justify-self:start;display:inline-block;background:var(--selo);color:var(--roxo);font-weight:700;font-size:.74rem;border-radius:2px;padding:.15rem .5rem}
+.produtos .txt p{margin-bottom:.5rem}
+.produtos .txt ul{margin:0 0 .6rem;padding-left:1.05rem;display:grid;gap:.25rem;list-style:disc}
+.produtos .txt a{font-weight:700}
+/* contato */
+.contato-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2.4rem;align-items:start}
+.form{display:grid;gap:.95rem}
+.form label{display:grid;gap:.35rem;font-weight:600}
+.form input,.form textarea{font:inherit;font-weight:400;min-height:48px;padding:.6rem .75rem;border:1px solid var(--fio);border-radius:2px;background:var(--cupom);color:var(--tinta)}
+.form textarea{min-height:140px;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--roxo);outline:none}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lgpd-note{font-size:.88rem;color:var(--tinta-2)}
+#c-status{color:var(--tinta-2);min-height:1.2em}
+.canais li{grid-template-columns:3.2rem minmax(0,1fr)}
+.canais span:last-child{grid-column:2}
+@media (max-width:860px){.contato-grid{grid-template-columns:1fr}}
+/* calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2rem;align-items:start}
+.modo{border:0;margin:0 0 1rem;padding:0}
+.modo legend{margin-bottom:.5rem}
+.toggle-group{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--fio);border-radius:2px}
+.toggle-opt{font:600 .95rem var(--sans);background:var(--papel);color:var(--tinta-2);border:0;padding:.7rem .8rem;min-height:56px;cursor:pointer;display:grid;gap:.1rem;text-align:left}
+.toggle-opt+.toggle-opt{border-left:1px solid var(--fio)}
+.toggle-opt .desc{font-weight:400;font-size:.82rem}
+.toggle-opt{border-bottom:2px solid transparent}
+.toggle-opt.active{background:var(--cupom);color:var(--tinta);border-bottom-color:var(--roxo)}
+.linhas-calc{list-style:none;margin:0 0 1rem;padding:0}
+.linhas-calc li{display:grid;grid-template-columns:3.2rem minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:.6rem 1rem;padding:.9rem 0;border-bottom:1px dotted var(--fio);align-items:start}
+.linhas-calc li:first-child{border-top:1px dotted var(--fio)}
+.linhas-calc .n{font-family:var(--mono);color:var(--roxo);font-weight:600;align-self:center}
+.linhas-calc b{align-self:center}
+.linhas-calc label{display:grid;gap:.3rem;font-size:.88rem;font-weight:600;color:var(--tinta-2);grid-template-rows:auto auto auto;align-items:end} /* QA 13/12: rótulo de até 2 linhas embaixo, campo alinhado na linha, mensagem de erro abaixo sem empurrar o vizinho */
+.linhas-calc input{font:inherit;font-family:var(--mono);min-height:46px;padding:.55rem .7rem;border:1px solid var(--fio);border-radius:2px;background:var(--cupom);color:var(--tinta)}
+.linhas-calc input:focus{border-color:var(--roxo);outline:none}
+@media (max-width:700px){.linhas-calc li{grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1fr)}.linhas-calc b{grid-column:2 / 4}.linhas-calc label:first-of-type{grid-column:2}.linhas-calc label:last-of-type{grid-column:3}.linhas-calc label{grid-template-rows:minmax(3.2em,auto) auto auto}}
+.btn-sec{background:transparent;color:var(--tinta);border:1px solid var(--tinta);min-height:44px}
+.btn-sec:hover{background:var(--cupom)}
+.extrato .valores{display:grid;gap:.3rem;font-family:var(--sans)}
+.extrato .valores b{font-size:1.5rem;color:var(--tinta)}
+.pix-note{margin-top:.6rem;font-family:var(--sans);color:var(--tinta-2);font-size:.9rem}
+.condicoes{margin-top:.8rem;font-family:var(--sans);border-top:1px dashed var(--fio);padding-top:.6rem}
+.condicoes summary{cursor:pointer;font-weight:600;color:var(--tinta)}
+.condicoes p{margin-top:.5rem;color:var(--tinta-2);font-size:.86rem}
+.extrato .ctas{margin-top:1.2rem}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.linhas-calc input,.sim input,.form input,.form textarea{width:100%;min-width:0}
+/* QA de 13/12 (BUG-02 e BUG-04): mensagem por campo nas calculadoras, em vermelho escuro com contraste AA; resultado bloqueado */
+.erro-campo{display:block;margin-top:.3rem;color:#B42318;font-family:var(--sans);font-size:.85rem;font-weight:600;line-height:1.35}
+.erro-campo:empty{display:none}
+.erro-campo.aviso{color:var(--tinta-2);font-weight:500} /* só apagou uma letra: aviso neutro, o valor que ficou vale */
+.sim input[aria-invalid="true"],.linhas-calc input[aria-invalid="true"]{border-color:#B42318}
+.extrato .res .erro,#calc-estado.erro{color:#B42318}
+.link-wa{font-family:var(--sans)}
+/* 13/12 23h: link "Pular para o conteúdo", escondido até receber o foco do teclado */
+.pular{position:absolute;left:var(--gutter);top:-100px;z-index:50;background:var(--papel);color:var(--roxo-ink);font-weight:700;padding:.6rem .9rem;border:2px solid var(--roxo);text-decoration:none}
+.pular:focus{top:.5rem}
+/* 13/12 23h: bloco "Adquirentes e Pix que funcionam no nosso TEF" (Soluções): C6 Pay e C6 Bank em destaque, com fundo de cupom */
+.destaque-c6{margin-bottom:1.6rem}
+.destaque-c6 li{background:var(--cupom);padding-inline:1rem}
+.destaque-c6 b{font-size:1.1rem}
+.form .consent{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;color:var(--tinta-2);font-size:.95rem}
+.form .consent input{width:20px;height:20px;min-height:0;flex:none;margin:.15rem 0 0;accent-color:var(--roxo)}
 </style>
 <meta name="robots" content="noindex">
 <style>
+/* 13/12/2026 (SIT-05): o formulário no mesmo tema claro das outras páginas (bloco "tema" acima, copiado de _src/inicio/inicio.css
+   por montar_inicio.py), sempre claro, mesmo com o aparelho no modo escuro. Os nomes antigos de cor apontam para as cores novas;
+   campos, envio, ref, UTM e medição não mudaram. */
+:root{--ground:var(--papel);--surface:var(--papel);--line:var(--fio);--ink:var(--tinta);--ink-2:var(--tinta-2);--ink-3:var(--tinta-2);
+  --indigo:var(--roxo);--indigo-ink:var(--roxo-ink);--indigo-tint:var(--selo);--indigo-soft:#C4B5EC;--ambar:#B45309;--ambar-tint:#FDF3E7;
+  --petroleo:var(--sucesso);--font-display:var(--sans);--radius:3px;--erro:#B42318}
 .top .btn-primary{display:none}
+.pf .eyebrow{font-family:var(--mono);font-size:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--roxo-ink)}
+.pf .btn-ghost{background:transparent;border:1px solid var(--indigo-soft)}
 .pf section{padding-block:clamp(1.5rem,5vw,3.5rem)}
-/* 17/10/2026: o formulário inteiro no tema escuro do site, inclusive os controles nativos (opções, caixas, lista, setas dos números) */
-.pf,.pf input,.pf select,.pf textarea{color-scheme:dark}
+.pf,.pf input,.pf select,.pf textarea{color-scheme:light}
 .pf a:not(.btn){color:var(--indigo-ink)}
 .pf select option{background:var(--surface);color:var(--ink)}
 .pf input:-webkit-autofill,.pf input:-webkit-autofill:hover,.pf input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 1000px var(--surface) inset;caret-color:var(--ink);transition:background-color 9999s}
 .pf input::placeholder{color:var(--ink-3);opacity:1}
 .pf-wrap{max-width:640px}
 .pf-passo{display:grid;gap:1.1rem}
-.pf-passo h1{font-size:clamp(1.7rem,6vw,2.4rem)}
-.pf-destaque{background:var(--indigo-tint);border-left:4px solid var(--indigo);border-radius:10px;padding:.9rem 1rem;font-family:var(--font-display);font-weight:600;color:var(--ink);font-size:1.02rem}
+.pf-passo h1,.pf-passo .pf-titulo{font-size:clamp(1.7rem,6vw,2.4rem)} /* 13/12 23h: um só título principal (h1, etapa 1); as outras telas usam h2 com o mesmo tamanho */
+.pf-titulo{font-weight:850;letter-spacing:-0.035em;line-height:1.02}
+.pf-destaque{background:var(--indigo-tint);border-left:4px solid var(--indigo);border-radius:var(--radius);padding:.9rem 1rem;font-family:var(--font-display);font-weight:600;color:var(--ink);font-size:1.02rem}
 .pf form{display:grid;gap:1.05rem}
 .pf .campo{display:grid;gap:.35rem}
 .pf label,.pf legend{font-weight:600;color:var(--ink)}
 .pf .dica{color:var(--ink-3);font-size:.9rem}
-.pf input[type=text],.pf input[type=email],.pf input[type=tel],.pf input[type=number],.pf select{font:inherit;font-size:1.05rem;width:100%;min-height:50px;padding:.7rem .85rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.pf input[type=text],.pf input[type=email],.pf input[type=tel],.pf input[type=number],.pf select{font:inherit;font-size:1.05rem;width:100%;min-height:50px;padding:.7rem .85rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink)}
 .pf fieldset{border:0;margin:0;padding:0;display:grid;gap:.5rem}
-.pf .opcao{display:flex;gap:.7rem;align-items:flex-start;padding:.8rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-weight:500}
+.pf .opcao{display:flex;gap:.7rem;align-items:flex-start;padding:.8rem .9rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);cursor:pointer;font-weight:500}
 .pf .opcao input{width:20px;height:20px;margin:.15rem 0 0;flex:none;accent-color:var(--indigo)}
 .pf .opcao:has(input:checked){border-color:var(--indigo);background:var(--indigo-tint)}
 .pf .consent{font-weight:400;font-size:.95rem;color:var(--ink-2)}
-.pf .aviso-optin{color:var(--ink-2);font-size:.9rem;margin:.2rem 0 .9rem}
-.pf .erro{color:#C0392B;font-size:.92rem;font-weight:600;margin:0}
+.pf .optin{margin-top:.55rem}
+.pf .erro{color:var(--erro);font-size:.92rem;font-weight:600;margin:0}
 .pf .erro:empty{display:none}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pf .erro{color:#FF8A7A}}
-:root[data-theme="dark"] .pf .erro{color:#FF8A7A}
-.pf [aria-invalid="true"]{border-color:#C0392B!important}
+.pf [aria-invalid="true"]{border-color:var(--erro)!important}
 .pf .btn{justify-content:center;min-height:52px;font-size:1.02rem}
 .pf .btn-primary[disabled]{cursor:progress;transform:none}
 .pf .btn-ghost{color:var(--indigo-ink);border-color:var(--indigo-soft)}
@@ -140,6 +321,7 @@ footer .legal a{text-decoration:underline}
 .pf .acoes{display:grid;gap:.75rem}
 @media (min-width:600px){.pf .acoes{grid-template-columns:auto auto;justify-content:start}}
 .pf .aviso{color:var(--ink-2);font-size:.95rem}
+.pf .aviso-contato{color:var(--ink-2);font-size:.92rem;margin:0} /* 16/12 (Rodrigo, 15/12 23h56): aceite de contato pelos termos, sem caixa; o envio não muda */
 .pf .status{color:var(--ink);font-weight:600}
 .pf .status:empty{display:none}
 .pf .empresa{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;display:grid;gap:.5rem}
@@ -153,37 +335,39 @@ footer .legal a{text-decoration:underline}
 .pf .grupo{display:grid;gap:1.05rem;padding-top:1rem;border-top:1px solid var(--line)}
 .pf .grupo-t{font-size:1.05rem;color:var(--ink)}
 .pf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.pf .sugestao{background:var(--ambar-tint);border-left:4px solid var(--ambar);border-radius:10px;padding:.8rem .9rem;display:grid;gap:.6rem;color:var(--ink)}
+.pf .sugestao{background:var(--ambar-tint);border-left:4px solid var(--ambar);border-radius:var(--radius);padding:.8rem .9rem;display:grid;gap:.6rem;color:var(--ink)}
 .pf .sugestao .acoes{grid-template-columns:auto auto;justify-content:start}
 .pf .sugestao .btn{min-height:44px;font-size:.95rem;padding:.55rem 1rem}
 .pf [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Antere, página inicial"><img class="logo-light" src="assets/logo-h-light.png" alt="Antere" width="560" height="178"><img class="logo-dark" src="assets/logo-h-dark.png" alt="" aria-hidden="true" width="560" height="178"></a>
+  <a class="brand" href="index.html" aria-label="Antere, página inicial"><img class="logo-light" src="assets/logo-h-light.png" alt="Antere" width="560" height="178"></a>
   <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="menu" id="menu" aria-label="Principal"><a href="index.html">Home</a><a href="como-funciona.html">Como funciona</a><a href="solucoes.html">Soluções</a><a href="calculadora.html">Calculadora</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a></nav>
   <a class="btn btn-primary" href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional">Quero minha proposta</a>
 </div></header>
 
-<main class="pf">
+<main class="pf" id="conteudo">
 <section><div class="wrap pf-wrap">
 
 <div class="pf-passo" id="pf-e1">
   <span class="eyebrow">Etapa 1 de 2</span>
   <h1 tabindex="-1">Quero minha proposta</h1>
-  <p class="pf-destaque">C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis e ilimitado.</p>
+  <p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>
   <form id="f1" novalidate>
     <div class="campo"><label for="f-nome">Nome completo</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required><p class="erro" id="e-nome"></p></div>
-    <div class="campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required><p class="erro" id="e-whatsapp"></p></div>
+    <div class="campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required><p class="erro" id="e-whatsapp"></p>
+      <label class="opcao consent optin"><input type="checkbox" id="f-optin" name="optin_whatsapp"> <span id="t-optin">Quero receber a proposta e o acompanhamento da Antere pelo WhatsApp</span></label></div>
     <div class="campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required><span class="dica">A proposta chega neste e-mail.</span><p class="erro" id="e-email"></p>
       <div class="sugestao" id="sug-email" role="status" aria-live="polite" hidden><span>Você quis dizer <strong id="sug-texto"></strong>?</span><div class="acoes"><button class="btn btn-primary" type="button" id="sug-sim">Sim, trocar</button><button class="btn btn-ghost" type="button" id="sug-nao">Não, está certo</button></div></div></div>
     <div class="campo"><label for="f-cnpj">CNPJ</label><input id="f-cnpj" name="cnpj" type="text" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" required><p class="erro" id="e-cnpj"></p></div>
     <fieldset class="campo" id="g-produtos"><legend>O que você procura?</legend><span class="dica">Marque uma ou mais opções.</span>
       <label class="opcao"><input type="checkbox" name="produtos" value="tef"> TEF integrado ao caixa</label>
-      <label class="opcao"><input type="checkbox" name="produtos" value="c6pay"> C6 Pay: crédito a partir de 1,84% recebendo em 31 dias, débito a partir de 0,82% e Pix grátis</label>
+      <label class="opcao"><input type="checkbox" name="produtos" value="c6pay"> C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%</label>
       <label class="opcao"><input type="checkbox" name="produtos" value="link"> Link de pagamento / pagamento online</label>
       <label class="opcao"><input type="checkbox" name="produtos" value="pdvet"> Sistema PDV (PDVet)</label>
       <p class="aviso" id="n-c6tef" hidden>O C6 Pay é oferecido junto com o TEF integrado ao caixa.</p>
@@ -192,7 +376,7 @@ footer .legal a{text-decoration:underline}
     <div class="campo"><label class="opcao consent"><input type="checkbox" id="f-lgpd" name="consentimento_lgpd" required> <span>Concordo com o uso dos meus dados para elaboração da proposta, conforme a LGPD e a <a href="https://legal.antere.com.br/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label><p class="erro" id="e-consentimento_lgpd"></p></div>
     <label class="hp" aria-hidden="true">Site<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     <p class="status" id="s1" role="status" aria-live="polite"></p>
-    <p class="aviso-optin" id="t-optin">Ao solicitar a proposta, você concorda em receber as comunicações da Antere sobre ela por e-mail e por WhatsApp. Para parar, responda SAIR a qualquer mensagem.</p>
+    <p class="aviso-contato" id="t-contato">Ao enviar, você aceita receber contato da Antere por e-mail, telefone e WhatsApp. Veja os <a href="https://legal.antere.com.br/termos.html#comunicacao" target="_blank" rel="noopener">termos</a>.</p>
     <div class="acoes"><button class="btn btn-primary" type="submit" id="b1">Continuar</button></div>
   </form>
   <p><a class="btn btn-ghost" data-wa="formulario_etapa1" href="https://wa.me/5511955032670?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Antere" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
@@ -200,14 +384,14 @@ footer .legal a{text-decoration:underline}
 
 <div class="pf-passo" id="pf-pdvet" hidden>
   <span class="eyebrow">Sistema PDV (PDVet)</span>
-  <h1 tabindex="-1">Seu contato está registrado.</h1>
+  <h2 class="pf-titulo" tabindex="-1">Seu contato está registrado.</h2>
   <p class="lede">Para conhecer e contratar o sistema PDV, continue no formulário da PDVet.</p>
   <div class="acoes"><a class="btn btn-primary" id="l-pdvet" href="https://portal.pdvet.com.br/cadastro" rel="noopener">Continuar no site da PDVet</a></div>
 </div>
 
 <div class="pf-passo" id="pf-e2" hidden>
   <span class="eyebrow">Etapa 2 de 2</span>
-  <h1 tabindex="-1">Falta pouco para sua proposta</h1>
+  <h2 class="pf-titulo" tabindex="-1">Falta pouco para sua proposta</h2>
   <form id="f2" novalidate>
     <div class="empresa" id="bloco-empresa">
       <strong>Sua empresa (consultada pelo CNPJ)</strong>
@@ -245,7 +429,7 @@ footer .legal a{text-decoration:underline}
 
 <div class="pf-passo" id="pf-fim" hidden>
   <span class="eyebrow">Pronto</span>
-  <h1 tabindex="-1">Sua proposta foi enviada.</h1>
+  <h2 class="pf-titulo" tabindex="-1">Sua proposta foi enviada.</h2>
   <p class="lede" id="t-fim">Enviamos para <strong id="v-email"></strong>. Se não encontrar na caixa de entrada, procure também nas pastas Spam e Promoções.</p>
   <p class="aviso" id="t-escalonar" hidden>Pelo volume informado, um consultor vai falar com você para ajustar a proposta.</p>
   <div class="empresa" id="pdvet-adicional" hidden><strong>Você também marcou o Sistema PDV (PDVet).</strong><p class="aviso">Para conhecer e contratar o sistema PDV, continue no formulário da PDVet.</p><div class="acoes"><a class="btn btn-ghost" id="l-pdvet-adicional" href="https://portal.pdvet.com.br/cadastro" rel="noopener">Continuar no site da PDVet</a></div></div>
@@ -256,7 +440,7 @@ footer .legal a{text-decoration:underline}
 </main>
 
 <footer><div class="wrap">
-  <div class="slogan"><img class="logo-light" src="assets/logo-slogan-light.png" alt="Antere. Automação comercial, do caixa ao pagamento." width="720" height="186" loading="lazy"><img class="logo-dark" src="assets/logo-slogan-dark.png" alt="" aria-hidden="true" width="720" height="186" loading="lazy"></div>
+  <div class="slogan"><img class="logo-light" src="assets/logo-slogan-light.png" alt="Antere. Automação comercial, do caixa ao pagamento." width="720" height="186" loading="lazy"></div>
   <div class="cols">
     <a href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional">Solicitar proposta</a>
     <a href="como-funciona.html">Como funciona</a>
@@ -265,7 +449,8 @@ footer .legal a{text-decoration:underline}
     <a href="sobre.html">Sobre</a>
     <a href="contato.html">Contato</a>
     <a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>
-    <a href="https://legal.antere.com.br/termos.html">Termos de uso</a>
+    <a href="https://legal.antere.com.br/termos.html">Termos de Serviço</a>
+    <a href="https://www.instagram.com/antere.oficial/" target="_blank" rel="noopener">Instagram</a>
   </div>
   <div class="legal">Antere é uma marca de F de Carvalho Spahn Consultoria em Tecnologia da Informação Ltda — CNPJ 48.689.407/0001-02. Tratamos seus dados conforme a LGPD e a nossa <a href="https://legal.antere.com.br/privacidade.html">Política de Privacidade</a>.</div>
 </div></footer>
@@ -366,7 +551,7 @@ function origem(){var o={};ORIG.forEach(function(k){var v=q.get(k)||(g&&g[k])||'
 var $=function(id){return document.getElementById(id)};
 var st={};try{st=JSON.parse(window.sessionStorage.getItem(K)||'{}')||{}}catch(e){st={}}
 function salva(){try{window.sessionStorage.setItem(K,JSON.stringify(st))}catch(e){}}
-function mostra(id){['pf-e1','pf-pdvet','pf-e2','pf-fim'].forEach(function(x){$(x).hidden=(x!==id)});window.scrollTo(0,0);var h=$(id).querySelector('h1');if(h)h.focus({preventScroll:true})}
+function mostra(id){['pf-e1','pf-pdvet','pf-e2','pf-fim'].forEach(function(x){$(x).hidden=(x!==id)});window.scrollTo(0,0);var h=$(id).querySelector('h1,h2');if(h)h.focus({preventScroll:true})}
 var MSG={nome:{obrigatorio:'Informe seu nome completo.',invalido:'Informe seu nome completo.'},whatsapp:{obrigatorio:'Informe seu WhatsApp com DDD.',invalido:'Confira o WhatsApp: use o DDD e o número.'},
  email:{obrigatorio:'Informe seu e-mail.',invalido:'Confira o e-mail.',dominio_sem_email:'Esse endereço não recebe e-mail. Confira o que vem depois do @.'},cnpj:{obrigatorio:'Informe o CNPJ.',invalido:'Confira o CNPJ: os números não batem.'},
  caixas:{obrigatorio:'Informe o número de caixas.',invalido:'Use um número de 1 a 999.'},
@@ -394,20 +579,10 @@ $('f1').addEventListener('change',function(e){if(e.target&&e.target.name==='prod
 $('f-whatsapp').addEventListener('input',function(){this.value=mZap(this.value)});
 function marcados(f,n){var r=[],cs=f.querySelectorAll('input[name="'+n+'"]:checked');for(var i=0;i<cs.length;i++)r.push(cs[i].value);return r}
 function radio(f,n){var r=f.querySelector('input[name="'+n+'"]:checked');return r?r.value:''}
-function envia(url,corpo){var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},ESPERA):0;
+function envia(url,corpo){var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},30000):0;
  return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),signal:c?c.signal:undefined})
   .then(function(r){clearTimeout(t);return r.json().catch(function(){return{}}).then(function(j){return{status:r.status,j:j||{}}})},function(e){clearTimeout(t);throw e})}
 var FALHA='Não foi possível enviar agora. Tente de novo em instantes ou fale com a gente no WhatsApp.';
-/* AUT-52 (12/11/2026): a tela espera até 60 s ("Estamos preparando sua proposta"). Sem resposta no prazo, sem rede no meio do envio ou
-   com erro do servidor, o pedido pode ter chegado: mostra "Recebemos seu pedido" e não deixa reenviar (evita lead em dobro).
-   "Não foi possível enviar" só quando é certo que nada saiu (sem internet antes de enviar). 422 e 429 seguem como antes. */
-/* Opt-in embutido (27/11/2026, aprovado pelo Rodrigo): o envio da etapa 1 vale como aceite das comunicações sobre a proposta por e-mail
-   e por WhatsApp (texto junto do botão, #t-optin). Vai optin_whatsapp=true e o texto (compatível com o n8n de hoje) e a versão do texto;
-   data e hora ficam com o servidor. Trocar OPTIN_VERSAO sempre que o texto mudar. */
-var OPTIN_VERSAO='site-v2-2711';
-var ESPERA=60000,PREPARANDO='Estamos preparando sua proposta…',SEM_REDE='Você está sem internet. Confira a conexão e tente de novo.';
-function semRede(){return navigator.onLine===false}
-function recebido(){st={};salva();mostra('pf-fim');$('pf-fim').querySelector('h1').textContent='Recebemos seu pedido.';$('t-fim').textContent='Vamos falar com você em instantes.';$('pdvet-adicional').hidden=true}
 function conversao(){if(typeof window.gtag==='function'){try{window.gtag('event','conversion',{send_to:SEND_TO})}catch(e){}}}
 
 // ---------- e-mail: sugestão de correção (o lead confirma) e dados do lead cadastrado
@@ -438,8 +613,8 @@ var cad=null;
 
 // ---------- etapa 1
 var f1=$('f1'),b1=$('b1'),s1=$('s1');
-f1.addEventListener('submit',function(e){e.preventDefault();if(b1.disabled)return;limpaErros(f1);s1.textContent='';
- var c={nome:f1.nome.value.trim(),whatsapp:f1.whatsapp.value.trim(),email:f1.email.value.trim(),cnpj:dig(f1.cnpj.value),caixas:f1.caixas.value.trim(),produtos:marcados(f1,'produtos'),consentimento_lgpd:$('f-lgpd').checked,optin_whatsapp:true,optin_whatsapp_texto:$('t-optin').textContent,optin_versao:OPTIN_VERSAO,website:f1.website.value};
+f1.addEventListener('submit',function(e){e.preventDefault();limpaErros(f1);s1.textContent='';
+ var c={nome:f1.nome.value.trim(),whatsapp:f1.whatsapp.value.trim(),email:f1.email.value.trim(),cnpj:dig(f1.cnpj.value),caixas:f1.caixas.value.trim(),produtos:marcados(f1,'produtos'),consentimento_lgpd:$('f-lgpd').checked,optin_whatsapp:$('f-optin').checked,optin_whatsapp_texto:$('t-optin').textContent,website:f1.website.value};
  var er=[];
  if(c.nome.length<2||!/[A-Za-zÀ-ÿ]/.test(c.nome))er.push({campo:'nome',erro:c.nome?'invalido':'obrigatorio'});
  if(!zapOk(c.whatsapp))er.push({campo:'whatsapp',erro:c.whatsapp?'invalido':'obrigatorio'});
@@ -452,16 +627,14 @@ f1.addEventListener('submit',function(e){e.preventDefault();if(b1.disabled)retur
  if(confereEmail()){$('sug-email').scrollIntoView({block:'center'});$('sug-sim').focus();return}
  if(temTef)c.caixas=cx;var o=origem();for(var k in o)c[k]=o[k];
  if(cad){c.lead_id_cadastro=cad.lead_id;c.token_cadastro=cad.token;c.email_alterado=c.email.toLowerCase()!==cad.email.toLowerCase()}
- if(semRede()){s1.textContent=SEM_REDE;return}
- b1.disabled=true;s1.textContent=PREPARANDO;
- envia(E1,c).then(function(x){var j=x.j;s1.textContent='';
+ b1.disabled=true;s1.textContent='Enviando e consultando o CNPJ…';
+ envia(E1,c).then(function(x){var j=x.j;b1.disabled=false;s1.textContent='';
   if(x.status===200&&j.ok){
    if(j.proximo==='pdvet'){conversao();$('l-pdvet').href=(j.url&&/^https:\/\//.test(j.url))?j.url:PDVET;mostra('pf-pdvet');return}
    if(j.proximo==='etapa2'&&j.lead_id&&j.pedido_token){conversao();st.lead_id=j.lead_id;st.pedido_token=j.pedido_token;st.produtos=(Array.isArray(j.produtos)&&j.produtos.length)?j.produtos:c.produtos;st.adicional=(Array.isArray(j.interesse_adicional)&&j.interesse_adicional.indexOf('pdvet')>=0)?((j.url_pdvet&&/^https:\/\//.test(j.url_pdvet))?j.url_pdvet:PDVET):'';st.email=c.email;st.cnpj=c.cnpj;st.empresa=j.empresa||{};salva();preparaE2();mostra('pf-e2');return}
    mostra('pf-fim');$('t-fim').textContent='Recebemos seus dados. Nossa equipe comercial entra em contato.';return}
-  if(x.status===422&&j.erros){b1.disabled=false;marca(j.erros);j.erros.forEach(function(y){if(y.campo==='email'&&y.sugestao){var sg=String(y.sugestao),v=$('f-email').value.trim();mostraSugestao(v,sg.indexOf('@')>0?sg:v.slice(0,v.lastIndexOf('@')+1)+sg)}});return}
-  if(x.status===429){b1.disabled=false;s1.textContent=j.mensagem||FALHA;return}
-  recebido()}).catch(function(){s1.textContent='';recebido()})});
+  if(x.status===422&&j.erros){marca(j.erros);j.erros.forEach(function(y){if(y.campo==='email'&&y.sugestao){var sg=String(y.sugestao),v=$('f-email').value.trim();mostraSugestao(v,sg.indexOf('@')>0?sg:v.slice(0,v.lastIndexOf('@')+1)+sg)}});return}
+  s1.textContent=j.mensagem||FALHA}).catch(function(){b1.disabled=false;s1.textContent=FALHA})});
 
 // ---------- etapa 2
 var f2=$('f2'),b2=$('b2'),s2=$('s2');
@@ -471,7 +644,7 @@ function preparaE2(){var em=st.empresa||{},conf=em.cnpj_confirmado===true&&em.ra
  else{$('bloco-empresa').hidden=true;$('c-razao').hidden=false;$('f-razao').value='';$('d-razao').textContent='Não conseguimos consultar o CNPJ agora. Digite a razão social da empresa.'}}
 $('b-correto').addEventListener('click',function(){$('acoes-empresa').hidden=true;$('m-correto').hidden=false;$('c-razao').hidden=true;$('f-razao').value=(st.empresa||{}).razao_social||''});
 $('b-corrigir').addEventListener('click',function(){$('acoes-empresa').hidden=true;$('m-correto').hidden=true;$('c-razao').hidden=false;$('d-razao').textContent='Digite a razão social correta.';$('f-razao').focus()});
-f2.addEventListener('submit',function(e){e.preventDefault();if(b2.disabled)return;limpaErros(f2);s2.textContent='';
+f2.addEventListener('submit',function(e){e.preventDefault();limpaErros(f2);s2.textContent='';
  // 17/10 (Rodrigo): os produtos vêm da etapa 1; a etapa 2 pede os campos dos produtos escolhidos (C6 Pay e link)
  // 18/10 (Rodrigo): sistema PDV e lojas só com TEF; os produtos ficam no pedido da etapa 1 (não vão de novo)
  var p=st.produtos||[],c={lead_id:st.lead_id,pedido_token:st.pedido_token,razao_social:$('f-razao').value.trim(),website:f2.website.value},er=[];
@@ -483,14 +656,12 @@ f2.addEventListener('submit',function(e){e.preventDefault();if(b2.disabled)retur
  if(p.indexOf('link')>=0){c.faixa_link=$('f-faixa').value;if(!c.faixa_link)er.push({campo:'faixa_link',erro:'obrigatorio'})}
  if(er.length){marca(er);return}
  if(CONTA_PJ)c.conta_pj_c6=CONTA_PJ;
- if(semRede()){s2.textContent=SEM_REDE;return}
- b2.disabled=true;s2.textContent=PREPARANDO;
- envia(E2,c).then(function(x){var j=x.j;s2.textContent='';
+ b2.disabled=true;s2.textContent='Enviando…';
+ envia(E2,c).then(function(x){var j=x.j;b2.disabled=false;s2.textContent='';
   if((x.status===200&&j.ok)||j.erro==='ja_enviado'){$('v-email').textContent=j.email||st.email||'';$('t-escalonar').hidden=!j.escalonar;var up=(Array.isArray(j.interesse_adicional)&&j.interesse_adicional.indexOf('pdvet')>=0&&j.url_pdvet&&/^https:\/\//.test(j.url_pdvet))?j.url_pdvet:st.adicional;$('pdvet-adicional').hidden=!up;if(up)$('l-pdvet-adicional').href=up;st={};salva();mostra('pf-fim');return}
-  if(x.status===422&&j.erros){b2.disabled=false;if(j.erros.some(function(y){return y.erro==='c6pay_sem_tef'})){s2.textContent=MSG.produtos.c6pay_sem_tef+' Volte à etapa 1 para ajustar.';return}marca(j.erros);return}
-  if(j.erro==='pedido_nao_encontrado'){b2.disabled=false;st={};salva();s2.textContent='Não encontramos seu pedido. Preencha a etapa 1 de novo.';setTimeout(function(){b1.disabled=false;mostra('pf-e1')},2500);return}
-  if(x.status===429){b2.disabled=false;s2.textContent=j.mensagem||FALHA;return}
-  recebido()}).catch(function(){s2.textContent='';recebido()})});
+  if(x.status===422&&j.erros){if(j.erros.some(function(y){return y.erro==='c6pay_sem_tef'})){s2.textContent=MSG.produtos.c6pay_sem_tef+' Volte à etapa 1 para ajustar.';return}marca(j.erros);return}
+  if(j.erro==='pedido_nao_encontrado'){st={};salva();s2.textContent='Não encontramos seu pedido. Preencha a etapa 1 de novo.';setTimeout(function(){mostra('pf-e1')},2500);return}
+  s2.textContent=j.mensagem||FALHA}).catch(function(){b2.disabled=false;s2.textContent=FALHA})});
 
 if(st.lead_id&&st.pedido_token&&st.produtos){preparaE2();mostra('pf-e2')}else if(st.lead_id){st={};salva()}
 })();

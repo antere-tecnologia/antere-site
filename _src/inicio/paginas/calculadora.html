@@ -1,0 +1,55 @@
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Quanto sua empresa pode economizar?</h1>
+    <p class="lede">Compare o que você paga hoje com as taxas do C6 Pay. É só uma simulação: nada é enviado.</p>
+    <p class="publico">Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>
+  </div>
+  <figure class="hero-cupom" aria-label="Exemplo ilustrativo de venda integrada: o valor do PDV chega igual ao terminal">
+    <div class="cupom" role="img" aria-label="Caixa 01, venda 04821: valor no PDV R$ 86,40, valor no terminal R$ 86,40, status do TEF aprovada">
+      <div class="cab-cupom"><span>CAIXA 01</span><span>VENDA #04821</span></div>
+      <div class="l"><span>VALOR NO PDV</span><span>R$ 86,40</span></div>
+      <div class="l"><span>VALOR NO TERMINAL</span><span>R$ 86,40</span></div>
+      <div class="l"><span>STATUS DO TEF</span><span class="ok">APROVADA</span></div>
+      <p class="nota">valor enviado pelo PDV, sem redigitação no terminal</p>
+      <svg class="barras" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true" fill="currentColor"><rect x="0" width="3" height="34"/><rect x="6" width="2" height="34"/><rect x="9" width="1" height="34"/><rect x="11" width="1" height="34"/><rect x="14" width="3" height="34"/><rect x="19" width="1" height="34"/><rect x="22" width="1" height="34"/><rect x="25" width="1" height="34"/><rect x="27" width="3" height="34"/><rect x="33" width="2" height="34"/><rect x="36" width="1" height="34"/><rect x="39" width="1" height="34"/><rect x="42" width="1" height="34"/><rect x="45" width="2" height="34"/><rect x="49" width="1" height="34"/><rect x="53" width="1" height="34"/><rect x="55" width="3" height="34"/><rect x="60" width="1" height="34"/><rect x="64" width="2" height="34"/><rect x="67" width="3" height="34"/><rect x="73" width="1" height="34"/><rect x="77" width="1" height="34"/><rect x="80" width="1" height="34"/><rect x="83" width="2" height="34"/><rect x="88" width="1" height="34"/><rect x="92" width="2" height="34"/><rect x="96" width="3" height="34"/><rect x="101" width="2" height="34"/><rect x="105" width="3" height="34"/><rect x="110" width="1" height="34"/><rect x="112" width="1" height="34"/><rect x="116" width="3" height="34"/><rect x="121" width="1" height="34"/><rect x="123" width="3" height="34"/><rect x="128" width="3" height="34"/><rect x="133" width="1" height="34"/><rect x="136" width="1" height="34"/><rect x="140" width="1" height="34"/><rect x="142" width="1" height="34"/><rect x="145" width="1" height="34"/><rect x="149" width="2" height="34"/><rect x="153" width="1" height="34"/><rect x="155" width="3" height="34"/><rect x="160" width="3" height="34"/><rect x="164" width="3" height="34"/><rect x="170" width="2" height="34"/><rect x="175" width="2" height="34"/><rect x="179" width="2" height="34"/><rect x="182" width="1" height="34"/><rect x="184" width="2" height="34"/><rect x="189" width="1" height="34"/><rect x="193" width="1" height="34"/><rect x="197" width="2" height="34"/><rect x="201" width="1" height="34"/><rect x="205" width="2" height="34"/><rect x="209" width="3" height="34"/><rect x="213" width="1" height="34"/><rect x="217" width="3" height="34"/><rect x="222" width="3" height="34"/><rect x="227" width="3" height="34"/><rect x="231" width="1" height="34"/><rect x="234" width="2" height="34"/><rect x="237" width="1" height="34"/><rect x="240" width="3" height="34"/><rect x="244" width="3" height="34"/><rect x="250" width="1" height="34"/><rect x="252" width="1" height="34"/><rect x="255" width="1" height="34"/><rect x="258" width="1" height="34"/><rect x="261" width="1" height="34"/><rect x="264" width="1" height="34"/><rect x="268" width="1" height="34"/><rect x="271" width="3" height="34"/><rect x="277" width="1" height="34"/><rect x="279" width="1" height="34"/><rect x="282" width="3" height="34"/><rect x="287" width="1" height="34"/><rect x="290" width="2" height="34"/><rect x="294" width="1" height="34"/><rect x="296" width="1" height="34"/><rect x="299" width="1" height="34"/></svg>
+    </div>
+    <figcaption class="legenda">Exemplo ilustrativo. Não é um comprovante.</figcaption>
+  </figure>
+</div></section>
+
+<section id="simulador"><div class="wrap">
+  <h2>Simule com os seus números</h2>
+  <div class="calc">
+    <form id="calc-form" onsubmit="event.preventDefault();calcular();">
+      <fieldset class="modo"><legend class="rotulo">Recebimento</legend>
+        <div class="toggle-group" role="radiogroup" aria-label="Modo de recebimento">
+          <button type="button" class="toggle-opt active" id="opt-d1" role="radio" aria-checked="true" onclick="setRecebimento('D1')">D+1 com antecipação<span class="desc">recebe rápido</span></button>
+          <button type="button" class="toggle-opt" id="opt-d31" role="radio" aria-checked="false" onclick="setRecebimento('D31')">D+31 sem antecipação<span class="desc">taxa menor</span></button>
+        </div>
+      </fieldset>
+      <ol class="linhas-calc">
+        <li><span class="n">[01]</span><b>Débito</b><label for="fatDebito">Vendas no mês<input type="text" id="fatDebito" inputmode="decimal" autocomplete="off" data-leitura="valor" oninput="atualizarFaixa()"></label><label for="taxaDebito">Taxa atual (%)<input type="text" id="taxaDebito" inputmode="decimal" autocomplete="off" data-leitura="taxa"></label></li>
+        <li><span class="n">[02]</span><b>Crédito à vista</b><label for="fatCredito">Vendas no mês<input type="text" id="fatCredito" inputmode="decimal" autocomplete="off" data-leitura="valor" oninput="atualizarFaixa()"></label><label for="taxaCredito">Taxa atual (%)<input type="text" id="taxaCredito" inputmode="decimal" autocomplete="off" data-leitura="taxa"></label></li>
+        <li><span class="n">[03]</span><b>Crédito parcelado (até 6x)</b><label for="fatParcelado">Vendas no mês<input type="text" id="fatParcelado" inputmode="decimal" autocomplete="off" data-leitura="valor" oninput="atualizarFaixa()"></label><label for="taxaParcelado">Taxa atual (%)<input type="text" id="taxaParcelado" inputmode="decimal" autocomplete="off" data-leitura="taxa"></label></li>
+        <li><span class="n">[04]</span><b>Pix</b><label for="fatPix">Recebido no mês<input type="text" id="fatPix" inputmode="decimal" autocomplete="off" data-leitura="valor"></label><label for="taxaPix">Tarifa atual (%, se houver)<input type="text" id="taxaPix" inputmode="decimal" autocomplete="off" data-leitura="taxa" data-zero-vale="1"></label></li>
+      </ol>
+      <button class="btn btn-sec" type="submit" id="btn-calcular">Calcular</button>
+    </form>
+    <aside class="extrato" id="resultado" aria-live="polite">
+      <div class="l"><span>BASE</span><span>débito, crédito e parcelado</span></div>
+      <div class="l"><span>FAIXA</span><span id="tierNote">pelo total em cartão</span></div>
+      <div class="l"><span>RECEBIMENTO</span><span id="calc-modo">D+1</span></div>
+      <div class="l"><span>TABELA</span><span>C6 Pay vigente</span></div>
+      <div class="res"><span class="rotulo">Economia estimada</span>
+        <span id="calc-estado" class="vazio">Preencha os campos para simular.</span>
+        <div class="valores" id="calc-valores" hidden><span>por mês <b class="mono" id="econMensal">—</b></span><span>por ano <b class="mono" id="econAnual">—</b></span></div>
+      </div>
+      <p class="pix-note" id="pixNote" hidden></p>
+      <small>Estimativa sujeita a análise. As condições para a sua operação vêm na proposta.</small>
+      <details class="condicoes"><summary>Ver condições</summary><p>Simulação com base na tabela oficial de taxas C6 Pay vigente (débito, crédito à vista e parcelado até 6x), com a faixa de taxa aplicada automaticamente conforme seu volume mensal em cartão (até R$ 8 mil, de R$ 8 mil a R$ 30 mil, ou acima de R$ 30 mil). Vendas parceladas de 7 a 12x têm taxa ligeiramente diferente da usada nesta simulação, e o adicional por parcela do recebimento D+1 será detalhado na sua proposta personalizada. Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p></details>
+      {{CTAS:calculadora}}
+    </aside>
+  </div>
+</div></section>
+</main>
