@@ -43,12 +43,13 @@ Compare a lista da Cloudflare com o arquivo exportado da GoDaddy e com a tabela 
 | SRV | `_autodiscover._tcp` | `0 0 443 autodiscover.secureserver.net` | — |
 | MX | `send` | `10 feedback-smtp.sa-east-1.amazonses.com` | — |
 | TXT | `send` | `v=spf1 include:dc-fd741b8612._spfm.send.antere.com.br ~all` | — |
+| TXT | `dc-fd741b8612._spfm.send` | `v=spf1 include:amazonses.com ~all` (o par do SPF do Resend; faltava no inventário, corrigido em 23/12) | — |
 | TXT | `resend._domainkey` | `p=…` (inteira) | — |
 | CNAME | `links` | `links1.resend-dns.com` | DNS only |
 | TXT | `contato` | `brevo-code:…` | — |
 | CNAME | `brevo1._domainkey.contato` e `brevo2._domainkey.contato` | `b1`/`b2.contato-antere-com-br.dkim.brevo.com` | DNS only |
 
-São 19 linhas na Cloudflare (contando cada MX e cada DKIM separado). Tudo que é de e-mail fica **DNS only**. Se o export da GoDaddy tiver um
+São 20 linhas na Cloudflare (contando cada MX e cada DKIM separado). Tudo que é de e-mail fica **DNS only**. Se o export da GoDaddy tiver um
 registro que não está aqui (o inventário achou 24 contra 25 na tela), **pare** e me mande o nome e o tipo antes de seguir.
 
 ### 3. Regra de redirecionamento da raiz para o www, levando o caminho

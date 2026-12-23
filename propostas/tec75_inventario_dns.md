@@ -4,7 +4,9 @@ Levantado na ter 08/12/2026, de manhã, pela sessão do Site, só com leitura (c
 vieram direto dos servidores da GoDaddy, `97.74.102.13` e `173.201.70.13`). Nada foi alterado na GoDaddy nem no Cloudflare.
 Códigos de verificação e chaves aparecem cortados de propósito: os valores completos se copiam da tela da GoDaddy no dia.
 
-**Atenção à contagem:** o DNS não deixa listar a zona inteira; consultei os nomes conhecidos. Achei **24 registros** (contando o SOA).
+**Correção de 23/12:** o registro que faltava (25º da tela da GoDaddy) é o TXT `dc-fd741b8612._spfm.send` (linha 16a). Com ele, são 25.
+
+**Atenção à contagem (08/12):** o DNS não deixa listar a zona inteira; consultei os nomes conhecidos. Achei **24 registros** (contando o SOA).
 A tela da GoDaddy mostra **25**. O Rodrigo compara com a tela e me diz qual falta (ou se a tela não conta o SOA e faltam dois).
 
 ## Registros
@@ -27,6 +29,7 @@ A tela da GoDaddy mostra **25**. O Rodrigo compara com a tela e me diz qual falt
 | 14 | CNAME | `links` | `links1.resend-dns.com` | 3600 | Rastreio de cliques do Resend | Copiar igual, "DNS only" |
 | 15 | MX | `send` | `10 feedback-smtp.sa-east-1.amazonses.com` | 3600 | Retorno (bounce) dos e-mails do Resend | Copiar igual |
 | 16 | TXT | `send` | `v=spf1 include:dc-fd741b8612._spfm.send.antere.com.br ~all` | 3600 | SPF do Resend | Copiar igual |
+| 16a | TXT | `dc-fd741b8612._spfm.send` | `v=spf1 include:amazonses.com ~all` | 3600 | SPF do Resend (o `send` inclui este nome) — **faltava** no levantamento de 08/12; achado em 23/12 | Copiar igual |
 | 17 | TXT | `resend._domainkey` | `p=MIGf…` (chave pública) | 3600 | DKIM do Resend | Copiar igual, inteiro |
 | 18 | TXT | `contato` | `brevo-code:8f1d…` | 3600 | Verificação do domínio na Brevo | Copiar igual |
 | 19 | CNAME | `brevo1._domainkey.contato` | `b1.contato-antere-com-br.dkim.brevo.com` | 1800 | DKIM da Brevo | Copiar igual, "DNS only" |

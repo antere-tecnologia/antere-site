@@ -840,3 +840,11 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
 - **Seg 21/12, 20h40 (Brasília), após o aviso "NS trocados às 14h10" (só leitura):** a troca **não aparece**. RDAP do registro.br: servidores de
   nomes `ns25/ns26.domaincontrol.com`, "last changed" 13/08/2026, status `active`; resolvedores do Cloudflare e do Google: os mesmos NS (TTL 3600).
   Nada caiu: `www` e `legal` 200, raiz `/` → 301 para o `www`, MX iguais. Raiz com caminho segue em 404. A lista pós-troca não foi rodada (nada mudou).
+- **Qua 23/12, 0h16 (Brasília): troca dos servidores de nomes efetivada no registro.br** (pela GoDaddy, provedora do domínio): RDAP com
+  `kimora.ns.cloudflare.com` e `remy.ns.cloudflare.com`, "last changed" 03:16:36Z. Zona na Cloudflare (conta Prismaops, Free): 20 registros (Rodrigo).
+  - **Inventário corrigido:** faltava o TXT `dc-fd741b8612._spfm.send` = `v=spf1 include:amazonses.com ~all` (SPF do Resend; era o 25º da tela).
+    Entrou em `tec75_inventario_dns.md` (linha 16a), em `tec75_zona_cloudflare.txt` (17 registros + 3 à mão = 20) e no passo a passo.
+  - **0h19, propagação em curso:** resolvedores do Cloudflare e do Google ainda com os NS da GoDaddy em cache (TTL 3600). A zona da GoDaddy mudou hoje
+    (SOA `2026122301`): a raiz passou de `15.197.225.128`/`3.33.251.168` (encaminhamento) para `15.197.148.33`/`3.33.130.190`, que servem a **página de
+    estacionamento da GoDaddy** (`/lander`) em vez do 301 para o `www`, para quem ainda consulta a GoDaddy. `www`, `legal` e MX iguais. As consultas DNS
+    diretas (UDP) da sessão são interceptadas pela rede dela (respostas vazias até para `cloudflare.com`): só dá para ler pelos resolvedores públicos.

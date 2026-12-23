@@ -36,6 +36,8 @@ _autodiscover._tcp                  3600  IN  SRV    0 0 443 autodiscover.secure
 ;; --- Resend (e-mails transacionais) ---
 send                                3600  IN  MX     10 feedback-smtp.sa-east-1.amazonses.com.
 send                                3600  IN  TXT    "v=spf1 include:dc-fd741b8612._spfm.send.antere.com.br ~all"
+;; 23/12: faltava no inventário de 08/12 (era o 25º registro da tela da GoDaddy). Sem ele, o SPF do Resend fica quebrado.
+dc-fd741b8612._spfm.send            3600  IN  TXT    "v=spf1 include:amazonses.com ~all"
 links                               3600  IN  CNAME  links1.resend-dns.com.
 
 ;; --- Brevo (e-mails de campanha) ---
