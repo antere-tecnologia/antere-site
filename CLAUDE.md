@@ -33,7 +33,7 @@ montagem das páginas em `_src/inicio/LEIA.md`.
 - **"Quem implanta":** só o nome da empresa, até o Rodrigo passar o termo do contrato com PayGo e C6.
 - **Um botão principal por página** e visual "Operação": fundo branco, sempre claro, sem tema escuro e sem seguir o modo escuro do aparelho.
 - **Razão social:** "F de Carvalho Spahn Consultoria em Tecnologia da Informação Ltda", como no README.
-- **Links do site** em qualquer material: sempre com `www` (o endereço sem `www` dá 404 até a troca de DNS do TEC-75).
+- **Links do site** em qualquer material: sempre com `www` (`https://www.antere.com.br/...`), que é o endereço canônico. O endereço sem `www` redireciona para o `www`, levando o caminho junto.
 - Sem logo do C6, sem símbolo do Pix, sem marcas de terceiros além dos nomes.
 
 ## Dados pessoais e segredos

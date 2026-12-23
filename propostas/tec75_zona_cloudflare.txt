@@ -1,0 +1,50 @@
+;; TEC-75: zona de antere.com.br para importar na Cloudflare (DNS > Records > Import and Export > Import DNS records).
+;; Preparado em 20/12/2026 pela sessão do Site, a partir do inventário de 08/12 (propostas/tec75_inventario_dns.md) e da releitura
+;; pública de 20/12 11h48 (Brasília): os valores de hoje são iguais aos do inventário.
+;;
+;; O QUE FICA DE FORA DESTE ARQUIVO, DE PROPÓSITO:
+;; - NS e SOA: a Cloudflare cria os dela.
+;; - _domainconnect (CNAME da GoDaddy para configuração automática por apps): não se leva.
+;; - Os dois A do encaminhamento da GoDaddy (15.197.225.128 e 3.33.251.168): trocados pelo A "proxied" abaixo + a regra de redirecionamento.
+;; - 3 registros com código ou chave (seguem comentados no fim, sem o valor): verificação da Meta, código da Brevo e DKIM do Resend.
+;;   Copie o valor inteiro da tela da GoDaddy (ou do arquivo exportado de lá) ou confira o que a varredura automática da Cloudflare trouxe.
+;;
+;; "Proxied": a Cloudflare lê a marca "cf_tags=cf-proxied:true" no comentário da linha. Sem a marca, o registro entra como "DNS only".
+;; TTL 1 = "Auto" na Cloudflare.
+
+$ORIGIN antere.com.br.
+$TTL 3600
+
+;; --- Raiz: redirecionamento para o www (ver propostas/tec75_passo_a_passo_cloudflare.md, passo 3) ---
+;; IP de documentação (192.0.2.1): não chega a ser usado, porque a regra responde antes, na borda da Cloudflare. Precisa ser "proxied".
+@                                   1     IN  A      192.0.2.1  ; cf_tags=cf-proxied:true
+
+;; --- Site e páginas legais (Cloudflare Pages), como hoje: "DNS only" ---
+www                                 1     IN  CNAME  antere-site.pages.dev.
+legal                               1     IN  CNAME  antere-legal.pages.dev.
+
+;; --- E-mail das caixas @antere.com.br (GoDaddy) ---
+@                                   3600  IN  MX     0 smtp.secureserver.net.
+@                                   3600  IN  MX     10 mailstore1.secureserver.net.
+@                                   3600  IN  TXT    "v=spf1 include:secureserver.net -all"
+_dmarc                              3600  IN  TXT    "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;"
+secureserver1._domainkey            3600  IN  CNAME  s1.dkim.antere_com_br.a5f.onsecureserver.net.
+secureserver2._domainkey            3600  IN  CNAME  s2.dkim.antere_com_br.a5f.onsecureserver.net.
+email                               3600  IN  CNAME  email.secureserver.net.
+_autodiscover._tcp                  3600  IN  SRV    0 0 443 autodiscover.secureserver.net.
+
+;; --- Resend (e-mails transacionais) ---
+send                                3600  IN  MX     10 feedback-smtp.sa-east-1.amazonses.com.
+send                                3600  IN  TXT    "v=spf1 include:dc-fd741b8612._spfm.send.antere.com.br ~all"
+;; 23/12: faltava no inventário de 08/12 (era o 25º registro da tela da GoDaddy). Sem ele, o SPF do Resend fica quebrado.
+dc-fd741b8612._spfm.send            3600  IN  TXT    "v=spf1 include:amazonses.com ~all"
+links                               3600  IN  CNAME  links1.resend-dns.com.
+
+;; --- Brevo (e-mails de campanha) ---
+brevo1._domainkey.contato           1800  IN  CNAME  b1.contato-antere-com-br.dkim.brevo.com.
+brevo2._domainkey.contato           3600  IN  CNAME  b2.contato-antere-com-br.dkim.brevo.com.
+
+;; --- Com código ou chave: NÃO importar daqui; criar à mão com o valor inteiro copiado da GoDaddy ---
+;; @                    3600  IN  TXT  "facebook-domain-verification=<código da GoDaddy, começa com wvz9>"   (verificação da Meta)
+;; contato              3600  IN  TXT  "brevo-code:<código da GoDaddy, começa com 8f1d>"                     (verificação da Brevo)
+;; resend._domainkey    3600  IN  TXT  "p=<chave pública inteira da GoDaddy, começa com MIGf>"                (DKIM do Resend)
