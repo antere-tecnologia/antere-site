@@ -853,3 +853,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   ainda falha (o proxy da sessão não conecta) e nenhum certificado novo da Cloudflare para `antere.com.br` aparece na transparência de certificados:
   esperado até a zona ficar "Active" e o certificado universal sair (em 07/12, no `www`, levou ~18 minutos). Em HTTP, o 403 visto vem do proxy da
   sessão, não da Cloudflare. Conferência completa no lembrete de 8h10.
+- **Qua 23/12, 0h23 (Brasília), Rodrigo: zona `antere.com.br` Active na Cloudflare** (propagou em ~7 min) e certificado universal Active para
+  `antere.com.br` e `*.antere.com.br`, até 22/03/2027. Conferência rápida da sessão às 0h25 (só leitura): `https://antere.com.br/` → 301
+  `https://www.antere.com.br/`; `/como-funciona` → 301 `…/como-funciona`; `/calculadora.html` → 301 `…/calculadora.html`;
+  `/proposta.html?ref=site_institucional&utm_…` → 301 `https://www.antere.com.br/proposta.html?ref=…&utm_…` (servidor `cloudflare`), final 200.
+  Caminho e query preservados. Lista completa no lembrete de 8h10.
