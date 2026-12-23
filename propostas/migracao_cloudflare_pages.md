@@ -848,3 +848,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     (SOA `2026122301`): a raiz passou de `15.197.225.128`/`3.33.251.168` (encaminhamento) para `15.197.148.33`/`3.33.130.190`, que servem a **página de
     estacionamento da GoDaddy** (`/lander`) em vez do 301 para o `www`, para quem ainda consulta a GoDaddy. `www`, `legal` e MX iguais. As consultas DNS
     diretas (UDP) da sessão são interceptadas pela rede dela (respostas vazias até para `cloudflare.com`): só dá para ler pelos resolvedores públicos.
+- **Qua 23/12, 0h21 (Brasília), decisão do Rodrigo: esperar a propagação** (sem religar o encaminhamento na GoDaddy). Às 0h21 os resolvedores do
+  Cloudflare e do Google já respondem `kimora/remy.ns.cloudflare.com`; raiz A `104.21.24.117`/`172.67.218.96` (proxy da Cloudflare). Raiz em HTTPS
+  ainda falha (o proxy da sessão não conecta) e nenhum certificado novo da Cloudflare para `antere.com.br` aparece na transparência de certificados:
+  esperado até a zona ficar "Active" e o certificado universal sair (em 07/12, no `www`, levou ~18 minutos). Em HTTP, o 403 visto vem do proxy da
+  sessão, não da Cloudflare. Conferência completa no lembrete de 8h10.
