@@ -873,3 +873,10 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     `brevo1/2._domainkey.contato`.
   - Tema claro no modo escuro (fundo branco), capturas `producao_` de celular e computador.
   - Pendente: teste de recebimento de e-mail (envio do Rodrigo).
+- **Qua 23/12, 10h51 (Brasília): PR #17 mesclado pelo Rodrigo (main 546438a).** Entraram a regra nova dos links no `CLAUDE.md` (sempre `www`;
+  a raiz redireciona levando o caminho) e os documentos de `propostas/`. `public/` igual à 9bac9f3. Conferência em produção às 10h52: as 11
+  páginas do `www` e as 3 legais iguais à `main`; raiz `/como-funciona` → 301 para o `www`.
+  - Os 3 commits antigos de código fora da `main` não entraram: frase do WhatsApp (já no ar), opt-in junto do botão (substituído pelo PR #14) e
+    AUT-52. **AUT-52 (espera de 60 s e "Recebemos seu pedido") fica arquivado** por decisão do Rodrigo; rever depois do formulário novo de
+    dom 27/12 (AUT-133), com dados de quantos pedidos passam de 30 s na consulta do CNPJ.
+  - Pendente: teste de recebimento de e-mail (Rodrigo).
