@@ -199,13 +199,13 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await p.click('#b2');
     for (const c of ['sistema_pdv', 'lojas', 'vendas_cartao', 'recebimento', 'faixa_link']) assert.ok((await p.textContent('#e-' + c)).length > 0, c);
     assert.strictEqual(reqs.length, 1);
-    await p.fill('#f-sistema', 'PDVet'); await p.fill('#f-lojas', '2'); await p.selectOption('#f-faixa', '201_600');
+    await p.fill('#f-sistema', 'PDVet'); await p.fill('#f-lojas', '1'); await p.selectOption('#f-faixa', '201_600'); // 25/12: 1 loja (com 2 ou mais é a tela da rede, AUT-156)
     await p.check('input[name=vendas_cartao][value="8_30mil"]'); await p.check('input[name=recebimento][value=d1]');
     assert.match(await p.textContent('#pf-e2'), /Se você parar aqui, tudo bem: nossa equipe comercial entra em contato para completar\./);
     assert.ok(!/me ligue/i.test(await p.textContent('main')));
     await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])');
     const c2 = reqs[1].corpo;
-    assert.deepStrictEqual(c2, { lead_id: 'a'.repeat(24), pedido_token: 'b'.repeat(32), razao_social: 'EMPRESA EXEMPLO LTDA', sistema_pdv: 'PDVet', website: '', lojas: 2, vendas_cartao: '8_30mil', recebimento: 'd1', faixa_link: '201_600' });
+    assert.deepStrictEqual(c2, { lead_id: 'a'.repeat(24), pedido_token: 'b'.repeat(32), razao_social: 'EMPRESA EXEMPLO LTDA', sistema_pdv: 'PDVet', website: '', lojas: 1, vendas_cartao: '8_30mil', recebimento: 'd1', faixa_link: '201_600' });
     assert.ok(!('conta_pj_c6' in c2), 'conta_pj_c6 saiu do contrato em 17/10');
     if (libNova) assert.ok(lib.validarEtapa2(c2, { lead_id: c2.lead_id, pedido_token: c2.pedido_token, procura: 'proposta', produtos: 'tef,c6pay,link,pdvet' }).ok, JSON.stringify(lib.validarEtapa2(c2, { lead_id: c2.lead_id, pedido_token: c2.pedido_token, procura: 'proposta', produtos: 'tef,c6pay,link,pdvet' })));
     assert.strictEqual(await p.textContent('#pf-fim .pf-titulo'), 'Sua proposta foi enviada.');
@@ -240,6 +240,37 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       if (confereLib(c1)) { const v = lib.validarEtapa1(c1); assert.ok(v.ok, JSON.stringify(v)); if ('optin_whatsapp' in v.dados) assert.strictEqual(v.dados.optin_whatsapp, marcar ? 'sim' : '', 'regra optinDoLead da Operação'); }
       await p.fill('#f-sistema', 'Linx'); await p.fill('#f-lojas', '1'); await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])');
       assert.ok(!Object.keys(reqs[1].corpo).some(k => /optin/.test(k)), 'nada muda na etapa 2');
+      await ctx.close();
+    }
+  });
+  await t('formulário (AUT-156, 25/12): rede com 2+ lojas enviadas vê "Nossa equipe vai entrar em contato"; 1 loja, sem TEF, erro ou outro status ficam na tela de hoje', async () => {
+    const casos = [
+      { nome: 'TEF + PDVet, 3 lojas, escalonar', produtos: ['tef', 'pdvet'], lojas: '3', resp: { status: 200, body: { ok: true, status: 'proposta_enviada', email: 'maria@empresa.com.br', escalonar: true, interesse_adicional: ['pdvet'], url_pdvet: 'https://portal.pdvet.com.br/cadastro' } }, rede: true },
+      { nome: 'TEF, 2 lojas', produtos: ['tef'], lojas: '2', resp: { status: 200, body: { ok: true, status: 'proposta_enviada', email: 'maria@empresa.com.br', escalonar: false } }, rede: true },
+      { nome: 'TEF, 1 loja', produtos: ['tef'], lojas: '1', resp: { status: 200, body: { ok: true, status: 'proposta_enviada', email: 'maria@empresa.com.br', escalonar: false } }, rede: false },
+      { nome: 'link sem TEF, campo escondido com 5', produtos: ['link'], escondido: '5', resp: { status: 200, body: { ok: true, status: 'proposta_enviada', email: 'maria@empresa.com.br', escalonar: false } }, rede: false },
+      { nome: 'TEF, 4 lojas, já enviado (409)', produtos: ['tef'], lojas: '4', resp: { status: 409, body: { ok: false, erro: 'ja_enviado', email: 'maria@empresa.com.br' } }, rede: false },
+      { nome: 'TEF, 4 lojas, 200 sem status', produtos: ['tef'], lojas: '4', resp: { status: 200, body: { ok: true, email: 'maria@empresa.com.br', escalonar: false } }, rede: false },
+    ];
+    for (const k of casos) {
+      const base = etapa1Ok(EMP), { ctx, reqs } = await contexto(b, { webhooks: (url, c) => url === E1 ? base(url, c) : k.resp }); const p = await ctx.newPage();
+      await p.goto(BASE + '/proposta.html?previa=1'); await preencheE1(p, k.produtos); await p.click('#b1'); await p.waitForSelector('#pf-e2:not([hidden])');
+      if (k.produtos.includes('tef')) { await p.fill('#f-sistema', 'Linx'); await p.fill('#f-lojas', k.lojas); }
+      if (k.escondido) await p.evaluate((v) => { document.getElementById('f-lojas').value = v; }, k.escondido);
+      if (k.produtos.includes('link')) await p.selectOption('#f-faixa', 'ate_200');
+      await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])', { timeout: 5000 }).catch(async () => { throw new Error(k.nome + ': ' + await p.textContent('#s2') + ' ' + JSON.stringify(reqs.map(r => r.corpo))); });
+      const corpo = reqs[1].corpo, txt = await p.textContent('#pf-fim');
+      if (k.produtos.includes('tef')) assert.strictEqual(corpo.lojas, Number(k.lojas), k.nome); else assert.ok(!('lojas' in corpo), k.nome);
+      if (k.rede) {
+        assert.strictEqual(await p.textContent('#pf-fim .pf-titulo'), 'Recebemos seu pedido.', k.nome);
+        assert.strictEqual(await p.textContent('#t-fim'), 'Nossa equipe vai entrar em contato.', k.nome);
+        assert.ok(await p.isHidden('#t-escalonar'), k.nome + ': vence o escalonar');
+        assert.ok(!/enviada|enviamos|e-mail|spam|caixa de entrada/i.test(await p.evaluate(() => document.getElementById('pf-fim').innerText)), k.nome + ': não fala de proposta enviada nem de e-mail');
+      } else {
+        assert.strictEqual(await p.textContent('#pf-fim .pf-titulo'), 'Sua proposta foi enviada.', k.nome);
+        assert.match(txt, /Enviamos para maria@empresa\.com\.br/, k.nome);
+      }
+      assert.strictEqual(await p.isVisible('#pdvet-adicional'), k.produtos.includes('pdvet'), k.nome + ': PDVet adicional');
       await ctx.close();
     }
   });
