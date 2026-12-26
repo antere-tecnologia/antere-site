@@ -880,3 +880,9 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     AUT-52. **AUT-52 (espera de 60 s e "Recebemos seu pedido") fica arquivado** por decisão do Rodrigo; rever depois do formulário novo de
     dom 27/12 (AUT-133), com dados de quantos pedidos passam de 30 s na consulta do CNPJ.
   - Pendente: teste de recebimento de e-mail (Rodrigo).
+- **Sáb 26/12, 14h49–14h52 (Brasília): AUT-156 no site, PR #18 aberto** (pedido da Operação em 25/12; título aprovado pelo Rodrigo: "Recebemos seu
+  pedido." / "Nossa equipe vai entrar em contato."; ordem invertida pelo Rodrigo: o site entra ANTES do AUT-156). Tela final da etapa 2 com o
+  texto de rede quando a resposta é 200, `ok: true`, `status: "proposta_enviada"` e o `lojas` enviado ≥ 2; vence o escalonar; PDVet continua;
+  1 loja, sem TEF, 409/erros e 200 sem status ficam na tela de hoje. Commit aaa2217 em `claude/redesenho-inicio` (push 14h49, remoto = local).
+  Testes 43 ok. Checagem do build de produção e capturas `previa_` (3 lojas e 1 loja, celular e computador) ok. Merge do Rodrigo até ter 29/12, 13h.
+  Aviso de ordem à Operação: repassado pelo Rodrigo (esta sessão não tem como mandar mensagem a outra sessão).
