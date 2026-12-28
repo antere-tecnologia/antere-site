@@ -886,3 +886,14 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   1 loja, sem TEF, 409/erros e 200 sem status ficam na tela de hoje. Commit aaa2217 em `claude/redesenho-inicio` (push 14h49, remoto = local).
   Testes 43 ok. Checagem do build de produção e capturas `previa_` (3 lojas e 1 loja, celular e computador) ok. Merge do Rodrigo até ter 29/12, 13h.
   Aviso de ordem à Operação: repassado pelo Rodrigo (esta sessão não tem como mandar mensagem a outra sessão).
+- **Seg 28/12 (Brasília), decisões do Rodrigo e conferências (só leitura):**
+  - **PR #18 (AUT-156):** merge do Rodrigo na ter 29/12 entre 12h02 e 12h23; conferência em produção com `aut156_prod.sh` (scratchpad da
+    sessão; ensaiado às 12h29 contra a produção de hoje: "NÃO ESTÁ NO AR", como esperado) e "está no ar" até 13h10 (a Operação depende às 13h20).
+    Repasses à Operação (ordem: site antes do AUT-156) e à Playbook (texto da tela de rede) feitos pelo Rodrigo.
+  - **TEC-57:** fica aberto; fecha na ter 05/01 se a produção estiver conferida depois do PR #18 e o Netlify não tiver sido usado como volta.
+    Até lá, nada muda no Netlify. Lembrete de 05/01, 10h10.
+  - **TEC-98 (13h45, DoH):** SPF, DKIM e DMARC publicados e válidos (raiz: SPF GoDaddy `-all`, DKIM secureserver1/2 e resend, DMARC
+    `p=quarantine` relaxado; `send`: SPF do Resend; `contato`: DKIM brevo1/2, herda o DMARC da raiz). Rodrigo: comercial@antere.com.br passou em
+    SPF, DKIM e DMARC; Resend e Brevo ficam com a Operação; relatórios do DMARC (hoje vão para a GoDaddy): rever em janeiro.
+  - **SIT-06:** sem `www` já redireciona com o caminho desde 23/12 (reconferido às 13h45). Falta só a leitura do n8n ao vivo (hoje, 22h25);
+    sem achado, fecha na ter 29/12.
