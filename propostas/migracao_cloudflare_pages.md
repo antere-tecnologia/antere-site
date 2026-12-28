@@ -897,3 +897,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     SPF, DKIM e DMARC; Resend e Brevo ficam com a Operação; relatórios do DMARC (hoje vão para a GoDaddy): rever em janeiro.
   - **SIT-06:** sem `www` já redireciona com o caminho desde 23/12 (reconferido às 13h45). Falta só a leitura do n8n ao vivo (hoje, 22h25);
     sem achado, fecha na ter 29/12.
+- **Seg 28/12, 14h08 (Brasília): PR #18 (AUT-156) mesclado pelo Rodrigo** (antes do previsto para ter 29/12; main dda3fa7). Conferência em
+  produção (só leitura, webhooks simulados no navegador): às 14h09 o deploy ainda não tinha chegado; às 14h12, **ESTÁ NO AR**: as 14 páginas
+  iguais à main; 3 lojas → "Recebemos seu pedido." / "Nossa equipe vai entrar em contato.", sem escalonar, PDVet mantida; 1 loja → tela de hoje;
+  sem faixa de prévia; `wa.me` com a origem; tema claro. Capturas `producao_` (celular e computador). Condição 1 do fechamento do TEC-57 cumprida.
