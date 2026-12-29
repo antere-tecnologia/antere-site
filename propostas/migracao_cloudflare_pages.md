@@ -907,3 +907,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   (calculadora na proposta TEF, CTA do site), e-mails @antere.com.br e as origens CORS `https://www.antere.com.br,https://antere.com.br`
   (corretas). Código do antere-automacao (main 13538223): idem, além de endereços de teste `ZZ_`. Limite: a busca foi pelo texto `antere.com.br`.
   Proposta: fechar o SIT-06 na ter 29/12.
+- **Ter 29/12, 0h03 (Brasília):** **SIT-06 fechado** pelo Rodrigo, com a leitura de 28/12 como prova (e965295). **PR #19 aberto** (014e227 em
+  `claude/redesenho-inicio`): D+31 com "menor taxa no crédito à vista" no lugar de "taxa menor" (calculadora e pergunta frequente de index e
+  maquininha-integrada). Tabela da calculadora conferida com a aba `c6pay_taxas` em 29/12: igual. **Não mesclar** antes da resposta do Rodrigo
+  sobre a tabela oficial do C6 (qua 30/12, 12h); se alguma taxa mudar, os valores fixos mudam no mesmo PR. Texto do n8n "a taxa mais baixa do
+  mercado" (RECEBIMENTO no Formulario_Site_Proposta e no Formulario_Site_Abandono): para a Operação, via Rodrigo.
