@@ -940,3 +940,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   `site-v2-2711` (texto embutido de 27/11, que nunca foi ao ar); com `site-v1-3010`, o n8n de hoje descarta o opt-in. Merge só depois de a
   Operação incluir `site-v1-3010` com o texto da caixa e confirmar a R das 18h02. Proposta de 27/11: substituída em parte pela decisão de 15/12
   (aceite pelos termos, PR #14); a caixa opcional continua. Não há registro de dependência da advogada para estes textos.
+- **Ter 29/12, 15h40 (Brasília), decisões do Rodrigo sobre o AUT-133:** caminho A aprovado (`site-v1-3010`, tela como está, caixa opcional
+  continua); o texto v2 de 27/11 não vai ao ar; a retirada da caixa fica para decisão em janeiro (nada preparado). **PR #20 passado para
+  rascunho** às 15h40; sai do rascunho só com a R da Operação confirmada e o teste contra o código dela passando (checagem às 19h12). Merge
+  do Rodrigo qua 30/12 10h10 se a versão entrar às 18h02 (senão, dia seguinte à confirmação, mesmo horário); conferência em produção às 10h20.
+  Sem espera pela advogada (o texto não muda).
