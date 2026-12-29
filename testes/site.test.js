@@ -1074,6 +1074,77 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.ok(n >= 13, 'links do WhatsApp: ' + n);
   });
 
+  // ---------------- taxas do C6 (29/12, PR #19) ----------------
+  // As taxas da calculadora e da mini simulação da inicial são fixas no código (TABELA_C6). A cópia da aba c6pay_taxas da planilha fica em
+  // testes/c6pay_taxas.json, com a data da cópia. Sem rede: este teste não lê a planilha. Passo a passo de quando uma taxa mudar: README.
+  const COPIA_TAXAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'c6pay_taxas.json'), 'utf8'));
+  const MOD_TAXA = { 'Débito': 'debito', 'Crédito à vista': 'credito', 'Parcelado 2 a 6': 'parcelado', 'Adicional por parcela': 'adicional' }, REC_TAXA = { D1_com_antecipacao: 'D1', D31_sem_antecipacao: 'D31' };
+  const tabelaDaCopia = (c) => { const o = {}; for (const l of c.linhas) { const k = MOD_TAXA[l.modalidade], r = REC_TAXA[l.recebimento]; if (!k || !r) continue;
+    ((o[r] = o[r] || {})[l.faixa_tpv] = o[r][l.faixa_tpv] || {})[k] = Number(String(l.taxa).replace('%', '').replace(',', '.')); } return o; };
+  const tabelasDoTexto = (txt) => [...txt.matchAll(/TABELA_C6 = (\{[\s\S]*?\n\});/g)].map(m => Function('return ' + m[1])());
+  function diferencasTaxas(a, b) {
+    const d = [], chaves = (x, y) => [...new Set([...Object.keys(x || {}), ...Object.keys(y || {})])];
+    for (const r of chaves(a, b)) for (const f of chaves(a[r], b[r])) for (const k of chaves((a[r] || {})[f], (b[r] || {})[f])) {
+      const x = ((a[r] || {})[f] || {})[k], y = ((b[r] || {})[f] || {})[k]; if (x !== y) d.push(r + ' ' + f + ' ' + k + ': ' + x + ' no código, ' + y + ' na cópia'); }
+    return d;
+  }
+  await t('taxas do C6: calculadora e inicial iguais à cópia da planilha (testes/c6pay_taxas.json, com data)', async () => {
+    assert.match(COPIA_TAXAS.copiado_em, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} \(Brasília\)$/, 'data da cópia');
+    assert.strictEqual(COPIA_TAXAS.linhas.length, 30, 'linhas da aba');
+    const copia = tabelaDaCopia(COPIA_TAXAS);
+    assert.strictEqual(Object.values(copia).flatMap(r => Object.values(r)).flatMap(f => Object.values(f)).filter(Number.isFinite).length, 24, '2 prazos × 3 faixas × 4 (débito, crédito à vista, parcelado e adicional por parcela)');
+    const fontes = [['_src/inicio/inicio.js', path.join(SRC, 'inicio', 'inicio.js')], ['_src/inicio/paginas/calculadora.js.html', path.join(SRC, 'inicio', 'paginas', 'calculadora.js.html')]];
+    for (const f of fs.readdirSync(PUB).filter(x => x.endsWith('.html'))) fontes.push(['public/' + f, path.join(PUB, f)]);
+    let n = 0;
+    for (const [nome, arq] of fontes) for (const tab of tabelasDoTexto(fs.readFileSync(arq, 'utf8'))) { n++; assert.deepStrictEqual(diferencasTaxas(tab, copia), [], nome); }
+    assert.ok(n >= 12, 'tabelas conferidas: ' + n); // as 2 fontes, a calculadora (2 cópias) e a inicial de cada página
+  });
+  await t('taxas do C6: o teste acusa quando só uma das duas tabelas muda (código ou cópia)', async () => {
+    const copia = tabelaDaCopia(COPIA_TAXAS), codigo = tabelasDoTexto(fs.readFileSync(path.join(SRC, 'inicio', 'paginas', 'calculadora.js.html'), 'utf8'))[0];
+    assert.deepStrictEqual(diferencasTaxas(codigo, copia), []);
+    const codigoMudado = JSON.parse(JSON.stringify(codigo)); codigoMudado.D31['8k_30k'].debito = 0.82; // só o código muda
+    assert.deepStrictEqual(diferencasTaxas(codigoMudado, copia), ['D31 8k_30k debito: 0.82 no código, 0.94 na cópia']);
+    const copiaMudada = JSON.parse(JSON.stringify(COPIA_TAXAS)); copiaMudada.linhas.find(l => l.modalidade === 'Crédito à vista' && l.recebimento === 'D1_com_antecipacao' && l.faixa_tpv === 'ate_8k').taxa = '3.10%';
+    assert.deepStrictEqual(diferencasTaxas(codigo, tabelaDaCopia(copiaMudada)), ['D1 ate_8k credito: 3.2 no código, 3.1 na cópia']); // só a cópia muda
+    const semLinha = JSON.parse(JSON.stringify(COPIA_TAXAS)); semLinha.linhas = semLinha.linhas.filter(l => !(l.modalidade === 'Débito' && l.recebimento === 'D31_sem_antecipacao' && l.faixa_tpv === 'acima_30k'));
+    assert.deepStrictEqual(diferencasTaxas(codigo, tabelaDaCopia(semLinha)), ['D31 acima_30k debito: 0.82 no código, undefined na cópia']); // linha some da cópia
+  });
+
+  await t('calculadora (29/12): com venda parcelada em D+1, o aviso do adicional por parcela fica junto do resultado; D+31 ou sem parcelado, sem aviso (celular e computador)', async () => {
+    const AVISO = 'Não inclui o adicional por parcela do D+1. O custo real do parcelado é maior.';
+    for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 900 }]) {
+      const { ctx } = await contexto(b, { viewport }); const p = await ctx.newPage(); await p.goto(BASE + '/calculadora.html');
+      assert.ok(await p.isHidden('#parcNote'), 'vazio');
+      for (const [modo, parcelado, aviso] of [['D1', true, true], ['D1', false, false], ['D31', true, false], ['D31', false, false]]) {
+        await p.click(modo === 'D1' ? '#opt-d1' : '#opt-d31');
+        await p.fill('#fatCredito', '20000'); await p.fill('#taxaCredito', '3,5');
+        await p.fill('#fatParcelado', parcelado ? '5000' : ''); await p.fill('#taxaParcelado', parcelado ? '3,9' : '');
+        const nome = viewport.width + ' ' + modo + (parcelado ? ' com' : ' sem') + ' parcelado';
+        assert.strictEqual(await p.isVisible('#parcNote'), aviso, nome);
+        if (aviso) {
+          assert.strictEqual((await p.textContent('#parcNote')).trim(), AVISO, nome);
+          assert.ok(await p.evaluate(() => !document.getElementById('parcNote').closest('details')), nome + ': fora do "Ver condições"');
+          const r = await p.evaluate(() => { const a = document.getElementById('resultado').getBoundingClientRect(), n = document.getElementById('parcNote').getBoundingClientRect(); return n.top >= a.top && n.bottom <= a.bottom; });
+          assert.ok(r, nome + ': dentro do bloco do resultado');
+        }
+        // a conta não muda: 25 mil em cartão = faixa 8k_30k; crédito 20 mil × (3,5 − taxa do C6) + parcelado 5 mil × (3,9 − taxa do C6)
+        const tab = { D1: { credito: 2.95, parcelado: 2.14 }, D31: { credito: 1.96, parcelado: 2.46 } }[modo], tot = parcelado ? 25000 : 20000;
+        const f = tot <= 30000 ? (tot <= 8000 ? null : tab) : null;
+        const esperado = Math.round(20000 * (3.5 - f.credito) / 100 + (parcelado ? 5000 * (3.9 - f.parcelado) / 100 : 0));
+        assert.strictEqual(Number((await p.textContent('#econMensal')).replace(/\D/g, '')), esperado, nome + ': economia');
+      }
+      // erro num campo esconde o aviso junto com o resultado
+      await p.click('#opt-d1'); await p.fill('#fatParcelado', '5000'); await p.fill('#taxaParcelado', '3,9'); assert.ok(await p.isVisible('#parcNote'));
+      await p.fill('#taxaCredito', '35'); assert.strictEqual(await p.textContent('#calc-estado'), 'Corrija os campos marcados para simular.'); assert.ok(await p.isHidden('#parcNote'), 'campo com erro');
+      await ctx.close();
+    }
+  });
+  await t('mini simulação da inicial (29/12): usa só a taxa do crédito à vista, nunca a do parcelado (não precisa do aviso do adicional)', async () => {
+    const js = fs.readFileSync(path.join(SRC, 'inicio', 'inicio.js'), 'utf8');
+    const sim = js.slice(js.indexOf('window.antereSimInicio'), js.indexOf('window.antereSimInicio') + 600);
+    assert.ok(/TABELA_C6\[MODO\]\[f\]\.credito/.test(sim) && !/parcelado|adicional/.test(sim), sim.slice(0, 200));
+  });
+
   await b.close();
   console.log(`${ok} testes ok, ${falhas} falharam` + (libNova ? ' (com as regras do n8n)' : lib ? ' (a lib do n8n ao lado ainda tem o contrato antigo: corpos do formulário não conferidos por ela)' : ' (sem o antere-automacao ao lado: regras do n8n não conferidas)'));
   process.exitCode = falhas ? 1 : 0;

@@ -25,7 +25,7 @@
       <fieldset class="modo"><legend class="rotulo">Recebimento</legend>
         <div class="toggle-group" role="radiogroup" aria-label="Modo de recebimento">
           <button type="button" class="toggle-opt active" id="opt-d1" role="radio" aria-checked="true" onclick="setRecebimento('D1')">D+1 com antecipação<span class="desc">recebe rápido</span></button>
-          <button type="button" class="toggle-opt" id="opt-d31" role="radio" aria-checked="false" onclick="setRecebimento('D31')">D+31 sem antecipação<span class="desc">taxa menor</span></button>
+          <button type="button" class="toggle-opt" id="opt-d31" role="radio" aria-checked="false" onclick="setRecebimento('D31')">D+31 sem antecipação<span class="desc">menor taxa no crédito à vista</span></button>
         </div>
       </fieldset>
       <ol class="linhas-calc">
@@ -46,6 +46,7 @@
         <div class="valores" id="calc-valores" hidden><span>por mês <b class="mono" id="econMensal">—</b></span><span>por ano <b class="mono" id="econAnual">—</b></span></div>
       </div>
       <p class="pix-note" id="pixNote" hidden></p>
+      <p class="pix-note" id="parcNote" hidden>Não inclui o adicional por parcela do D+1. O custo real do parcelado é maior.</p>
       <small>Estimativa sujeita a análise. As condições para a sua operação vêm na proposta.</small>
       <details class="condicoes"><summary>Ver condições</summary><p>Simulação com base na tabela oficial de taxas C6 Pay vigente (débito, crédito à vista e parcelado até 6x), com a faixa de taxa aplicada automaticamente conforme seu volume mensal em cartão (até R$ 8 mil, de R$ 8 mil a R$ 30 mil, ou acima de R$ 30 mil). Vendas parceladas de 7 a 12x têm taxa ligeiramente diferente da usada nesta simulação, e o adicional por parcela do recebimento D+1 será detalhado na sua proposta personalizada. Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p></details>
       {{CTAS:calculadora}}
