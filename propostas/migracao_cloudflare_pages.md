@@ -949,3 +949,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   PR com título da inicial ("TEF, Pix e maquininha integrados ao seu PDV · Antere") e as páginas de TEF, Pix no caixa e maquininha integrada
   no rodapé de todas as páginas do gerador e na inicial ("Por produto"). Menu sem mudança (formato a decidir). Branch da sessão (sem prévia no
   Cloudflare): build de produção e capturas locais. 48 testes ok. Repositório do site público no GitHub: decisão do Rodrigo.
+- **Ter 29/12, 19h13 (Brasília), PR #20 fora do rascunho:** a Operação aplicou o opt-in às 18h02 (Formulario_Site_Proposta d44cadfb → 769c558b,
+  `site-v1-3010` no nó 02; backlog da Operação 9d90ad46) e `n8n/lib/optin_versao.js` tem `"site-v1-3010": "Quero receber a proposta e o
+  acompanhamento da Antere pelo WhatsApp"`; o teste do site contra essa lib passa (48 ok). Merge do Rodrigo qua 30/12 10h10. PR #20 e PR #21
+  conflitam só em `testes/site.test.js`: o que for mesclado por último recebe a main antes (checagem qua 30/12 9h38).
