@@ -935,3 +935,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   vista" e o aviso do adicional só no D+1 com parcelado (D+1 com parcelado R$ 198 e aviso; D+1 sem R$ 110; D+31 com R$ 380; D+31 sem R$ 308;
   celular e computador, sem aviso no D+31); pergunta frequente da inicial com o texto novo; raiz `/calculadora` → 301 para o www. Capturas
   `producao_`. Parcelado: 1 parcela = crédito à vista, sem o adicional (aprovado); a regra do adicional continua em aberto (fórmula em janeiro).
+- **Ter 29/12, 15h04–15h12 (Brasília), AUT-133 (optin_versao), PR #20 aberto (f3bfb0f, não mesclar):** a etapa 1 passa a mandar
+  `optin_versao: "site-v1-3010"`, a versão do texto da caixa de hoje, sem mudar a tela. A tabela `OPTIN_VERSOES` da Operação (5afd691e) só tem
+  `site-v2-2711` (texto embutido de 27/11, que nunca foi ao ar); com `site-v1-3010`, o n8n de hoje descarta o opt-in. Merge só depois de a
+  Operação incluir `site-v1-3010` com o texto da caixa e confirmar a R das 18h02. Proposta de 27/11: substituída em parte pela decisão de 15/12
+  (aceite pelos termos, PR #14); a caixa opcional continua. Não há registro de dependência da advogada para estes textos.
