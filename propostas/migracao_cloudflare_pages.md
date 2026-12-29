@@ -926,3 +926,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   D+1, 0 no D+31) e no teste contra a cópia (24 valores); mini simulação da inicial usa só o crédito à vista (teste). 47 testes ok; capturas
   `previa_` dos 4 casos. Merge continua à espera da tabela do C6. JSON estático `c6pay_taxas.json`: aprovado pelo Rodrigo para janeiro, em PR
   próprio. Correção completa do parcelado (número médio de parcelas): proposta para janeiro, à espera da regra do C6.
+- **Ter 29/12, ~1h10 (Brasília), decisões do Rodrigo:** aviso do D+1 do PR #19 aprovado (merge só depois da resposta sobre a tabela do C6, até
+  qua 30/12 12h). JSON estático das taxas: PR na qua 06/01 (lembrete às 10h12), merge até sex 08/01, com as linhas do "Adicional por
+  parcela"; a Operação liga a conferência em qua 27/01. Correção completa do parcelado: janeiro, depois das respostas do C6, com fórmula e
+  exemplo numérico antes do PR (aceitar 1 parcela ou explicar por que o campo começa em 2).
