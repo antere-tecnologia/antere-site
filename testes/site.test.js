@@ -955,7 +955,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.strictEqual((await p.textContent('#t-contato')).replace(/\s+/g, ' ').trim(), FRASE);
     assert.ok(await p.isVisible('#t-contato'));
     await preencheE1(p, 'c6pay'); await p.click('#b1'); await p.waitForSelector('#pf-e2:not([hidden])');
-    assert.deepStrictEqual(Object.keys(reqs[0].corpo).sort(), CAMPOS_E1_1512, 'o corpo da etapa 1 é o mesmo de antes');
+    assert.deepStrictEqual(Object.keys(reqs[0].corpo).sort(), [...CAMPOS_E1_1512, 'optin_versao'].sort(), 'o corpo da etapa 1 é o de antes, mais a versão do texto do opt-in (AUT-133, 29/12)');
     await ctx.close();
     const ter = fs.readFileSync(path.join(PUB, 'legal', 'termos.html'), 'utf8');
     assert.ok(ter.includes('<h2 id="comunicacao">5. Comunicação com você</h2>'), 'seção nova nos Termos');
@@ -1143,6 +1143,28 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     const js = fs.readFileSync(path.join(SRC, 'inicio', 'inicio.js'), 'utf8');
     const sim = js.slice(js.indexOf('window.antereSimInicio'), js.indexOf('window.antereSimInicio') + 600);
     assert.ok(/TABELA_C6\[MODO\]\[f\]\.credito/.test(sim) && !/parcelado|adicional/.test(sim), sim.slice(0, 200));
+  });
+
+  await t('AUT-133 (29/12): a etapa 1 manda optin_versao da caixa de hoje, sem mudar a tela; texto e versão iguais à tabela da Operação', async () => {
+    const TXT = 'Quero receber a proposta e o acompanhamento da Antere pelo WhatsApp', VERSAO = 'site-v1-3010';
+    for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 900 }]) for (const marcar of [true, false]) {
+      const { ctx, reqs } = await contexto(b, { viewport, webhooks: etapa1Ok(EMP) }); const p = await ctx.newPage();
+      await p.goto(BASE + '/proposta.html?previa=1');
+      assert.strictEqual((await p.textContent('#t-optin')).trim(), TXT, 'texto da tela sem mudança');
+      await preencheE1(p, ['tef']); if (marcar) await p.check('#f-optin'); await p.click('#b1'); await p.waitForSelector('#pf-e2:not([hidden])');
+      const c1 = reqs[0].corpo;
+      assert.deepStrictEqual([c1.optin_whatsapp, c1.optin_whatsapp_texto, c1.optin_versao], [marcar, TXT, VERSAO], viewport.width + (marcar ? ' marcada' : ' sem marcar'));
+      await p.fill('#f-sistema', 'Linx'); await p.fill('#f-lojas', '1'); await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])');
+      assert.ok(!('optin_versao' in reqs[1].corpo), 'a etapa 2 não muda');
+      await ctx.close();
+    }
+    // tabela de textos da Operação: a versão mandada tem de estar lá com o mesmo texto da tela; senão o n8n descarta o opt-in
+    const LIB_OV = process.env.OPTIN_VERSAO_LIB || path.join(__dirname, '..', '..', 'antere-automacao', 'n8n', 'lib', 'optin_versao.js');
+    if (!fs.existsSync(LIB_OV)) { console.log('   (tabela da Operação não encontrada em ' + LIB_OV + ': conferência de versão pulada)'); return; }
+    const ov = require(LIB_OV);
+    assert.strictEqual(ov.OPTIN_VERSOES[VERSAO], TXT, 'a Operação ainda não tem ' + VERSAO + ' com este texto (versões: ' + Object.keys(ov.OPTIN_VERSOES).join(', ') + ')');
+    const r = ov.optinEtapa1({ optin_versao: VERSAO }, { optin_whatsapp: 'sim', optin_whatsapp_origem: 'formulario_site' });
+    assert.deepStrictEqual([r.optin_versao_desconhecida, r.optin_whatsapp, r.optin_whatsapp_texto], [false, 'sim', TXT], 'o n8n grava o opt-in com o texto da versão');
   });
 
   await b.close();

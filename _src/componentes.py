@@ -325,6 +325,9 @@ FORM_JS = r"""
 /* Formulário de proposta em 2 etapas (15/10/2026). Contrato: antere-automacao/docs/contrato_formulario_site.md.
    Com a chave desligada (site-config.js), a página manda o visitante ao formulário antigo; ?previa=1 abre mesmo assim (teste). */
 (function(){
+/* AUT-133 (29/12): versão do texto do opt-in que está na tela (#t-optin, a caixa opcional de 30/10). Trocar sempre que o texto mudar,
+   junto com a tabela OPTIN_VERSOES da Operação (antere-automacao, n8n/lib/optin_versao.js): versão que o n8n não conhece descarta o opt-in. */
+var OPTIN_VERSAO='site-v1-3010';
 var E1='__E1__',E2='__E2__',CONTA_PJ='__CONTA_PJ__',DADOS='__DADOS__',DOM=__DOM__,ANTIGO='__ANTIGO__',PDVET='__PDVET__',SEND_TO='__SENDTO__',K='antere_form_site';
 var q;try{q=new URLSearchParams(window.location.search)}catch(e){q=new URLSearchParams('')}
 var ORIG=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','ref'];
@@ -397,7 +400,7 @@ var cad=null;
 // ---------- etapa 1
 var f1=$('f1'),b1=$('b1'),s1=$('s1');
 f1.addEventListener('submit',function(e){e.preventDefault();limpaErros(f1);s1.textContent='';
- var c={nome:f1.nome.value.trim(),whatsapp:f1.whatsapp.value.trim(),email:f1.email.value.trim(),cnpj:dig(f1.cnpj.value),caixas:f1.caixas.value.trim(),produtos:marcados(f1,'produtos'),consentimento_lgpd:$('f-lgpd').checked,optin_whatsapp:$('f-optin').checked,optin_whatsapp_texto:$('t-optin').textContent,website:f1.website.value};
+ var c={nome:f1.nome.value.trim(),whatsapp:f1.whatsapp.value.trim(),email:f1.email.value.trim(),cnpj:dig(f1.cnpj.value),caixas:f1.caixas.value.trim(),produtos:marcados(f1,'produtos'),consentimento_lgpd:$('f-lgpd').checked,optin_whatsapp:$('f-optin').checked,optin_whatsapp_texto:$('t-optin').textContent,optin_versao:OPTIN_VERSAO,website:f1.website.value};
  var er=[];
  if(c.nome.length<2||!/[A-Za-zÀ-ÿ]/.test(c.nome))er.push({campo:'nome',erro:c.nome?'invalido':'obrigatorio'});
  if(!zapOk(c.whatsapp))er.push({campo:'whatsapp',erro:c.whatsapp?'invalido':'obrigatorio'});
