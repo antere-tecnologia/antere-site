@@ -912,3 +912,12 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   maquininha-integrada). Tabela da calculadora conferida com a aba `c6pay_taxas` em 29/12: igual. **Não mesclar** antes da resposta do Rodrigo
   sobre a tabela oficial do C6 (qua 30/12, 12h); se alguma taxa mudar, os valores fixos mudam no mesmo PR. Texto do n8n "a taxa mais baixa do
   mercado" (RECEBIMENTO no Formulario_Site_Proposta e no Formulario_Site_Abandono): para a Operação, via Rodrigo.
+- **Ter 29/12, 0h06–0h13 (Brasília):**
+  - **AUT-156 no www** (pedido para antes das 12h; a gravação da Operação às 13h38 depende disto): `aut156_prod.sh` às 0h06, **ESTÁ NO AR**;
+    com 2 e com 3 lojas, "Recebemos seu pedido." / "Nossa equipe vai entrar em contato."; com 1 loja, a tela de hoje. Webhooks simulados no
+    navegador, nenhum envio real.
+  - **PR #19, commit 7f85624:** teste das taxas (parte 1). `testes/c6pay_taxas.json` (cópia da aba, 2026-12-29 00:05), teste "taxas do C6"
+    no `site.test.js` (toda TABELA_C6 contra a cópia; caso que prova a falha; falha real provada mudando uma taxa e desfazendo) e seção
+    "Taxas do C6" no README. 45 testes ok. Merge continua à espera da tabela do C6 (qua 30/12, 12h).
+  - Parte 2 (planilha ao vivo × site): proposta para a Operação avaliar em janeiro, entregue ao Rodrigo; nada gravado.
+  - "A taxa mais baixa do mercado" no n8n: com a Operação (Geração em ter 12/01, 22h38; rótulos do formulário e do abandono depois da prova).
