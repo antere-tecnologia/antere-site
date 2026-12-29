@@ -921,3 +921,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     "Taxas do C6" no README. 45 testes ok. Merge continua à espera da tabela do C6 (qua 30/12, 12h).
   - Parte 2 (planilha ao vivo × site): proposta para a Operação avaliar em janeiro, entregue ao Rodrigo; nada gravado.
   - "A taxa mais baixa do mercado" no n8n: com a Operação (Geração em ter 12/01, 22h38; rótulos do formulário e do abandono depois da prova).
+- **Ter 29/12, 1h04 (Brasília), PR #19, commit 88671ac:** aviso do adicional por parcela do D+1 junto do resultado da calculadora ("Não inclui o
+  adicional por parcela do D+1. O custo real do parcelado é maior."), só com venda parcelada em D+1; adicional na TABELA_C6 (0,99/0,69/0,69 no
+  D+1, 0 no D+31) e no teste contra a cópia (24 valores); mini simulação da inicial usa só o crédito à vista (teste). 47 testes ok; capturas
+  `previa_` dos 4 casos. Merge continua à espera da tabela do C6. JSON estático `c6pay_taxas.json`: aprovado pelo Rodrigo para janeiro, em PR
+  próprio. Correção completa do parcelado (número médio de parcelas): proposta para janeiro, à espera da regra do C6.
