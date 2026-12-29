@@ -901,3 +901,9 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   produção (só leitura, webhooks simulados no navegador): às 14h09 o deploy ainda não tinha chegado; às 14h12, **ESTÁ NO AR**: as 14 páginas
   iguais à main; 3 lojas → "Recebemos seu pedido." / "Nossa equipe vai entrar em contato.", sem escalonar, PDVet mantida; 1 loja → tela de hoje;
   sem faixa de prévia; `wa.me` com a origem; tema claro. Capturas `producao_` (celular e computador). Condição 1 do fechamento do TEC-57 cumprida.
+- **Seg 28/12, 22h25–22h40 (Brasília), SIT-06, último item (só leitura, ≤ 20 leituras/min):** n8n ao vivo, 25 workflows ativos com texto ao
+  cliente (formulário do site, contato, 04_Regua_Followup, réguas de aceite e implantação, descadastro, proposta TEF e PDF, boas-vindas, criação
+  de lead, aceite, entregas, campanha e adesão PDVet, WhatsApp PDVet, escalonamento). **Nenhum link do site sem `www`**: só `www.antere.com.br`
+  (calculadora na proposta TEF, CTA do site), e-mails @antere.com.br e as origens CORS `https://www.antere.com.br,https://antere.com.br`
+  (corretas). Código do antere-automacao (main 13538223): idem, além de endereços de teste `ZZ_`. Limite: a busca foi pelo texto `antere.com.br`.
+  Proposta: fechar o SIT-06 na ter 29/12.
