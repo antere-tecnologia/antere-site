@@ -199,13 +199,13 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await p.click('#b2');
     for (const c of ['sistema_pdv', 'lojas', 'vendas_cartao', 'recebimento', 'faixa_link']) assert.ok((await p.textContent('#e-' + c)).length > 0, c);
     assert.strictEqual(reqs.length, 1);
-    await p.fill('#f-sistema', 'PDVet'); await p.fill('#f-lojas', '2'); await p.selectOption('#f-faixa', '201_600');
+    await p.fill('#f-sistema', 'PDVet'); await p.fill('#f-lojas', '1'); await p.selectOption('#f-faixa', '201_600'); // 25/12: 1 loja (com 2 ou mais é a tela da rede, AUT-156)
     await p.check('input[name=vendas_cartao][value="8_30mil"]'); await p.check('input[name=recebimento][value=d1]');
     assert.match(await p.textContent('#pf-e2'), /Se você parar aqui, tudo bem: nossa equipe comercial entra em contato para completar\./);
     assert.ok(!/me ligue/i.test(await p.textContent('main')));
     await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])');
     const c2 = reqs[1].corpo;
-    assert.deepStrictEqual(c2, { lead_id: 'a'.repeat(24), pedido_token: 'b'.repeat(32), razao_social: 'EMPRESA EXEMPLO LTDA', sistema_pdv: 'PDVet', website: '', lojas: 2, vendas_cartao: '8_30mil', recebimento: 'd1', faixa_link: '201_600' });
+    assert.deepStrictEqual(c2, { lead_id: 'a'.repeat(24), pedido_token: 'b'.repeat(32), razao_social: 'EMPRESA EXEMPLO LTDA', sistema_pdv: 'PDVet', website: '', lojas: 1, vendas_cartao: '8_30mil', recebimento: 'd1', faixa_link: '201_600' });
     assert.ok(!('conta_pj_c6' in c2), 'conta_pj_c6 saiu do contrato em 17/10');
     if (libNova) assert.ok(lib.validarEtapa2(c2, { lead_id: c2.lead_id, pedido_token: c2.pedido_token, procura: 'proposta', produtos: 'tef,c6pay,link,pdvet' }).ok, JSON.stringify(lib.validarEtapa2(c2, { lead_id: c2.lead_id, pedido_token: c2.pedido_token, procura: 'proposta', produtos: 'tef,c6pay,link,pdvet' })));
     assert.strictEqual(await p.textContent('#pf-fim .pf-titulo'), 'Sua proposta foi enviada.');
@@ -240,6 +240,37 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       if (confereLib(c1)) { const v = lib.validarEtapa1(c1); assert.ok(v.ok, JSON.stringify(v)); if ('optin_whatsapp' in v.dados) assert.strictEqual(v.dados.optin_whatsapp, marcar ? 'sim' : '', 'regra optinDoLead da Operação'); }
       await p.fill('#f-sistema', 'Linx'); await p.fill('#f-lojas', '1'); await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])');
       assert.ok(!Object.keys(reqs[1].corpo).some(k => /optin/.test(k)), 'nada muda na etapa 2');
+      await ctx.close();
+    }
+  });
+  await t('formulário (AUT-156, 25/12): rede com 2+ lojas enviadas vê "Nossa equipe vai entrar em contato"; 1 loja, sem TEF, erro ou outro status ficam na tela de hoje', async () => {
+    const casos = [
+      { nome: 'TEF + PDVet, 3 lojas, escalonar', produtos: ['tef', 'pdvet'], lojas: '3', resp: { status: 200, body: { ok: true, status: 'proposta_enviada', email: 'maria@empresa.com.br', escalonar: true, interesse_adicional: ['pdvet'], url_pdvet: 'https://portal.pdvet.com.br/cadastro' } }, rede: true },
+      { nome: 'TEF, 2 lojas', produtos: ['tef'], lojas: '2', resp: { status: 200, body: { ok: true, status: 'proposta_enviada', email: 'maria@empresa.com.br', escalonar: false } }, rede: true },
+      { nome: 'TEF, 1 loja', produtos: ['tef'], lojas: '1', resp: { status: 200, body: { ok: true, status: 'proposta_enviada', email: 'maria@empresa.com.br', escalonar: false } }, rede: false },
+      { nome: 'link sem TEF, campo escondido com 5', produtos: ['link'], escondido: '5', resp: { status: 200, body: { ok: true, status: 'proposta_enviada', email: 'maria@empresa.com.br', escalonar: false } }, rede: false },
+      { nome: 'TEF, 4 lojas, já enviado (409)', produtos: ['tef'], lojas: '4', resp: { status: 409, body: { ok: false, erro: 'ja_enviado', email: 'maria@empresa.com.br' } }, rede: false },
+      { nome: 'TEF, 4 lojas, 200 sem status', produtos: ['tef'], lojas: '4', resp: { status: 200, body: { ok: true, email: 'maria@empresa.com.br', escalonar: false } }, rede: false },
+    ];
+    for (const k of casos) {
+      const base = etapa1Ok(EMP), { ctx, reqs } = await contexto(b, { webhooks: (url, c) => url === E1 ? base(url, c) : k.resp }); const p = await ctx.newPage();
+      await p.goto(BASE + '/proposta.html?previa=1'); await preencheE1(p, k.produtos); await p.click('#b1'); await p.waitForSelector('#pf-e2:not([hidden])');
+      if (k.produtos.includes('tef')) { await p.fill('#f-sistema', 'Linx'); await p.fill('#f-lojas', k.lojas); }
+      if (k.escondido) await p.evaluate((v) => { document.getElementById('f-lojas').value = v; }, k.escondido);
+      if (k.produtos.includes('link')) await p.selectOption('#f-faixa', 'ate_200');
+      await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])', { timeout: 5000 }).catch(async () => { throw new Error(k.nome + ': ' + await p.textContent('#s2') + ' ' + JSON.stringify(reqs.map(r => r.corpo))); });
+      const corpo = reqs[1].corpo, txt = await p.textContent('#pf-fim');
+      if (k.produtos.includes('tef')) assert.strictEqual(corpo.lojas, Number(k.lojas), k.nome); else assert.ok(!('lojas' in corpo), k.nome);
+      if (k.rede) {
+        assert.strictEqual(await p.textContent('#pf-fim .pf-titulo'), 'Recebemos seu pedido.', k.nome);
+        assert.strictEqual(await p.textContent('#t-fim'), 'Nossa equipe vai entrar em contato.', k.nome);
+        assert.ok(await p.isHidden('#t-escalonar'), k.nome + ': vence o escalonar');
+        assert.ok(!/enviada|enviamos|e-mail|spam|caixa de entrada/i.test(await p.evaluate(() => document.getElementById('pf-fim').innerText)), k.nome + ': não fala de proposta enviada nem de e-mail');
+      } else {
+        assert.strictEqual(await p.textContent('#pf-fim .pf-titulo'), 'Sua proposta foi enviada.', k.nome);
+        assert.match(txt, /Enviamos para maria@empresa\.com\.br/, k.nome);
+      }
+      assert.strictEqual(await p.isVisible('#pdvet-adicional'), k.produtos.includes('pdvet'), k.nome + ': PDVet adicional');
       await ctx.close();
     }
   });
@@ -1041,6 +1072,77 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
       assert.ok(!h.includes('quero saber mais sobre as soluções'), f);
     }
     assert.ok(n >= 13, 'links do WhatsApp: ' + n);
+  });
+
+  // ---------------- taxas do C6 (29/12, PR #19) ----------------
+  // As taxas da calculadora e da mini simulação da inicial são fixas no código (TABELA_C6). A cópia da aba c6pay_taxas da planilha fica em
+  // testes/c6pay_taxas.json, com a data da cópia. Sem rede: este teste não lê a planilha. Passo a passo de quando uma taxa mudar: README.
+  const COPIA_TAXAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'c6pay_taxas.json'), 'utf8'));
+  const MOD_TAXA = { 'Débito': 'debito', 'Crédito à vista': 'credito', 'Parcelado 2 a 6': 'parcelado', 'Adicional por parcela': 'adicional' }, REC_TAXA = { D1_com_antecipacao: 'D1', D31_sem_antecipacao: 'D31' };
+  const tabelaDaCopia = (c) => { const o = {}; for (const l of c.linhas) { const k = MOD_TAXA[l.modalidade], r = REC_TAXA[l.recebimento]; if (!k || !r) continue;
+    ((o[r] = o[r] || {})[l.faixa_tpv] = o[r][l.faixa_tpv] || {})[k] = Number(String(l.taxa).replace('%', '').replace(',', '.')); } return o; };
+  const tabelasDoTexto = (txt) => [...txt.matchAll(/TABELA_C6 = (\{[\s\S]*?\n\});/g)].map(m => Function('return ' + m[1])());
+  function diferencasTaxas(a, b) {
+    const d = [], chaves = (x, y) => [...new Set([...Object.keys(x || {}), ...Object.keys(y || {})])];
+    for (const r of chaves(a, b)) for (const f of chaves(a[r], b[r])) for (const k of chaves((a[r] || {})[f], (b[r] || {})[f])) {
+      const x = ((a[r] || {})[f] || {})[k], y = ((b[r] || {})[f] || {})[k]; if (x !== y) d.push(r + ' ' + f + ' ' + k + ': ' + x + ' no código, ' + y + ' na cópia'); }
+    return d;
+  }
+  await t('taxas do C6: calculadora e inicial iguais à cópia da planilha (testes/c6pay_taxas.json, com data)', async () => {
+    assert.match(COPIA_TAXAS.copiado_em, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} \(Brasília\)$/, 'data da cópia');
+    assert.strictEqual(COPIA_TAXAS.linhas.length, 30, 'linhas da aba');
+    const copia = tabelaDaCopia(COPIA_TAXAS);
+    assert.strictEqual(Object.values(copia).flatMap(r => Object.values(r)).flatMap(f => Object.values(f)).filter(Number.isFinite).length, 24, '2 prazos × 3 faixas × 4 (débito, crédito à vista, parcelado e adicional por parcela)');
+    const fontes = [['_src/inicio/inicio.js', path.join(SRC, 'inicio', 'inicio.js')], ['_src/inicio/paginas/calculadora.js.html', path.join(SRC, 'inicio', 'paginas', 'calculadora.js.html')]];
+    for (const f of fs.readdirSync(PUB).filter(x => x.endsWith('.html'))) fontes.push(['public/' + f, path.join(PUB, f)]);
+    let n = 0;
+    for (const [nome, arq] of fontes) for (const tab of tabelasDoTexto(fs.readFileSync(arq, 'utf8'))) { n++; assert.deepStrictEqual(diferencasTaxas(tab, copia), [], nome); }
+    assert.ok(n >= 12, 'tabelas conferidas: ' + n); // as 2 fontes, a calculadora (2 cópias) e a inicial de cada página
+  });
+  await t('taxas do C6: o teste acusa quando só uma das duas tabelas muda (código ou cópia)', async () => {
+    const copia = tabelaDaCopia(COPIA_TAXAS), codigo = tabelasDoTexto(fs.readFileSync(path.join(SRC, 'inicio', 'paginas', 'calculadora.js.html'), 'utf8'))[0];
+    assert.deepStrictEqual(diferencasTaxas(codigo, copia), []);
+    const codigoMudado = JSON.parse(JSON.stringify(codigo)); codigoMudado.D31['8k_30k'].debito = 0.82; // só o código muda
+    assert.deepStrictEqual(diferencasTaxas(codigoMudado, copia), ['D31 8k_30k debito: 0.82 no código, 0.94 na cópia']);
+    const copiaMudada = JSON.parse(JSON.stringify(COPIA_TAXAS)); copiaMudada.linhas.find(l => l.modalidade === 'Crédito à vista' && l.recebimento === 'D1_com_antecipacao' && l.faixa_tpv === 'ate_8k').taxa = '3.10%';
+    assert.deepStrictEqual(diferencasTaxas(codigo, tabelaDaCopia(copiaMudada)), ['D1 ate_8k credito: 3.2 no código, 3.1 na cópia']); // só a cópia muda
+    const semLinha = JSON.parse(JSON.stringify(COPIA_TAXAS)); semLinha.linhas = semLinha.linhas.filter(l => !(l.modalidade === 'Débito' && l.recebimento === 'D31_sem_antecipacao' && l.faixa_tpv === 'acima_30k'));
+    assert.deepStrictEqual(diferencasTaxas(codigo, tabelaDaCopia(semLinha)), ['D31 acima_30k debito: 0.82 no código, undefined na cópia']); // linha some da cópia
+  });
+
+  await t('calculadora (29/12): com venda parcelada em D+1, o aviso do adicional por parcela fica junto do resultado; D+31 ou sem parcelado, sem aviso (celular e computador)', async () => {
+    const AVISO = 'Não inclui o adicional por parcela do D+1. O custo real do parcelado é maior.';
+    for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 900 }]) {
+      const { ctx } = await contexto(b, { viewport }); const p = await ctx.newPage(); await p.goto(BASE + '/calculadora.html');
+      assert.ok(await p.isHidden('#parcNote'), 'vazio');
+      for (const [modo, parcelado, aviso] of [['D1', true, true], ['D1', false, false], ['D31', true, false], ['D31', false, false]]) {
+        await p.click(modo === 'D1' ? '#opt-d1' : '#opt-d31');
+        await p.fill('#fatCredito', '20000'); await p.fill('#taxaCredito', '3,5');
+        await p.fill('#fatParcelado', parcelado ? '5000' : ''); await p.fill('#taxaParcelado', parcelado ? '3,9' : '');
+        const nome = viewport.width + ' ' + modo + (parcelado ? ' com' : ' sem') + ' parcelado';
+        assert.strictEqual(await p.isVisible('#parcNote'), aviso, nome);
+        if (aviso) {
+          assert.strictEqual((await p.textContent('#parcNote')).trim(), AVISO, nome);
+          assert.ok(await p.evaluate(() => !document.getElementById('parcNote').closest('details')), nome + ': fora do "Ver condições"');
+          const r = await p.evaluate(() => { const a = document.getElementById('resultado').getBoundingClientRect(), n = document.getElementById('parcNote').getBoundingClientRect(); return n.top >= a.top && n.bottom <= a.bottom; });
+          assert.ok(r, nome + ': dentro do bloco do resultado');
+        }
+        // a conta não muda: 25 mil em cartão = faixa 8k_30k; crédito 20 mil × (3,5 − taxa do C6) + parcelado 5 mil × (3,9 − taxa do C6)
+        const tab = { D1: { credito: 2.95, parcelado: 2.14 }, D31: { credito: 1.96, parcelado: 2.46 } }[modo], tot = parcelado ? 25000 : 20000;
+        const f = tot <= 30000 ? (tot <= 8000 ? null : tab) : null;
+        const esperado = Math.round(20000 * (3.5 - f.credito) / 100 + (parcelado ? 5000 * (3.9 - f.parcelado) / 100 : 0));
+        assert.strictEqual(Number((await p.textContent('#econMensal')).replace(/\D/g, '')), esperado, nome + ': economia');
+      }
+      // erro num campo esconde o aviso junto com o resultado
+      await p.click('#opt-d1'); await p.fill('#fatParcelado', '5000'); await p.fill('#taxaParcelado', '3,9'); assert.ok(await p.isVisible('#parcNote'));
+      await p.fill('#taxaCredito', '35'); assert.strictEqual(await p.textContent('#calc-estado'), 'Corrija os campos marcados para simular.'); assert.ok(await p.isHidden('#parcNote'), 'campo com erro');
+      await ctx.close();
+    }
+  });
+  await t('mini simulação da inicial (29/12): usa só a taxa do crédito à vista, nunca a do parcelado (não precisa do aviso do adicional)', async () => {
+    const js = fs.readFileSync(path.join(SRC, 'inicio', 'inicio.js'), 'utf8');
+    const sim = js.slice(js.indexOf('window.antereSimInicio'), js.indexOf('window.antereSimInicio') + 600);
+    assert.ok(/TABELA_C6\[MODO\]\[f\]\.credito/.test(sim) && !/parcelado|adicional/.test(sim), sim.slice(0, 200));
   });
 
   await b.close();

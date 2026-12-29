@@ -52,6 +52,25 @@ Marcar C6 Pay marca também o TEF ("O C6 Pay é oferecido junto com o TEF integr
 
 Pedido em `docs/pedido_site_optin_3010.md` (repositório `antere-automacao`), aprovado pelo Rodrigo em 30/10. Logo abaixo do campo de WhatsApp, a caixa "Quero receber a proposta e o acompanhamento da Antere pelo WhatsApp": opcional, desmarcada, sem `required`, separada da caixa da LGPD (que continua obrigatória e com o mesmo texto). No envio da etapa 1 vão `optin_whatsapp` (`true`/`false`) e `optin_whatsapp_texto` (o texto da caixa, lido da própria tela, `#t-optin`). A etapa 2 não muda. Até a Operação publicar a parte dela (02/11/2026, 20h), o webhook ignora os dois campos, sem erro.
 
+## Taxas do C6 (29/12/2026)
+
+A calculadora (`/calculadora`) e a mini simulação da página inicial **não leem a planilha**: as taxas do C6 Pay ficam fixas no código, na
+`TABELA_C6` (débito, crédito à vista e parcelado 2 a 6; D+1 e D+31; faixas até R$ 8 mil, R$ 8 mil a R$ 30 mil e acima de R$ 30 mil). A fonte é a
+aba `c6pay_taxas` da planilha Leads Site. Uma cópia dessa aba, com a data da cópia, fica em `testes/c6pay_taxas.json`, e o
+`testes/site.test.js` falha se qualquer `TABELA_C6` do site ficar diferente dela (sem rede: o teste não lê a planilha).
+
+**Quando uma taxa mudar**, nesta ordem e no mesmo PR:
+
+1. **Planilha:** a Operação atualiza a aba `c6pay_taxas` (fonte única). Confirme a tabela oficial do C6 antes.
+2. **Cópia:** em `testes/c6pay_taxas.json`, troque as linhas que mudaram (mesmo texto da planilha, ex.: `"0.94%"`) e a data em `copiado_em`
+   (`AAAA-MM-DD HH:MM (Brasília)`).
+3. **Calculadora:** em `_src/inicio/paginas/calculadora.js.html`, troque o valor na `TABELA_C6` e a data do comentário "Fonte".
+4. **Inicial:** em `_src/inicio/inicio.js`, a mesma troca na `TABELA_C6` (a mini simulação usa a mesma tabela).
+5. Monte as páginas (`python3 _src/inicio/montar_inicio.py`) e rode os testes (`NODE_PATH=$(npm root -g) node testes/site.test.js`). Se faltar um
+   dos passos 2 a 4, o teste "taxas do C6" diz qual arquivo e qual taxa (prazo, faixa e meio) ficou diferente.
+6. Procure no site os textos com taxa ("a partir de 1,84%", "0,82%" etc., em `_src/` e no formulário `public/proposta.html`) e, se a taxa
+   "a partir de" mudou, troque também. Os textos não são conferidos pelo teste.
+
 ## Netlify sem créditos e migração para o Cloudflare Pages (10/11/2026; histórico: o Netlify foi desligado em 16/12/2026)
 
 O plano Free do Netlify tem 300 créditos por mês e cada deploy de produção custa 15 (no máximo 20 por mês). O ciclo de outubro/novembro estourou e só renova em 16/11. Regras: juntar as mudanças e publicar na `main` no máximo uma vez por semana, salvo urgência; o `netlify.toml` tem a regra `ignore`, que não publica quando nada em `public/` mudou. Decisão de 10/11: o site e legal.antere.com.br vão para o Cloudflare Pages até 01/12, com o DNS na GoDaddy. O plano está em `propostas/migracao_cloudflare_pages.md`, e o script que monta a saída de cada projeto do Pages está em `cloudflare/montar.sh`.

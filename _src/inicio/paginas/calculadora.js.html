@@ -7,11 +7,12 @@
    milhar, taxa com ponto ou vírgula decimal, limites e mensagens por campo. Campo vazio vale 0; campo com erro bloqueia o resultado. */
 const L = () => window.antereLeitura;
 function valorDe(id) { const r = L().lerValor(document.getElementById(id).value); return r.ok ? r.valor : 0; }
-/* Fonte: aba c6pay_taxas da planilha Leads Site (gid 1018233910), conferida em 13/12/2026 23h15: igual linha a linha. Na D+1, as faixas
-   "8 mil a 30 mil" e "acima de 30 mil" têm as mesmas taxas na própria tabela oficial (BUG-05 do QA de 13/12: não é linha faltando). */
+/* Fonte: aba c6pay_taxas da planilha Leads Site (gid 1018233910), conferida em 29/12/2026 00h05 (cópia em testes/c6pay_taxas.json): igual linha a linha. Na D+1, as faixas
+   "8 mil a 30 mil" e "acima de 30 mil" têm as mesmas taxas na própria tabela oficial (BUG-05 do QA de 13/12: não é linha faltando).
+   adicional = "Adicional por parcela" da aba (29/12, Rodrigo): a conta ainda não o soma; com parcelado em D+1, a calculadora avisa que o custo real é maior. */
 const TABELA_C6 = {
-  D1: { ate_8k: { debito: 1.07, credito: 3.20, parcelado: 2.59 }, "8k_30k": { debito: 0.82, credito: 2.95, parcelado: 2.14 }, acima_30k: { debito: 0.82, credito: 2.95, parcelado: 2.14 } },
-  D31: { ate_8k: { debito: 1.07, credito: 2.09, parcelado: 2.59 }, "8k_30k": { debito: 0.94, credito: 1.96, parcelado: 2.46 }, acima_30k: { debito: 0.82, credito: 1.84, parcelado: 2.34 } }
+  D1: { ate_8k: { debito: 1.07, credito: 3.20, parcelado: 2.59, adicional: 0.99 }, "8k_30k": { debito: 0.82, credito: 2.95, parcelado: 2.14, adicional: 0.69 }, acima_30k: { debito: 0.82, credito: 2.95, parcelado: 2.14, adicional: 0.69 } },
+  D31: { ate_8k: { debito: 1.07, credito: 2.09, parcelado: 2.59, adicional: 0 }, "8k_30k": { debito: 0.94, credito: 1.96, parcelado: 2.46, adicional: 0 }, acima_30k: { debito: 0.82, credito: 1.84, parcelado: 2.34, adicional: 0 } }
 };
 const NOME_FAIXA = { ate_8k: "até R$ 8 mil/mês", "8k_30k": "R$ 8 mil a R$ 30 mil/mês", acima_30k: "acima de R$ 30 mil/mês" };
 let recebimentoAtual = 'D1';
@@ -42,12 +43,14 @@ function calcular() {
   const totalCartao = fatDebito + fatCredito + fatParcelado;
   const faixa = getFaixa(totalCartao);
   const taxasC6 = TABELA_C6[recebimentoAtual][faixa];
-  const estado = document.getElementById('calc-estado'), valores = document.getElementById('calc-valores'), pixNoteEl = document.getElementById('pixNote');
+  const estado = document.getElementById('calc-estado'), valores = document.getElementById('calc-valores'), pixNoteEl = document.getElementById('pixNote'), parcNoteEl = document.getElementById('parcNote');
   const fmt = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-  if (comErro) { estado.className = 'msg erro'; estado.textContent = 'Corrija os campos marcados para simular.'; valores.hidden = true; pixNoteEl.hidden = true; return; }
+  if (comErro) { estado.className = 'msg erro'; estado.textContent = 'Corrija os campos marcados para simular.'; valores.hidden = true; pixNoteEl.hidden = true; parcNoteEl.hidden = true; return; }
   /* só simula com pelo menos um meio completo (vendas e taxa atual) */
   const completo = (fatDebito > 0 && taxaDebitoAtual > 0) || (fatCredito > 0 && taxaCreditoAtual > 0) || (fatParcelado > 0 && taxaParceladoAtual > 0) || (fatPix > 0 && taxaPixAtual > 0);
-  if (!completo) { estado.className = 'vazio'; estado.textContent = 'Preencha os campos para simular.'; valores.hidden = true; pixNoteEl.hidden = true; return; }
+  if (!completo) { estado.className = 'vazio'; estado.textContent = 'Preencha os campos para simular.'; valores.hidden = true; pixNoteEl.hidden = true; parcNoteEl.hidden = true; return; }
+  /* 29/12 (Rodrigo): o custo do parcelado não soma o adicional por parcela (só no D+1); com venda parcelada, o aviso fica junto do resultado */
+  parcNoteEl.hidden = !(fatParcelado > 0 && taxasC6.adicional > 0);
   if (!window.__calcUso && totalCartao > 0 && typeof window.gtag === 'function') { window.__calcUso = true; try { window.gtag('event', 'calculadora_uso', { faixa: faixa, modo: recebimentoAtual, pagina: window.location.pathname }); } catch (e) {} }
   const custoAtual = (fatDebito * taxaDebitoAtual / 100) + (fatCredito * taxaCreditoAtual / 100) + (fatParcelado * taxaParceladoAtual / 100) + (fatPix * taxaPixAtual / 100);
   const custoC6 = (fatDebito * taxasC6.debito / 100) + (fatCredito * taxasC6.credito / 100) + (fatParcelado * taxasC6.parcelado / 100) + (fatPix * 0);

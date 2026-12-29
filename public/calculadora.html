@@ -316,7 +316,7 @@ footer .legal a{text-decoration:underline}
       <fieldset class="modo"><legend class="rotulo">Recebimento</legend>
         <div class="toggle-group" role="radiogroup" aria-label="Modo de recebimento">
           <button type="button" class="toggle-opt active" id="opt-d1" role="radio" aria-checked="true" onclick="setRecebimento('D1')">D+1 com antecipação<span class="desc">recebe rápido</span></button>
-          <button type="button" class="toggle-opt" id="opt-d31" role="radio" aria-checked="false" onclick="setRecebimento('D31')">D+31 sem antecipação<span class="desc">taxa menor</span></button>
+          <button type="button" class="toggle-opt" id="opt-d31" role="radio" aria-checked="false" onclick="setRecebimento('D31')">D+31 sem antecipação<span class="desc">menor taxa no crédito à vista</span></button>
         </div>
       </fieldset>
       <ol class="linhas-calc">
@@ -337,6 +337,7 @@ footer .legal a{text-decoration:underline}
         <div class="valores" id="calc-valores" hidden><span>por mês <b class="mono" id="econMensal">—</b></span><span>por ano <b class="mono" id="econAnual">—</b></span></div>
       </div>
       <p class="pix-note" id="pixNote" hidden></p>
+      <p class="pix-note" id="parcNote" hidden>Não inclui o adicional por parcela do D+1. O custo real do parcelado é maior.</p>
       <small>Estimativa sujeita a análise. As condições para a sua operação vêm na proposta.</small>
       <details class="condicoes"><summary>Ver condições</summary><p>Simulação com base na tabela oficial de taxas C6 Pay vigente (débito, crédito à vista e parcelado até 6x), com a faixa de taxa aplicada automaticamente conforme seu volume mensal em cartão (até R$ 8 mil, de R$ 8 mil a R$ 30 mil, ou acima de R$ 30 mil). Vendas parceladas de 7 a 12x têm taxa ligeiramente diferente da usada nesta simulação, e o adicional por parcela do recebimento D+1 será detalhado na sua proposta personalizada. Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p></details>
       <div class="ctas"><a class="btn btn-primary" href="https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional" data-local="calculadora">Receber proposta</a><a class="link-wa" data-wa="pagina_calculadora" href="https://wa.me/5511955032670?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Antere" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.3.1.3.3.3.5 0 .5-.2 1.1-.7 1.4-.6.4-1.4.5-2.3.2-1.9-.6-3.6-2-4.6-3.8-.6-1-.8-2.4-.3-3.6z" fill="currentColor"/></svg><span>Falar no WhatsApp</span></a></div>
@@ -526,11 +527,12 @@ window.antereLeitura = { lerValor: lerValor, lerTaxa: lerTaxa, le: le, marca: ma
    milhar, taxa com ponto ou vírgula decimal, limites e mensagens por campo. Campo vazio vale 0; campo com erro bloqueia o resultado. */
 const L = () => window.antereLeitura;
 function valorDe(id) { const r = L().lerValor(document.getElementById(id).value); return r.ok ? r.valor : 0; }
-/* Fonte: aba c6pay_taxas da planilha Leads Site (gid 1018233910), conferida em 13/12/2026 23h15: igual linha a linha. Na D+1, as faixas
-   "8 mil a 30 mil" e "acima de 30 mil" têm as mesmas taxas na própria tabela oficial (BUG-05 do QA de 13/12: não é linha faltando). */
+/* Fonte: aba c6pay_taxas da planilha Leads Site (gid 1018233910), conferida em 29/12/2026 00h05 (cópia em testes/c6pay_taxas.json): igual linha a linha. Na D+1, as faixas
+   "8 mil a 30 mil" e "acima de 30 mil" têm as mesmas taxas na própria tabela oficial (BUG-05 do QA de 13/12: não é linha faltando).
+   adicional = "Adicional por parcela" da aba (29/12, Rodrigo): a conta ainda não o soma; com parcelado em D+1, a calculadora avisa que o custo real é maior. */
 const TABELA_C6 = {
-  D1: { ate_8k: { debito: 1.07, credito: 3.20, parcelado: 2.59 }, "8k_30k": { debito: 0.82, credito: 2.95, parcelado: 2.14 }, acima_30k: { debito: 0.82, credito: 2.95, parcelado: 2.14 } },
-  D31: { ate_8k: { debito: 1.07, credito: 2.09, parcelado: 2.59 }, "8k_30k": { debito: 0.94, credito: 1.96, parcelado: 2.46 }, acima_30k: { debito: 0.82, credito: 1.84, parcelado: 2.34 } }
+  D1: { ate_8k: { debito: 1.07, credito: 3.20, parcelado: 2.59, adicional: 0.99 }, "8k_30k": { debito: 0.82, credito: 2.95, parcelado: 2.14, adicional: 0.69 }, acima_30k: { debito: 0.82, credito: 2.95, parcelado: 2.14, adicional: 0.69 } },
+  D31: { ate_8k: { debito: 1.07, credito: 2.09, parcelado: 2.59, adicional: 0 }, "8k_30k": { debito: 0.94, credito: 1.96, parcelado: 2.46, adicional: 0 }, acima_30k: { debito: 0.82, credito: 1.84, parcelado: 2.34, adicional: 0 } }
 };
 const NOME_FAIXA = { ate_8k: "até R$ 8 mil/mês", "8k_30k": "R$ 8 mil a R$ 30 mil/mês", acima_30k: "acima de R$ 30 mil/mês" };
 let recebimentoAtual = 'D1';
@@ -561,12 +563,14 @@ function calcular() {
   const totalCartao = fatDebito + fatCredito + fatParcelado;
   const faixa = getFaixa(totalCartao);
   const taxasC6 = TABELA_C6[recebimentoAtual][faixa];
-  const estado = document.getElementById('calc-estado'), valores = document.getElementById('calc-valores'), pixNoteEl = document.getElementById('pixNote');
+  const estado = document.getElementById('calc-estado'), valores = document.getElementById('calc-valores'), pixNoteEl = document.getElementById('pixNote'), parcNoteEl = document.getElementById('parcNote');
   const fmt = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-  if (comErro) { estado.className = 'msg erro'; estado.textContent = 'Corrija os campos marcados para simular.'; valores.hidden = true; pixNoteEl.hidden = true; return; }
+  if (comErro) { estado.className = 'msg erro'; estado.textContent = 'Corrija os campos marcados para simular.'; valores.hidden = true; pixNoteEl.hidden = true; parcNoteEl.hidden = true; return; }
   /* só simula com pelo menos um meio completo (vendas e taxa atual) */
   const completo = (fatDebito > 0 && taxaDebitoAtual > 0) || (fatCredito > 0 && taxaCreditoAtual > 0) || (fatParcelado > 0 && taxaParceladoAtual > 0) || (fatPix > 0 && taxaPixAtual > 0);
-  if (!completo) { estado.className = 'vazio'; estado.textContent = 'Preencha os campos para simular.'; valores.hidden = true; pixNoteEl.hidden = true; return; }
+  if (!completo) { estado.className = 'vazio'; estado.textContent = 'Preencha os campos para simular.'; valores.hidden = true; pixNoteEl.hidden = true; parcNoteEl.hidden = true; return; }
+  /* 29/12 (Rodrigo): o custo do parcelado não soma o adicional por parcela (só no D+1); com venda parcelada, o aviso fica junto do resultado */
+  parcNoteEl.hidden = !(fatParcelado > 0 && taxasC6.adicional > 0);
   if (!window.__calcUso && totalCartao > 0 && typeof window.gtag === 'function') { window.__calcUso = true; try { window.gtag('event', 'calculadora_uso', { faixa: faixa, modo: recebimentoAtual, pagina: window.location.pathname }); } catch (e) {} }
   const custoAtual = (fatDebito * taxaDebitoAtual / 100) + (fatCredito * taxaCreditoAtual / 100) + (fatParcelado * taxaParceladoAtual / 100) + (fatPix * taxaPixAtual / 100);
   const custoC6 = (fatDebito * taxasC6.debito / 100) + (fatCredito * taxasC6.credito / 100) + (fatParcelado * taxasC6.parcelado / 100) + (fatPix * 0);
@@ -592,11 +596,12 @@ document.getElementById('calc-form').addEventListener('input', function () { atu
    Medição (ponto 18): proposta_click (com o local) e simulacao_uso (só faixa e modo, uma vez por página). O clique no WhatsApp já vira
    whatsapp_click. Nenhum valor digitado sai do navegador. */
 (function(){
-/* Fonte: aba c6pay_taxas da planilha Leads Site (gid 1018233910), conferida em 13/12/2026 23h15: igual linha a linha. Na D+1, as faixas
-   "8 mil a 30 mil" e "acima de 30 mil" têm as mesmas taxas na própria tabela oficial (BUG-05 do QA de 13/12: não é linha faltando). */
+/* Fonte: aba c6pay_taxas da planilha Leads Site (gid 1018233910), conferida em 29/12/2026 00h05 (cópia em testes/c6pay_taxas.json): igual linha a linha. Na D+1, as faixas
+   "8 mil a 30 mil" e "acima de 30 mil" têm as mesmas taxas na própria tabela oficial (BUG-05 do QA de 13/12: não é linha faltando).
+   adicional = "Adicional por parcela" da aba (29/12, Rodrigo): a conta ainda não o soma; com parcelado em D+1, a calculadora avisa que o custo real é maior. */
 var TABELA_C6 = {
-  D1: { ate_8k: { debito: 1.07, credito: 3.20, parcelado: 2.59 }, "8k_30k": { debito: 0.82, credito: 2.95, parcelado: 2.14 }, acima_30k: { debito: 0.82, credito: 2.95, parcelado: 2.14 } },
-  D31: { ate_8k: { debito: 1.07, credito: 2.09, parcelado: 2.59 }, "8k_30k": { debito: 0.94, credito: 1.96, parcelado: 2.46 }, acima_30k: { debito: 0.82, credito: 1.84, parcelado: 2.34 } }
+  D1: { ate_8k: { debito: 1.07, credito: 3.20, parcelado: 2.59, adicional: 0.99 }, "8k_30k": { debito: 0.82, credito: 2.95, parcelado: 2.14, adicional: 0.69 }, acima_30k: { debito: 0.82, credito: 2.95, parcelado: 2.14, adicional: 0.69 } },
+  D31: { ate_8k: { debito: 1.07, credito: 2.09, parcelado: 2.59, adicional: 0 }, "8k_30k": { debito: 0.94, credito: 1.96, parcelado: 2.46, adicional: 0 }, acima_30k: { debito: 0.82, credito: 1.84, parcelado: 2.34, adicional: 0 } }
 };
 var NOME_FAIXA = { ate_8k: "até R$ 8 mil/mês", "8k_30k": "R$ 8 mil a R$ 30 mil/mês", acima_30k: "acima de R$ 30 mil/mês" };
 var MODO = 'D1';
