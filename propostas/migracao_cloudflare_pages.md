@@ -945,3 +945,7 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   rascunho** às 15h40; sai do rascunho só com a R da Operação confirmada e o teste contra o código dela passando (checagem às 19h12). Merge
   do Rodrigo qua 30/12 10h10 se a versão entrar às 18h02 (senão, dia seguinte à confirmação, mesmo horário); conferência em produção às 10h20.
   Sem espera pela advogada (o texto não muda).
+- **Ter 29/12, 19h00–19h06 (Brasília), revisão da pouca visita (pedido do Rodrigo por voz, repassado pela sessão Playbook; "mergear agora"):**
+  PR com título da inicial ("TEF, Pix e maquininha integrados ao seu PDV · Antere") e as páginas de TEF, Pix no caixa e maquininha integrada
+  no rodapé de todas as páginas do gerador e na inicial ("Por produto"). Menu sem mudança (formato a decidir). Branch da sessão (sem prévia no
+  Cloudflare): build de produção e capturas locais. 48 testes ok. Repositório do site público no GitHub: decisão do Rodrigo.

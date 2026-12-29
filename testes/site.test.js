@@ -1145,6 +1145,19 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.ok(/TABELA_C6\[MODO\]\[f\]\.credito/.test(sim) && !/parcelado|adicional/.test(sim), sim.slice(0, 200));
   });
 
+  await t('busca (29/12, revisão da pouca visita): título da inicial com TEF, Pix e maquininha; as 3 páginas de busca no rodapé de todas as páginas do gerador e na inicial', async () => {
+    const ler = (f) => fs.readFileSync(path.join(PUB, f), 'utf8');
+    assert.ok(ler('index.html').includes('<title>TEF, Pix e maquininha integrados ao seu PDV · Antere</title>'), 'título');
+    assert.ok(ler('index.html').includes('<meta property="og:title" content="TEF, Pix e maquininha integrados ao seu PDV · Antere">'), 'og:title');
+    const BUSCA = [['tef-integrado.html', 'TEF integrado ao PDV'], ['pix-no-caixa.html', 'Pix no caixa'], ['maquininha-integrada.html', 'Maquininha integrada']];
+    for (const f of [...PAGINAS, ...BUSCA.map(x => x[0])]) {
+      const pe = ler(f), rod = pe.slice(pe.indexOf('<footer'));
+      for (const [href, txt] of BUSCA) assert.ok(rod.includes('<a href="' + href + '">' + txt + '</a>'), f + ': rodapé sem ' + href);
+    }
+    const ini = ler('index.html'), prod = ini.slice(ini.indexOf('id="por-produto"'), ini.indexOf('</p>', ini.indexOf('id="por-produto"')));
+    for (const [href, txt] of BUSCA) assert.ok(prod.includes('<a href="' + href + '">' + txt + '</a>'), 'inicial sem ' + href);
+  });
+
   await b.close();
   console.log(`${ok} testes ok, ${falhas} falharam` + (libNova ? ' (com as regras do n8n)' : lib ? ' (a lib do n8n ao lado ainda tem o contrato antigo: corpos do formulário não conferidos por ela)' : ' (sem o antere-automacao ao lado: regras do n8n não conferidas)'));
   process.exitCode = falhas ? 1 : 0;
