@@ -930,3 +930,8 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   qua 30/12 12h). JSON estático das taxas: PR na qua 06/01 (lembrete às 10h12), merge até sex 08/01, com as linhas do "Adicional por
   parcela"; a Operação liga a conferência em qua 27/01. Correção completa do parcelado: janeiro, depois das respostas do C6, com fórmula e
   exemplo numérico antes do PR (aceitar 1 parcela ou explicar por que o campo começa em 2).
+- **Ter 29/12, 1h17 (Brasília): tabela do C6 confirmada pelo Rodrigo** (as taxas oficiais são as da aba `c6pay_taxas`; pendência retirada) e
+  **PR #19 mesclado** (main 95e3e70). Conferência em produção às 1h19: as 14 páginas iguais à main; calculadora com "menor taxa no crédito à
+  vista" e o aviso do adicional só no D+1 com parcelado (D+1 com parcelado R$ 198 e aviso; D+1 sem R$ 110; D+31 com R$ 380; D+31 sem R$ 308;
+  celular e computador, sem aviso no D+31); pergunta frequente da inicial com o texto novo; raiz `/calculadora` → 301 para o www. Capturas
+  `producao_`. Parcelado: 1 parcela = crédito à vista, sem o adicional (aprovado); a regra do adicional continua em aberto (fórmula em janeiro).
