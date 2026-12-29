@@ -1,0 +1,187 @@
+{
+ "copiado_em": "2026-12-29 00:05 (Brasília)",
+ "fonte": "Planilha Leads Site, aba c6pay_taxas (gid 1018233910), copiada linha a linha, sem mudar nada",
+ "uso": "testes/site.test.js confere a TABELA_C6 da calculadora e da página inicial contra estas linhas (Débito, Crédito à vista e Parcelado 2 a 6). Quando a planilha mudar, siga o passo a passo do README (seção \"Taxas do C6\").",
+ "linhas": [
+  {
+   "modalidade": "Débito",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "ate_8k",
+   "taxa": "1.07%"
+  },
+  {
+   "modalidade": "Débito",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "8k_30k",
+   "taxa": "0.82%"
+  },
+  {
+   "modalidade": "Débito",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "acima_30k",
+   "taxa": "0.82%"
+  },
+  {
+   "modalidade": "Crédito à vista",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "ate_8k",
+   "taxa": "3.20%"
+  },
+  {
+   "modalidade": "Crédito à vista",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "8k_30k",
+   "taxa": "2.95%"
+  },
+  {
+   "modalidade": "Crédito à vista",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "acima_30k",
+   "taxa": "2.95%"
+  },
+  {
+   "modalidade": "Parcelado 2 a 6",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "ate_8k",
+   "taxa": "2.59%"
+  },
+  {
+   "modalidade": "Parcelado 2 a 6",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "8k_30k",
+   "taxa": "2.14%"
+  },
+  {
+   "modalidade": "Parcelado 2 a 6",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "acima_30k",
+   "taxa": "2.14%"
+  },
+  {
+   "modalidade": "Parcelado 7 a 12",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "ate_8k",
+   "taxa": "2.89%"
+  },
+  {
+   "modalidade": "Parcelado 7 a 12",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "8k_30k",
+   "taxa": "2.44%"
+  },
+  {
+   "modalidade": "Parcelado 7 a 12",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "acima_30k",
+   "taxa": "2.44%"
+  },
+  {
+   "modalidade": "Adicional por parcela",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "ate_8k",
+   "taxa": "0.99%"
+  },
+  {
+   "modalidade": "Adicional por parcela",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "8k_30k",
+   "taxa": "0.69%"
+  },
+  {
+   "modalidade": "Adicional por parcela",
+   "recebimento": "D1_com_antecipacao",
+   "faixa_tpv": "acima_30k",
+   "taxa": "0.69%"
+  },
+  {
+   "modalidade": "Débito",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "ate_8k",
+   "taxa": "1.07%"
+  },
+  {
+   "modalidade": "Débito",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "8k_30k",
+   "taxa": "0.94%"
+  },
+  {
+   "modalidade": "Débito",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "acima_30k",
+   "taxa": "0.82%"
+  },
+  {
+   "modalidade": "Crédito à vista",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "ate_8k",
+   "taxa": "2.09%"
+  },
+  {
+   "modalidade": "Crédito à vista",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "8k_30k",
+   "taxa": "1.96%"
+  },
+  {
+   "modalidade": "Crédito à vista",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "acima_30k",
+   "taxa": "1.84%"
+  },
+  {
+   "modalidade": "Parcelado 2 a 6",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "ate_8k",
+   "taxa": "2.59%"
+  },
+  {
+   "modalidade": "Parcelado 2 a 6",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "8k_30k",
+   "taxa": "2.46%"
+  },
+  {
+   "modalidade": "Parcelado 2 a 6",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "acima_30k",
+   "taxa": "2.34%"
+  },
+  {
+   "modalidade": "Parcelado 7 a 12",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "ate_8k",
+   "taxa": "2.89%"
+  },
+  {
+   "modalidade": "Parcelado 7 a 12",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "8k_30k",
+   "taxa": "2.76%"
+  },
+  {
+   "modalidade": "Parcelado 7 a 12",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "acima_30k",
+   "taxa": "2.64%"
+  },
+  {
+   "modalidade": "Adicional por parcela",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "ate_8k",
+   "taxa": "0.00%"
+  },
+  {
+   "modalidade": "Adicional por parcela",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "8k_30k",
+   "taxa": "0.00%"
+  },
+  {
+   "modalidade": "Adicional por parcela",
+   "recebimento": "D31_sem_antecipacao",
+   "faixa_tpv": "acima_30k",
+   "taxa": "0.00%"
+  }
+ ]
+}

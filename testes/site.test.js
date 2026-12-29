@@ -1074,6 +1074,42 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.ok(n >= 13, 'links do WhatsApp: ' + n);
   });
 
+  // ---------------- taxas do C6 (29/12, PR #19) ----------------
+  // As taxas da calculadora e da mini simulação da inicial são fixas no código (TABELA_C6). A cópia da aba c6pay_taxas da planilha fica em
+  // testes/c6pay_taxas.json, com a data da cópia. Sem rede: este teste não lê a planilha. Passo a passo de quando uma taxa mudar: README.
+  const COPIA_TAXAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'c6pay_taxas.json'), 'utf8'));
+  const MOD_TAXA = { 'Débito': 'debito', 'Crédito à vista': 'credito', 'Parcelado 2 a 6': 'parcelado' }, REC_TAXA = { D1_com_antecipacao: 'D1', D31_sem_antecipacao: 'D31' };
+  const tabelaDaCopia = (c) => { const o = {}; for (const l of c.linhas) { const k = MOD_TAXA[l.modalidade], r = REC_TAXA[l.recebimento]; if (!k || !r) continue;
+    ((o[r] = o[r] || {})[l.faixa_tpv] = o[r][l.faixa_tpv] || {})[k] = Number(String(l.taxa).replace('%', '').replace(',', '.')); } return o; };
+  const tabelasDoTexto = (txt) => [...txt.matchAll(/TABELA_C6 = (\{[\s\S]*?\n\});/g)].map(m => Function('return ' + m[1])());
+  function diferencasTaxas(a, b) {
+    const d = [], chaves = (x, y) => [...new Set([...Object.keys(x || {}), ...Object.keys(y || {})])];
+    for (const r of chaves(a, b)) for (const f of chaves(a[r], b[r])) for (const k of chaves((a[r] || {})[f], (b[r] || {})[f])) {
+      const x = ((a[r] || {})[f] || {})[k], y = ((b[r] || {})[f] || {})[k]; if (x !== y) d.push(r + ' ' + f + ' ' + k + ': ' + x + ' no código, ' + y + ' na cópia'); }
+    return d;
+  }
+  await t('taxas do C6: calculadora e inicial iguais à cópia da planilha (testes/c6pay_taxas.json, com data)', async () => {
+    assert.match(COPIA_TAXAS.copiado_em, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} \(Brasília\)$/, 'data da cópia');
+    assert.strictEqual(COPIA_TAXAS.linhas.length, 30, 'linhas da aba');
+    const copia = tabelaDaCopia(COPIA_TAXAS);
+    assert.strictEqual(Object.values(copia).flatMap(r => Object.values(r)).flatMap(f => Object.values(f)).filter(Number.isFinite).length, 18, '2 prazos × 3 faixas × 3 meios');
+    const fontes = [['_src/inicio/inicio.js', path.join(SRC, 'inicio', 'inicio.js')], ['_src/inicio/paginas/calculadora.js.html', path.join(SRC, 'inicio', 'paginas', 'calculadora.js.html')]];
+    for (const f of fs.readdirSync(PUB).filter(x => x.endsWith('.html'))) fontes.push(['public/' + f, path.join(PUB, f)]);
+    let n = 0;
+    for (const [nome, arq] of fontes) for (const tab of tabelasDoTexto(fs.readFileSync(arq, 'utf8'))) { n++; assert.deepStrictEqual(diferencasTaxas(tab, copia), [], nome); }
+    assert.ok(n >= 12, 'tabelas conferidas: ' + n); // as 2 fontes, a calculadora (2 cópias) e a inicial de cada página
+  });
+  await t('taxas do C6: o teste acusa quando só uma das duas tabelas muda (código ou cópia)', async () => {
+    const copia = tabelaDaCopia(COPIA_TAXAS), codigo = tabelasDoTexto(fs.readFileSync(path.join(SRC, 'inicio', 'paginas', 'calculadora.js.html'), 'utf8'))[0];
+    assert.deepStrictEqual(diferencasTaxas(codigo, copia), []);
+    const codigoMudado = JSON.parse(JSON.stringify(codigo)); codigoMudado.D31['8k_30k'].debito = 0.82; // só o código muda
+    assert.deepStrictEqual(diferencasTaxas(codigoMudado, copia), ['D31 8k_30k debito: 0.82 no código, 0.94 na cópia']);
+    const copiaMudada = JSON.parse(JSON.stringify(COPIA_TAXAS)); copiaMudada.linhas.find(l => l.modalidade === 'Crédito à vista' && l.recebimento === 'D1_com_antecipacao' && l.faixa_tpv === 'ate_8k').taxa = '3.10%';
+    assert.deepStrictEqual(diferencasTaxas(codigo, tabelaDaCopia(copiaMudada)), ['D1 ate_8k credito: 3.2 no código, 3.1 na cópia']); // só a cópia muda
+    const semLinha = JSON.parse(JSON.stringify(COPIA_TAXAS)); semLinha.linhas = semLinha.linhas.filter(l => !(l.modalidade === 'Débito' && l.recebimento === 'D31_sem_antecipacao' && l.faixa_tpv === 'acima_30k'));
+    assert.deepStrictEqual(diferencasTaxas(codigo, tabelaDaCopia(semLinha)), ['D31 acima_30k debito: 0.82 no código, undefined na cópia']); // linha some da cópia
+  });
+
   await b.close();
   console.log(`${ok} testes ok, ${falhas} falharam` + (libNova ? ' (com as regras do n8n)' : lib ? ' (a lib do n8n ao lado ainda tem o contrato antigo: corpos do formulário não conferidos por ela)' : ' (sem o antere-automacao ao lado: regras do n8n não conferidas)'));
   process.exitCode = falhas ? 1 : 0;
