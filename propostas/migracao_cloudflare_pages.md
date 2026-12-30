@@ -970,3 +970,16 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   **No dia do merge** (marcado pelo Rodrigo depois da Operação confirmar `site-v3-2912` no ar): trocar a data, rodar os testes contra o código
   dela e tirar do rascunho pelo menos 1 hora antes. PR #21: conferência aceita. Prévia do menu com as 3 páginas em "Soluções": até sex 08/01,
   sem publicar (lembrete ter 05/01 14h12). O rodapé do formulário (`proposta.html`, fora do gerador) ainda não tem as 3 páginas de busca.
+- **Ter 29/12, ~21h50 (Brasília), PR #20 aceito pelo Rodrigo, com 2 ajustes (commit 59da867):** vírgula em "use o link Descadastrar, quando
+  houver no e-mail, ou escreva para…" (Política e Termos); item do Cloudflare termina em "nos mostra só números agregados." (sai "essa contagem
+  não usa cookies").
+  - **Verificação guardada (29/12, 21h20):** documentação do Cloudflare Web Analytics (developers.cloudflare.com/web-analytics, FAQ e
+    data-metrics): dados agregados e amostrados no painel, coleta de página, referência, país, aparelho, navegador e sistema; "Cloudflare does
+    not track individual end users across our customers' Internet properties"; não fala de cookies, IP nem fingerprinting. No site no ar
+    (Playwright, /sobre e /calculadora): o beacon (static.cloudflareinsights.com e POST cloudflareinsights.com/cdn-cgi/rum) não gravou cookie,
+    localStorage nem sessionStorage, não mandou nem recebeu cookie.
+  - **Merge:** qua 30/12, 20h47, se o opt-in entrar (Operação aplica o Formulario às 19h38, reserva 20h02, e avisa `site-v3-2912` no ar; o
+    Rodrigo passa o aviso). Aviso até 19h50: trocar a data, testes contra o código da Operação, tirar do rascunho até 20h30 (lembrete 19h51).
+    Sem aviso até 20h10: seg 04/01 10h10 (lembrete 20h11). Nada na véspera de Ano-Novo.
+  - Rodapé do formulário com os 3 links: junto com a prévia do menu (até 08/01). Repositório privado: conferência e passo a passo na ter 05/01,
+    junto do TEC-57. Segmentos e página Sobre: tabela de opções até 08/01.
