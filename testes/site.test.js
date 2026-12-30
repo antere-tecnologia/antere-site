@@ -218,31 +218,6 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await ctx.close();
   });
 
-  await t('formulário: caixa de opt-in do WhatsApp (30/10, pedido da Operação): opcional, desmarcada, separada da LGPD, junto do WhatsApp; vai optin_whatsapp e o texto na etapa 1, nada na etapa 2', async () => {
-    const TXT = 'Quero receber a proposta e o acompanhamento da Antere pelo WhatsApp';
-    for (const marcar of [false, true]) {
-      const { ctx, reqs } = await contexto(b, { webhooks: etapa1Ok(EMP), viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
-      await p.goto(BASE + '/proposta.html?previa=1');
-      assert.strictEqual((await p.textContent('label:has(#f-optin)')).trim(), TXT);
-      assert.strictEqual(await p.isChecked('#f-optin'), false, 'começa desmarcada');
-      assert.strictEqual(await p.getAttribute('#f-optin', 'required'), null, 'não é obrigatória');
-      assert.ok(await p.evaluate(() => document.getElementById('f-optin').closest('.campo').contains(document.getElementById('f-whatsapp'))), 'fica junto do campo de WhatsApp');
-      assert.ok(await p.evaluate(() => document.getElementById('f-optin').closest('.campo') !== document.getElementById('f-lgpd').closest('.campo')), 'separada da LGPD');
-      assert.ok(!/obrigat/i.test(await p.evaluate(() => document.getElementById('f-optin').closest('.campo').textContent)));
-      assert.match(await p.textContent('label:has(#f-lgpd)'), /^\s*Concordo com o uso dos meus dados para elaboração da proposta, conforme a LGPD e a Política de Privacidade\.\s*$/, 'texto da LGPD mantido');
-      await preencheE1(p, ['tef']); if (marcar) await p.check('#f-optin');
-      await p.uncheck('#f-lgpd'); await p.click('#b1');
-      assert.strictEqual(reqs.length, 0, 'a LGPD continua obrigatória, com ou sem o opt-in'); assert.ok((await p.textContent('#e-consentimento_lgpd')).length > 0);
-      assert.strictEqual(await p.textContent('#e-whatsapp'), '');
-      await p.check('#f-lgpd'); await p.click('#b1'); await p.waitForSelector('#pf-e2:not([hidden])');
-      const c1 = reqs[0].corpo;
-      assert.strictEqual(c1.optin_whatsapp, marcar); assert.strictEqual(c1.optin_whatsapp_texto, TXT); assert.strictEqual(c1.consentimento_lgpd, true);
-      if (confereLib(c1)) { const v = lib.validarEtapa1(c1); assert.ok(v.ok, JSON.stringify(v)); if ('optin_whatsapp' in v.dados) assert.strictEqual(v.dados.optin_whatsapp, marcar ? 'sim' : '', 'regra optinDoLead da Operação'); }
-      await p.fill('#f-sistema', 'Linx'); await p.fill('#f-lojas', '1'); await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])');
-      assert.ok(!Object.keys(reqs[1].corpo).some(k => /optin/.test(k)), 'nada muda na etapa 2');
-      await ctx.close();
-    }
-  });
   await t('formulário (AUT-156, 25/12): rede com 2+ lojas enviadas vê "Nossa equipe vai entrar em contato"; 1 loja, sem TEF, erro ou outro status ficam na tela de hoje', async () => {
     const casos = [
       { nome: 'TEF + PDVet, 3 lojas, escalonar', produtos: ['tef', 'pdvet'], lojas: '3', resp: { status: 200, body: { ok: true, status: 'proposta_enviada', email: 'maria@empresa.com.br', escalonar: true, interesse_adicional: ['pdvet'], url_pdvet: 'https://portal.pdvet.com.br/cadastro' } }, rede: true },
@@ -949,7 +924,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     const e1 = prop.slice(prop.indexOf('<form id="f1"'), prop.indexOf('</form>', prop.indexOf('<form id="f1"')));
     assert.ok(e1.indexOf('id="t-contato"') > 0 && e1.indexOf('id="t-contato"') < e1.indexOf('id="b1"'), 'frase antes do botão de enviar da etapa 1');
     assert.ok(e1.includes('Veja os <a href="https://legal.antere.com.br/termos.html#comunicacao" target="_blank" rel="noopener">termos</a>.</p>'), 'link para os termos');
-    assert.strictEqual((e1.match(/type="checkbox"/g) || []).length, 2 + 4, 'sem caixa nova: só a opcional do WhatsApp, a da LGPD e os 4 produtos');
+    assert.strictEqual((e1.match(/type="checkbox"/g) || []).length, 1 + 4, 'só a caixa da LGPD e os 4 produtos (a caixa do WhatsApp saiu em 29/12)');
     const { ctx, reqs } = await contexto(b, { viewport: { width: 390, height: 844 }, webhooks: etapa1Ok(EMP) }); const p = await ctx.newPage();
     await p.goto(BASE + '/proposta.html?previa=1');
     assert.strictEqual((await p.textContent('#t-contato')).replace(/\s+/g, ' ').trim(), FRASE);
@@ -960,9 +935,9 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     const ter = fs.readFileSync(path.join(PUB, 'legal', 'termos.html'), 'utf8');
     assert.ok(ter.includes('<h2 id="comunicacao">5. Comunicação com você</h2>'), 'seção nova nos Termos');
     assert.ok(/autoriza a Antere a entrar em contato por e-mail, telefone e WhatsApp sobre a proposta que pediu e sobre o serviço/.test(ter));
-    assert.ok(ter.includes('responda <strong>SAIR</strong> no WhatsApp ou escreva para <strong>comercial@antere.com.br</strong>'), 'como parar');
+    assert.ok(ter.includes('responda <strong>SAIR</strong> no WhatsApp, use o link Descadastrar dos e-mails ou escreva para <strong>comercial@antere.com.br</strong>'), 'como parar (29/12: com o Descadastrar dos e-mails)');
     assert.deepStrictEqual([...ter.matchAll(/<h2[^>]*>(\d+)\./g)].map(m => Number(m[1])), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 'seções renumeradas');
-    assert.match(ter, /Última atualização: 16 de dezembro de 2026 —/);
+    assert.match(ter, /Última atualização: (__DATA_PUBLICACAO__|\d{1,2} de [a-zç]+ de 20\d\d) —/);
     const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8');
     assert.ok(pol.includes('conforme a seção 5 dos nossos <a href="./termos.html#comunicacao">Termos de Serviço</a>'), 'Política, seção 4');
     assert.ok(pol.slice(pol.indexOf('<h2>7.'), pol.indexOf('<h2>8.')).includes('responda <strong>SAIR</strong> no WhatsApp'), 'Política, seção 7');
@@ -1024,7 +999,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.deepStrictEqual(itens, ['RD Station', 'Google (Google Sheets)', 'Meta (WhatsApp Business Platform)', 'Google (Google Ads)', 'Google (Gemini)', 'Resend', 'Chatwoot', 'Brevo e Emailable', 'Slack', 'Anthropic (Claude)', 'Cloudflare', 'Provedor de hospedagem (Cloudfy)']);
     for (const x of ['Chatwoot</strong> — plataforma de atendimento onde a nossa equipe conversa com você por WhatsApp e e-mail.', 'Brevo e Emailable</strong> — envio de e-mails de campanhas comerciais e verificação de endereços de e-mail.', 'Slack</strong> — avisos internos para a nossa equipe sobre o andamento do seu atendimento.', 'Anthropic (Claude)</strong> — assistentes de inteligência artificial usados pela nossa equipe na operação interna, como a organização de relatórios e o apoio ao atendimento.', 'Cloudflare</strong> — hospedagem do nosso site e das páginas legais.', '<p>Quando você contrata um serviço de parceiros que atendemos, como a PayGo, o C6 Bank ou o PDVet, seus dados são compartilhados com eles para o cadastro, a ativação, a cobrança e a continuidade do serviço contratado.</p>']) assert.ok(s5.includes(x), x);
     // a data é a do dia em que a política foi publicada em legal.antere.com.br, depois da troca do DNS (04/11/2026, Brasília)
-    assert.match(pol, /Última atualização: 16 de dezembro de 2026 —/); // 16/12: comunicação pelos termos (seções 4 e 7) assert.ok(!pol.includes('__DATA_PUBLICACAO__'));
+    assert.match(pol, /Última atualização: (__DATA_PUBLICACAO__|\d{1,2} de [a-zç]+ de 20\d\d) —/); // 16/12: comunicação pelos termos (seções 4 e 7) assert.ok(!pol.includes('__DATA_PUBLICACAO__'));
   });
   await t('marca (10/11, Meta): "Antere é uma marca de … — CNPJ …" no rodapé das 8 páginas e das 3 legais; CNPJ válido e igual ao da documentação', async () => {
     const cnpj = MARCA.match(/CNPJ (\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})\.$/)[1], d = cnpj.replace(/\D/g, '').split('').map(Number);
@@ -1145,26 +1120,42 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     assert.ok(/TABELA_C6\[MODO\]\[f\]\.credito/.test(sim) && !/parcelado|adicional/.test(sim), sim.slice(0, 200));
   });
 
-  await t('AUT-133 (29/12): a etapa 1 manda optin_versao da caixa de hoje, sem mudar a tela; texto e versão iguais à tabela da Operação', async () => {
-    const TXT = 'Quero receber a proposta e o acompanhamento da Antere pelo WhatsApp', VERSAO = 'site-v1-3010';
-    for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 900 }]) for (const marcar of [true, false]) {
+  await t('AUT-133 (29/12, 21h06): sem a caixa do WhatsApp; a etapa 1 manda optin_whatsapp true, o texto da frase dos termos lido da tela e optin_versao site-v3-2912; LGPD e frase iguais', async () => {
+    const FRASE = 'Ao enviar, você aceita receber contato da Antere por e-mail, telefone e WhatsApp. Veja os termos.', VERSAO = 'site-v3-2912';
+    for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 900 }]) {
       const { ctx, reqs } = await contexto(b, { viewport, webhooks: etapa1Ok(EMP) }); const p = await ctx.newPage();
       await p.goto(BASE + '/proposta.html?previa=1');
-      assert.strictEqual((await p.textContent('#t-optin')).trim(), TXT, 'texto da tela sem mudança');
-      await preencheE1(p, ['tef']); if (marcar) await p.check('#f-optin'); await p.click('#b1'); await p.waitForSelector('#pf-e2:not([hidden])');
+      assert.strictEqual(await p.locator('#f-optin, #t-optin, input[name=optin_whatsapp]').count(), 0, 'sem a caixa do WhatsApp');
+      assert.ok(!(await p.textContent('#pf-e1')).includes('Quero receber a proposta e o acompanhamento'), 'sem o texto da caixa');
+      assert.strictEqual((await p.textContent('#t-contato')).replace(/\s+/g, ' ').trim(), FRASE, 'frase dos termos igual');
+      assert.match(await p.textContent('label:has(#f-lgpd)'), /^\s*Concordo com o uso dos meus dados para elaboração da proposta, conforme a LGPD e a Política de Privacidade\.\s*$/, 'LGPD igual');
+      await preencheE1(p, ['tef']); await p.uncheck('#f-lgpd'); await p.click('#b1');
+      assert.strictEqual(reqs.length, 0, 'a LGPD continua obrigatória'); assert.ok((await p.textContent('#e-consentimento_lgpd')).length > 0);
+      await p.check('#f-lgpd'); await p.click('#b1'); await p.waitForSelector('#pf-e2:not([hidden])');
       const c1 = reqs[0].corpo;
-      assert.deepStrictEqual([c1.optin_whatsapp, c1.optin_whatsapp_texto, c1.optin_versao], [marcar, TXT, VERSAO], viewport.width + (marcar ? ' marcada' : ' sem marcar'));
+      assert.deepStrictEqual([c1.optin_whatsapp, c1.optin_whatsapp_texto, c1.optin_versao, c1.consentimento_lgpd], [true, FRASE, VERSAO, true], String(viewport.width));
+      if (confereLib(c1)) assert.ok(lib.validarEtapa1(c1).ok, JSON.stringify(lib.validarEtapa1(c1)));
       await p.fill('#f-sistema', 'Linx'); await p.fill('#f-lojas', '1'); await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])');
-      assert.ok(!('optin_versao' in reqs[1].corpo), 'a etapa 2 não muda');
+      assert.ok(!Object.keys(reqs[1].corpo).some(k => /optin/.test(k)), 'a etapa 2 não muda');
       await ctx.close();
     }
-    // tabela de textos da Operação: a versão mandada tem de estar lá com o mesmo texto da tela; senão o n8n descarta o opt-in
+    // tabela de textos da Operação: a versão mandada tem de estar lá com a mesma frase; senão o n8n descarta o opt-in
     const LIB_OV = process.env.OPTIN_VERSAO_LIB || path.join(__dirname, '..', '..', 'antere-automacao', 'n8n', 'lib', 'optin_versao.js');
     if (!fs.existsSync(LIB_OV)) { console.log('   (tabela da Operação não encontrada em ' + LIB_OV + ': conferência de versão pulada)'); return; }
     const ov = require(LIB_OV);
-    assert.strictEqual(ov.OPTIN_VERSOES[VERSAO], TXT, 'a Operação ainda não tem ' + VERSAO + ' com este texto (versões: ' + Object.keys(ov.OPTIN_VERSOES).join(', ') + ')');
+    assert.strictEqual(ov.OPTIN_VERSOES[VERSAO], FRASE, 'a Operação ainda não tem ' + VERSAO + ' com esta frase (versões: ' + Object.keys(ov.OPTIN_VERSOES).join(', ') + ')');
     const r = ov.optinEtapa1({ optin_versao: VERSAO }, { optin_whatsapp: 'sim', optin_whatsapp_origem: 'formulario_site' });
-    assert.deepStrictEqual([r.optin_versao_desconhecida, r.optin_whatsapp, r.optin_whatsapp_texto], [false, 'sim', TXT], 'o n8n grava o opt-in com o texto da versão');
+    assert.deepStrictEqual([r.optin_versao_desconhecida, r.optin_whatsapp, r.optin_whatsapp_texto], [false, 'sim', FRASE], 'o n8n grava o opt-in com a frase da versão');
+  });
+  await t('AUT-133 (29/12): Política e Termos dizem que, ao pedir a proposta, o cliente autoriza a proposta e as mensagens por e-mail e WhatsApp, e como parar (SAIR)', async () => {
+    const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8'), ter = fs.readFileSync(path.join(PUB, 'legal', 'termos.html'), 'utf8');
+    assert.ok(pol.includes('<li>Enviar, por e-mail e por WhatsApp, a proposta que você pediu e as mensagens sobre ela, como respostas a dúvidas, lembretes e acompanhamento até a sua decisão. Ao pedir a proposta pelo formulário do site, você autoriza esse envio; o pedido fica registrado com data, hora e a versão do texto exibido.</li>'), 'política, seção 4');
+    assert.ok(pol.includes('responda <strong>SAIR</strong> no WhatsApp, use o link Descadastrar dos e-mails ou escreva para <strong>comercial@antere.com.br</strong>'), 'política, seção 7');
+    assert.ok(ter.includes('<p>Ao pedir a proposta pelo formulário do site, você autoriza a Antere a enviar a proposta e as mensagens sobre ela por e-mail e por WhatsApp.</p>'), 'termos, seção 5');
+    assert.ok(ter.includes('responda <strong>SAIR</strong> no WhatsApp, use o link Descadastrar dos e-mails'), 'termos, SAIR');
+  });
+  await t('publicação: Política e Termos com a data do dia da publicação (sem o marcador __DATA_PUBLICACAO__)', async () => {
+    for (const f of ['privacidade.html', 'termos.html']) assert.ok(!fs.readFileSync(path.join(PUB, 'legal', f), 'utf8').includes('__DATA_PUBLICACAO__'), 'legal/' + f + ': trocar o marcador pela data da publicação antes do merge');
   });
 
   await t('busca (29/12, revisão da pouca visita): título da inicial com TEF, Pix e maquininha; as 3 páginas de busca no rodapé de todas as páginas do gerador e na inicial', async () => {

@@ -360,8 +360,7 @@ footer .legal a{text-decoration:underline}
   <p class="pf-destaque">C6 Pay: crédito a partir de 1,84% (31 dias) e débito a partir de 0,82%. Pix grátis e ilimitado somente no C6 Bank. Nos demais bancos que atendemos, cada um tem a sua condição, e o cliente trata direto com o banco.</p>
   <form id="f1" novalidate>
     <div class="campo"><label for="f-nome">Nome completo</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required><p class="erro" id="e-nome"></p></div>
-    <div class="campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required><p class="erro" id="e-whatsapp"></p>
-      <label class="opcao consent optin"><input type="checkbox" id="f-optin" name="optin_whatsapp"> <span id="t-optin">Quero receber a proposta e o acompanhamento da Antere pelo WhatsApp</span></label></div>
+    <div class="campo"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required><p class="erro" id="e-whatsapp"></p></div>
     <div class="campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required><span class="dica">A proposta chega neste e-mail.</span><p class="erro" id="e-email"></p>
       <div class="sugestao" id="sug-email" role="status" aria-live="polite" hidden><span>Você quis dizer <strong id="sug-texto"></strong>?</span><div class="acoes"><button class="btn btn-primary" type="button" id="sug-sim">Sim, trocar</button><button class="btn btn-ghost" type="button" id="sug-nao">Não, está certo</button></div></div></div>
     <div class="campo"><label for="f-cnpj">CNPJ</label><input id="f-cnpj" name="cnpj" type="text" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" required><p class="erro" id="e-cnpj"></p></div>
@@ -542,9 +541,11 @@ if(!le())abre();
 /* Formulário de proposta em 2 etapas (15/10/2026). Contrato: antere-automacao/docs/contrato_formulario_site.md.
    Com a chave desligada (site-config.js), a página manda o visitante ao formulário antigo; ?previa=1 abre mesmo assim (teste). */
 (function(){
-/* AUT-133 (29/12): versão do texto do opt-in que está na tela (#t-optin, a caixa opcional de 30/10). Trocar sempre que o texto mudar,
-   junto com a tabela OPTIN_VERSOES da Operação (antere-automacao, n8n/lib/optin_versao.js): versão que o n8n não conhece descarta o opt-in. */
-var OPTIN_VERSAO='site-v1-3010';
+/* AUT-133 (29/12, 21h06, Rodrigo): sem a caixa do WhatsApp; quem envia o formulário recebe a proposta e as mensagens por e-mail e WhatsApp.
+   O texto do aceite é a frase dos termos (#t-contato), lida da tela; o texto completo fica na Política de Privacidade. Trocar a versão sempre que
+   a frase mudar, junto com a tabela OPTIN_VERSOES da Operação (antere-automacao, n8n/lib/optin_versao.js): versão que o n8n não conhece descarta
+   o opt-in. */
+var OPTIN_VERSAO='site-v3-2912';
 var E1='https://raregoat-n8n.cloudfy.live/webhook/site-proposta-etapa1',E2='https://raregoat-n8n.cloudfy.live/webhook/site-proposta-etapa2',CONTA_PJ='',DADOS='https://raregoat-n8n.cloudfy.live/webhook/form-proposta-dados',DOM=["gmail.com", "hotmail.com", "outlook.com", "live.com", "yahoo.com", "yahoo.com.br", "icloud.com", "uol.com.br", "bol.com.br", "terra.com.br"],ANTIGO='https://raregoat-n8n.cloudfy.live/form/proposta?ref=site_institucional',PDVET='https://portal.pdvet.com.br/cadastro',SEND_TO='AW-18479570694/4-TPCPzV6ZcdEIa-3-tE',K='antere_form_site';
 var q;try{q=new URLSearchParams(window.location.search)}catch(e){q=new URLSearchParams('')}
 var ORIG=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','ref'];
@@ -617,7 +618,7 @@ var cad=null;
 // ---------- etapa 1
 var f1=$('f1'),b1=$('b1'),s1=$('s1');
 f1.addEventListener('submit',function(e){e.preventDefault();limpaErros(f1);s1.textContent='';
- var c={nome:f1.nome.value.trim(),whatsapp:f1.whatsapp.value.trim(),email:f1.email.value.trim(),cnpj:dig(f1.cnpj.value),caixas:f1.caixas.value.trim(),produtos:marcados(f1,'produtos'),consentimento_lgpd:$('f-lgpd').checked,optin_whatsapp:$('f-optin').checked,optin_whatsapp_texto:$('t-optin').textContent,optin_versao:OPTIN_VERSAO,website:f1.website.value};
+ var c={nome:f1.nome.value.trim(),whatsapp:f1.whatsapp.value.trim(),email:f1.email.value.trim(),cnpj:dig(f1.cnpj.value),caixas:f1.caixas.value.trim(),produtos:marcados(f1,'produtos'),consentimento_lgpd:$('f-lgpd').checked,optin_whatsapp:true,optin_whatsapp_texto:$('t-contato').textContent.replace(/\s+/g,' ').trim(),optin_versao:OPTIN_VERSAO,website:f1.website.value};
  var er=[];
  if(c.nome.length<2||!/[A-Za-zÀ-ÿ]/.test(c.nome))er.push({campo:'nome',erro:c.nome?'invalido':'obrigatorio'});
  if(!zapOk(c.whatsapp))er.push({campo:'whatsapp',erro:c.whatsapp?'invalido':'obrigatorio'});
