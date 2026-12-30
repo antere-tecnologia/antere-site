@@ -935,7 +935,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     const ter = fs.readFileSync(path.join(PUB, 'legal', 'termos.html'), 'utf8');
     assert.ok(ter.includes('<h2 id="comunicacao">5. Comunicação com você</h2>'), 'seção nova nos Termos');
     assert.ok(/autoriza a Antere a entrar em contato por e-mail, telefone e WhatsApp sobre a proposta que pediu e sobre o serviço/.test(ter));
-    assert.ok(ter.includes('responda <strong>SAIR</strong> no WhatsApp, use o link Descadastrar, quando houver no e-mail ou escreva para <strong>comercial@antere.com.br</strong>'), 'como parar (29/12: com o Descadastrar dos e-mails)');
+    assert.ok(ter.includes('responda <strong>SAIR</strong> no WhatsApp, use o link Descadastrar, quando houver no e-mail, ou escreva para <strong>comercial@antere.com.br</strong>'), 'como parar (29/12: com o Descadastrar dos e-mails)');
     assert.deepStrictEqual([...ter.matchAll(/<h2[^>]*>(\d+)\./g)].map(m => Number(m[1])), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 'seções renumeradas');
     assert.match(ter, /Última atualização: (__DATA_PUBLICACAO__|\d{1,2} de [a-zç]+ de 20\d\d) —/);
     const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8');
@@ -1150,10 +1150,10 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
   await t('AUT-133 (29/12): Política e Termos dizem que, ao pedir a proposta, o cliente autoriza a proposta e as mensagens por e-mail e WhatsApp, e como parar (SAIR)', async () => {
     const pol = fs.readFileSync(path.join(PUB, 'legal', 'privacidade.html'), 'utf8'), ter = fs.readFileSync(path.join(PUB, 'legal', 'termos.html'), 'utf8');
     assert.ok(pol.includes('<li>Enviar, por e-mail e por WhatsApp, a proposta que você pediu e as mensagens sobre ela, como respostas a dúvidas, lembretes e acompanhamento até a sua decisão. Ao pedir a proposta pelo formulário do site, você autoriza esse envio; o pedido fica registrado com data, hora e a versão do texto exibido.</li>'), 'política, seção 4');
-    assert.ok(pol.includes('responda <strong>SAIR</strong> no WhatsApp, use o link Descadastrar, quando houver no e-mail ou escreva para <strong>comercial@antere.com.br</strong>'), 'política, seção 7');
+    assert.ok(pol.includes('responda <strong>SAIR</strong> no WhatsApp, use o link Descadastrar, quando houver no e-mail, ou escreva para <strong>comercial@antere.com.br</strong>'), 'política, seção 7');
     assert.ok(ter.includes('<p>Ao pedir a proposta pelo formulário do site, você autoriza a Antere a enviar a proposta e as mensagens sobre ela por e-mail e por WhatsApp.</p>'), 'termos, seção 5');
     assert.ok(ter.includes('responda <strong>SAIR</strong> no WhatsApp, use o link Descadastrar, quando houver no e-mail'), 'termos, SAIR');
-    assert.ok(pol.includes('O Cloudflare também conta as visitas ao site (páginas vistas, de onde veio a visita, país, tipo de aparelho e navegador) e nos mostra só números agregados; essa contagem não usa cookies.'), 'política, medição de visitas (30/12)');
+    assert.ok(pol.includes('O Cloudflare também conta as visitas ao site (páginas vistas, de onde veio a visita, país, tipo de aparelho e navegador) e nos mostra só números agregados.'), 'política, medição de visitas (30/12)');
   });
   await t('formulário (30/12): o título da tela final recebe o foco (leitor de tela) sem borda de foco, no computador e no celular, com clique e com Enter', async () => {
     for (const viewport of [{ width: 1366, height: 900 }, { width: 390, height: 844 }]) for (const tecla of [false, true]) {
