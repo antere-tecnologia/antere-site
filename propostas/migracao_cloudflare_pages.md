@@ -953,3 +953,13 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   `site-v1-3010` no nó 02; backlog da Operação 9d90ad46) e `n8n/lib/optin_versao.js` tem `"site-v1-3010": "Quero receber a proposta e o
   acompanhamento da Antere pelo WhatsApp"`; o teste do site contra essa lib passa (48 ok). Merge do Rodrigo qua 30/12 10h10. PR #20 e PR #21
   conflitam só em `testes/site.test.js`: o que for mesclado por último recebe a main antes (checagem qua 30/12 9h38).
+- **Ter 29/12, 19h39 (Brasília): PR #21 mesclado pelo Rodrigo** (main 62ba516). Conferência em produção às 21h08: título da inicial novo, as 3
+  páginas de busca no rodapé (inicial, calculadora, TEF) e no bloco "Por produto" da inicial, as 3 respondem 200; as 11 páginas do www iguais à
+  main **tirando o script do Cloudflare Web Analytics**, que passou a ser injetado antes do `</body>` (medição ligada no painel); legais iguais.
+  Capturas `producao_`. A Política não cita a medição (sem cookies): avaliar menção.
+- **Ter 29/12, 21h06 (Brasília), decisão do Rodrigo (revoga a opção A):** a caixa do WhatsApp sai do formulário, sem frase nova; texto completo
+  só na Política; todo cliente que envia recebe proposta e mensagens por e-mail e WhatsApp. **PR #20 de volta ao rascunho às 21h07, título "NÃO
+  MESCLAR"**; merge das 10h10 suspenso (lembretes de 9h38 e 10h20 cancelados). Commit 6689d1b: sem a caixa, `optin_whatsapp` sempre true,
+  `optin_whatsapp_texto` = frase do `#t-contato`, `optin_versao` `site-v3-2912`; Política (seções 4 e 7) e Termos (seção 5) a partir dos textos
+  de 27/11, data com `__DATA_PUBLICACAO__`. Travas nos testes: versão na tabela da Operação (hoje só v2 e v1) e marcador de data. Prévia e
+  capturas feitas. Pedido de teste da Operação de hoje (`utm_campaign=zzteste_2912`) não é cliente.
