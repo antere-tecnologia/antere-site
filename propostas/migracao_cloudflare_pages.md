@@ -983,3 +983,14 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     Sem aviso até 20h10: seg 04/01 10h10 (lembrete 20h11). Nada na véspera de Ano-Novo.
   - Rodapé do formulário com os 3 links: junto com a prévia do menu (até 08/01). Repositório privado: conferência e passo a passo na ter 05/01,
     junto do TEC-57. Segmentos e página Sobre: tabela de opções até 08/01.
+- **Qua 30/12, 01h23 (Brasília), TEC-57, só leitura:** Netlify desligado do domínio (DoH: `www` → `antere-site.pages.dev`, `legal` →
+  `antere-legal.pages.dev`; as duas com `server: cloudflare`). Projeto `antere-site` do Netlify ainda existe, sem deploy novo (o último é o de
+  09/11 23h47, commit f1e7879); `antere-site.netlify.app` mostra essa versão antiga, sem domínio. O branch `site-no-ar-f1e7879` ainda existe
+  (f1e7879, ancestral da `main`) e não serve mais de volta (produção na `main`; volta = rollback do Cloudflare + "Revert" do PR).
+  - **Rodrigo (30/12): "Apagar em 05/01".** No lembrete de ter 05/01 10h10: conferir, apagar fora das janelas, trocar no roteiro de volta da
+    migração o passo do branch pelo caminho atual. Volta da exclusão: recriar o branch no mesmo commit.
+- **Qua 30/12, 19h51 (Brasília), PR #20:** aviso da v3 não chegou; nada mudou (rascunho, "NÃO MESCLAR", 59da867, sem conflito). Backlog da
+  Operação (leitura): lib com `site-v3-2912` e a frase exata; o opt-in de hoje saiu (10h27) e foi para dom 03/01, 9h47–15h20.
+  - **Rodrigo (30/12): merge do PR #20 dom 03/01, 15h08–15h20**, depois do aviso escrito dele. Data da Política e dos Termos: "3 de janeiro de
+    2027". Tirar do rascunho até 14h08 (lembretes dom 03/01 12h47 e 13h47). Sem aviso até 13h50, não sai do rascunho e pedir nova data
+    (reserva da Operação: sáb 09/01). O lembrete de 20h11 (seg 04/01) foi apagado.
