@@ -997,3 +997,5 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - **Rodrigo (30/12, 20h02): reserva do merge sáb 09/01, 15h08–15h20**, se domingo não der (lembrete de dom 13h47 cria os de 09/01, com a
     data "9 de janeiro de 2027"). Conferência pedida até sáb 02/01 12h (lembrete 10h12): sem conflito, testes, formulário sem caixa nem janela de
     WhatsApp. Estado em 30/12 20h03: 59da867, `clean`, `main` contida; com a lib da Operação, 50 ok e 1 falha (só a trava da data).
+  - **Rodrigo (30/12): "Manter o aviso"** "Ao enviar, você aceita receber contato da Antere por e-mail, telefone e WhatsApp. Veja os termos."
+    acima do botão do formulário (é o texto gravado pela `site-v3-2912`). O texto longo do consentimento fica só na Política e nos Termos.
