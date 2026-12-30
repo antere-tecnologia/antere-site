@@ -1008,3 +1008,10 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - Merge do Rodrigo hoje 20h47–20h53 (reservas 21h38–21h41 e 21h47–21h53); conferência no `www` e `main` no branch do PR #20 (versão do
     PR #20 nos 3 arquivos em conflito; teste de merge local já feito) no lembrete de 20h56. Volta: "Revert" do PR #22 e rollback no Cloudflare.
     O PR #20 segue para dom 03/01, 15h08–15h20.
+  - **PR #22 mesclado pelo Rodrigo às 20h13 (dd6f79f); Cloudflare publicou às 20h14.** Reservas de 20h47/21h38/21h47 canceladas.
+    Conferência no `www` às 20h16 (sem pedido real, webhooks simulados, n8n bloqueado): 14 páginas iguais à `main` (sem o beacon); caixa e
+    frase dela fora; aviso acima do botão mantido; LGPD obrigatória; etapa 1 com `optin_whatsapp: false`, texto vazio, sem `optin_versao`;
+    chega à etapa 2; fundo branco em modo escuro. Capturas `producao_` em celular e computador.
+  - **PR #20:** `main` trazida para o branch (bd8346c, merge de 59da867 e dd6f79f), conflito nos 3 arquivos resolvido com a versão do PR #20
+    (conteúdo igual ao de 59da867). Testes: 50 ok, 1 falha (só a trava da data), com e sem a lib da Operação. Push a partir de 21h02; não
+    mesclado, segue rascunho para dom 03/01 15h08–15h20 (reserva sáb 09/01). Lembrete de sáb 02/01 10h12 atualizado.
