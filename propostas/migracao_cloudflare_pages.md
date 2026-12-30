@@ -999,3 +999,12 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     WhatsApp. Estado em 30/12 20h03: 59da867, `clean`, `main` contida; com a lib da Operação, 50 ok e 1 falha (só a trava da data).
   - **Rodrigo (30/12): "Manter o aviso"** "Ao enviar, você aceita receber contato da Antere por e-mail, telefone e WhatsApp. Veja os termos."
     acima do botão do formulário (é o texto gravado pela `site-v3-2912`). O texto longo do consentimento fica só na Política e nos Termos.
+- **Qua 30/12, 20h07 (Brasília), decisão do Rodrigo: a caixa do WhatsApp sai hoje, em PR separado e mínimo.** PR #22
+  (`claude/sem-caixa-whatsapp-3012`, 435e5f7, da `main` 62ba516): fora `f-optin` e `t-optin` em `proposta.html` e `_src/componentes.py`;
+  etapa 1 com `optin_whatsapp: false` e `optin_whatsapp_texto: ""`, sem `optin_versao` (na regra `optinEtapa1` da Operação: opt-in vazio, igual
+  à caixa desmarcada). Frase acima do botão, LGPD, Política, Termos e etapa 2 sem mudança. Testes 48 ok, 0 falhas (também com a lib da
+  Operação); build de produção servido como `www`, modo escuro, envio simulado: sem caixa, LGPD obrigatória, etapa 1 com `false`, chega à
+  etapa 2; capturas `local_` em celular e computador.
+  - Merge do Rodrigo hoje 20h47–20h53 (reservas 21h38–21h41 e 21h47–21h53); conferência no `www` e `main` no branch do PR #20 (versão do
+    PR #20 nos 3 arquivos em conflito; teste de merge local já feito) no lembrete de 20h56. Volta: "Revert" do PR #22 e rollback no Cloudflare.
+    O PR #20 segue para dom 03/01, 15h08–15h20.
