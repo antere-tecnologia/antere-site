@@ -994,3 +994,6 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - **Rodrigo (30/12): merge do PR #20 dom 03/01, 15h08–15h20**, depois do aviso escrito dele. Data da Política e dos Termos: "3 de janeiro de
     2027". Tirar do rascunho até 14h08 (lembretes dom 03/01 12h47 e 13h47). Sem aviso até 13h50, não sai do rascunho e pedir nova data
     (reserva da Operação: sáb 09/01). O lembrete de 20h11 (seg 04/01) foi apagado.
+  - **Rodrigo (30/12, 20h02): reserva do merge sáb 09/01, 15h08–15h20**, se domingo não der (lembrete de dom 13h47 cria os de 09/01, com a
+    data "9 de janeiro de 2027"). Conferência pedida até sáb 02/01 12h (lembrete 10h12): sem conflito, testes, formulário sem caixa nem janela de
+    WhatsApp. Estado em 30/12 20h03: 59da867, `clean`, `main` contida; com a lib da Operação, 50 ok e 1 falha (só a trava da data).
