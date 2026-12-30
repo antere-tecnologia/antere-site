@@ -963,3 +963,10 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   `optin_whatsapp_texto` = frase do `#t-contato`, `optin_versao` `site-v3-2912`; Política (seções 4 e 7) e Termos (seção 5) a partir dos textos
   de 27/11, data com `__DATA_PUBLICACAO__`. Travas nos testes: versão na tabela da Operação (hoje só v2 e v1) e marcador de data. Prévia e
   capturas feitas. Pedido de teste da Operação de hoje (`utm_campaign=zzteste_2912`) não é cliente.
+- **Ter 29/12, 21h20–21h40 (Brasília), PR #20, commit 41da323 (rascunho, NÃO MESCLAR):** texto da Política e dos Termos aprovado pelo Rodrigo,
+  com "use o link Descadastrar, quando houver no e-mail"; Política, seção 5: o Cloudflare conta as visitas e mostra só números agregados, sem
+  cookies (documentação: agregado; conferido no ar: o script não grava cookie nem storage); título de cada etapa do formulário sem borda de foco,
+  mantendo o foco do script (teste: clique e Enter, computador e celular). 50 testes ok + trava da data (e a da versão, contra a Operação).
+  **No dia do merge** (marcado pelo Rodrigo depois da Operação confirmar `site-v3-2912` no ar): trocar a data, rodar os testes contra o código
+  dela e tirar do rascunho pelo menos 1 hora antes. PR #21: conferência aceita. Prévia do menu com as 3 páginas em "Soluções": até sex 08/01,
+  sem publicar (lembrete ter 05/01 14h12). O rodapé do formulário (`proposta.html`, fora do gerador) ainda não tem as 3 páginas de busca.
