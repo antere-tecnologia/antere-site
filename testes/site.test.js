@@ -218,26 +218,22 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     await ctx.close();
   });
 
-  await t('formulário: caixa de opt-in do WhatsApp (30/10, pedido da Operação): opcional, desmarcada, separada da LGPD, junto do WhatsApp; vai optin_whatsapp e o texto na etapa 1, nada na etapa 2', async () => {
-    const TXT = 'Quero receber a proposta e o acompanhamento da Antere pelo WhatsApp';
-    for (const marcar of [false, true]) {
-      const { ctx, reqs } = await contexto(b, { webhooks: etapa1Ok(EMP), viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
+  await t('formulário: sem a caixa do WhatsApp (decisão do Rodrigo de 30/12, 20h07): caixa e texto fora; etapa 1 envia optin_whatsapp false e texto vazio, sem optin_versao; LGPD segue obrigatória; nada na etapa 2', async () => {
+    for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 900 }]) {
+      const { ctx, reqs } = await contexto(b, { webhooks: etapa1Ok(EMP), viewport }); const p = await ctx.newPage();
       await p.goto(BASE + '/proposta.html?previa=1');
-      assert.strictEqual((await p.textContent('label:has(#f-optin)')).trim(), TXT);
-      assert.strictEqual(await p.isChecked('#f-optin'), false, 'começa desmarcada');
-      assert.strictEqual(await p.getAttribute('#f-optin', 'required'), null, 'não é obrigatória');
-      assert.ok(await p.evaluate(() => document.getElementById('f-optin').closest('.campo').contains(document.getElementById('f-whatsapp'))), 'fica junto do campo de WhatsApp');
-      assert.ok(await p.evaluate(() => document.getElementById('f-optin').closest('.campo') !== document.getElementById('f-lgpd').closest('.campo')), 'separada da LGPD');
-      assert.ok(!/obrigat/i.test(await p.evaluate(() => document.getElementById('f-optin').closest('.campo').textContent)));
+      assert.strictEqual(await p.$('#f-optin'), null, 'caixa fora'); assert.strictEqual(await p.$('#t-optin'), null, 'texto fora');
+      assert.ok(!/Quero receber a proposta e o acompanhamento/.test(await p.textContent('#f1')), 'frase da caixa fora da tela');
+      assert.match(await p.textContent('#t-contato'), /^\s*Ao enviar, você aceita receber contato da Antere por e-mail, telefone e WhatsApp\./, 'aviso acima do botão mantido');
       assert.match(await p.textContent('label:has(#f-lgpd)'), /^\s*Concordo com o uso dos meus dados para elaboração da proposta, conforme a LGPD e a Política de Privacidade\.\s*$/, 'texto da LGPD mantido');
-      await preencheE1(p, ['tef']); if (marcar) await p.check('#f-optin');
+      await preencheE1(p, ['tef']);
       await p.uncheck('#f-lgpd'); await p.click('#b1');
-      assert.strictEqual(reqs.length, 0, 'a LGPD continua obrigatória, com ou sem o opt-in'); assert.ok((await p.textContent('#e-consentimento_lgpd')).length > 0);
-      assert.strictEqual(await p.textContent('#e-whatsapp'), '');
+      assert.strictEqual(reqs.length, 0, 'a LGPD continua obrigatória'); assert.ok((await p.textContent('#e-consentimento_lgpd')).length > 0);
       await p.check('#f-lgpd'); await p.click('#b1'); await p.waitForSelector('#pf-e2:not([hidden])');
       const c1 = reqs[0].corpo;
-      assert.strictEqual(c1.optin_whatsapp, marcar); assert.strictEqual(c1.optin_whatsapp_texto, TXT); assert.strictEqual(c1.consentimento_lgpd, true);
-      if (confereLib(c1)) { const v = lib.validarEtapa1(c1); assert.ok(v.ok, JSON.stringify(v)); if ('optin_whatsapp' in v.dados) assert.strictEqual(v.dados.optin_whatsapp, marcar ? 'sim' : '', 'regra optinDoLead da Operação'); }
+      assert.strictEqual(c1.optin_whatsapp, false); assert.strictEqual(c1.optin_whatsapp_texto, ''); assert.strictEqual(c1.consentimento_lgpd, true);
+      assert.ok(!('optin_versao' in c1), 'sem optin_versao');
+      if (confereLib(c1)) { const v = lib.validarEtapa1(c1); assert.ok(v.ok, JSON.stringify(v)); if ('optin_whatsapp' in v.dados) assert.strictEqual(v.dados.optin_whatsapp, '', 'regra optinDoLead da Operação: igual à caixa desmarcada'); }
       await p.fill('#f-sistema', 'Linx'); await p.fill('#f-lojas', '1'); await p.click('#b2'); await p.waitForSelector('#pf-fim:not([hidden])');
       assert.ok(!Object.keys(reqs[1].corpo).some(k => /optin/.test(k)), 'nada muda na etapa 2');
       await ctx.close();
@@ -949,7 +945,7 @@ const hrefsProposta = (p) => p.$$eval('a', as => as.map(a => a.href).filter(h =>
     const e1 = prop.slice(prop.indexOf('<form id="f1"'), prop.indexOf('</form>', prop.indexOf('<form id="f1"')));
     assert.ok(e1.indexOf('id="t-contato"') > 0 && e1.indexOf('id="t-contato"') < e1.indexOf('id="b1"'), 'frase antes do botão de enviar da etapa 1');
     assert.ok(e1.includes('Veja os <a href="https://legal.antere.com.br/termos.html#comunicacao" target="_blank" rel="noopener">termos</a>.</p>'), 'link para os termos');
-    assert.strictEqual((e1.match(/type="checkbox"/g) || []).length, 2 + 4, 'sem caixa nova: só a opcional do WhatsApp, a da LGPD e os 4 produtos');
+    assert.strictEqual((e1.match(/type="checkbox"/g) || []).length, 1 + 4, 'sem caixa nova: só a da LGPD e os 4 produtos (a do WhatsApp saiu em 30/12)');
     const { ctx, reqs } = await contexto(b, { viewport: { width: 390, height: 844 }, webhooks: etapa1Ok(EMP) }); const p = await ctx.newPage();
     await p.goto(BASE + '/proposta.html?previa=1');
     assert.strictEqual((await p.textContent('#t-contato')).replace(/\s+/g, ' ').trim(), FRASE);
