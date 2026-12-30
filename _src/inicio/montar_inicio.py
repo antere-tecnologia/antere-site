@@ -21,7 +21,7 @@ SITE = 'https://www.antere.com.br/'
 NOME_EMPRESA = re.search(r'Última atualização:[^—]*— Antere \(([^)]+)\)', open(os.path.join(PUB, 'legal', 'privacidade.html'), encoding='utf-8').read()).group(1).strip()
 
 PAGINAS = {
-    'index.html': ('Antere', 'Automação comercial, do caixa ao pagamento: TEF, maquininha, Pix e link de pagamento integrados ao seu sistema de vendas.', '', 'inicio_main.html', None),
+    'index.html': ('TEF, Pix e maquininha integrados ao seu PDV · Antere', 'Automação comercial, do caixa ao pagamento: TEF, maquininha, Pix e link de pagamento integrados ao seu sistema de vendas.', '', 'inicio_main.html', None),
     'como-funciona.html': ('Como funciona · Antere', 'Sete passos da primeira conversa até sua operação rodando com cartão e Pix integrados, sem burocracia e sem retrabalho.', 'como-funciona.html', 'paginas/como-funciona.html', None),
     'solucoes.html': ('Soluções · Antere', 'Automação comercial, meios de pagamento (TEF e link), banking e adquirência integrados ao seu caixa.', 'solucoes.html', 'paginas/solucoes.html', None),
     'calculadora.html': ('Calculadora de economia · Antere', 'Simule quanto sua empresa economiza com as taxas do C6 Pay e o Pix grátis e ilimitado somente no C6 Bank, comparando com o que paga hoje.', 'calculadora.html', 'paginas/calculadora.html', 'paginas/calculadora.js.html'),

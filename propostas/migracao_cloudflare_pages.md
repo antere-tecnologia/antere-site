@@ -873,3 +873,83 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
     `brevo1/2._domainkey.contato`.
   - Tema claro no modo escuro (fundo branco), capturas `producao_` de celular e computador.
   - Pendente: teste de recebimento de e-mail (envio do Rodrigo).
+- **Qua 23/12, 10h51 (Brasília): PR #17 mesclado pelo Rodrigo (main 546438a).** Entraram a regra nova dos links no `CLAUDE.md` (sempre `www`;
+  a raiz redireciona levando o caminho) e os documentos de `propostas/`. `public/` igual à 9bac9f3. Conferência em produção às 10h52: as 11
+  páginas do `www` e as 3 legais iguais à `main`; raiz `/como-funciona` → 301 para o `www`.
+  - Os 3 commits antigos de código fora da `main` não entraram: frase do WhatsApp (já no ar), opt-in junto do botão (substituído pelo PR #14) e
+    AUT-52. **AUT-52 (espera de 60 s e "Recebemos seu pedido") fica arquivado** por decisão do Rodrigo; rever depois do formulário novo de
+    dom 27/12 (AUT-133), com dados de quantos pedidos passam de 30 s na consulta do CNPJ.
+  - Pendente: teste de recebimento de e-mail (Rodrigo).
+- **Sáb 26/12, 14h49–14h52 (Brasília): AUT-156 no site, PR #18 aberto** (pedido da Operação em 25/12; título aprovado pelo Rodrigo: "Recebemos seu
+  pedido." / "Nossa equipe vai entrar em contato."; ordem invertida pelo Rodrigo: o site entra ANTES do AUT-156). Tela final da etapa 2 com o
+  texto de rede quando a resposta é 200, `ok: true`, `status: "proposta_enviada"` e o `lojas` enviado ≥ 2; vence o escalonar; PDVet continua;
+  1 loja, sem TEF, 409/erros e 200 sem status ficam na tela de hoje. Commit aaa2217 em `claude/redesenho-inicio` (push 14h49, remoto = local).
+  Testes 43 ok. Checagem do build de produção e capturas `previa_` (3 lojas e 1 loja, celular e computador) ok. Merge do Rodrigo até ter 29/12, 13h.
+  Aviso de ordem à Operação: repassado pelo Rodrigo (esta sessão não tem como mandar mensagem a outra sessão).
+- **Seg 28/12 (Brasília), decisões do Rodrigo e conferências (só leitura):**
+  - **PR #18 (AUT-156):** merge do Rodrigo na ter 29/12 entre 12h02 e 12h23; conferência em produção com `aut156_prod.sh` (scratchpad da
+    sessão; ensaiado às 12h29 contra a produção de hoje: "NÃO ESTÁ NO AR", como esperado) e "está no ar" até 13h10 (a Operação depende às 13h20).
+    Repasses à Operação (ordem: site antes do AUT-156) e à Playbook (texto da tela de rede) feitos pelo Rodrigo.
+  - **TEC-57:** fica aberto; fecha na ter 05/01 se a produção estiver conferida depois do PR #18 e o Netlify não tiver sido usado como volta.
+    Até lá, nada muda no Netlify. Lembrete de 05/01, 10h10.
+  - **TEC-98 (13h45, DoH):** SPF, DKIM e DMARC publicados e válidos (raiz: SPF GoDaddy `-all`, DKIM secureserver1/2 e resend, DMARC
+    `p=quarantine` relaxado; `send`: SPF do Resend; `contato`: DKIM brevo1/2, herda o DMARC da raiz). Rodrigo: comercial@antere.com.br passou em
+    SPF, DKIM e DMARC; Resend e Brevo ficam com a Operação; relatórios do DMARC (hoje vão para a GoDaddy): rever em janeiro.
+  - **SIT-06:** sem `www` já redireciona com o caminho desde 23/12 (reconferido às 13h45). Falta só a leitura do n8n ao vivo (hoje, 22h25);
+    sem achado, fecha na ter 29/12.
+- **Seg 28/12, 14h08 (Brasília): PR #18 (AUT-156) mesclado pelo Rodrigo** (antes do previsto para ter 29/12; main dda3fa7). Conferência em
+  produção (só leitura, webhooks simulados no navegador): às 14h09 o deploy ainda não tinha chegado; às 14h12, **ESTÁ NO AR**: as 14 páginas
+  iguais à main; 3 lojas → "Recebemos seu pedido." / "Nossa equipe vai entrar em contato.", sem escalonar, PDVet mantida; 1 loja → tela de hoje;
+  sem faixa de prévia; `wa.me` com a origem; tema claro. Capturas `producao_` (celular e computador). Condição 1 do fechamento do TEC-57 cumprida.
+- **Seg 28/12, 22h25–22h40 (Brasília), SIT-06, último item (só leitura, ≤ 20 leituras/min):** n8n ao vivo, 25 workflows ativos com texto ao
+  cliente (formulário do site, contato, 04_Regua_Followup, réguas de aceite e implantação, descadastro, proposta TEF e PDF, boas-vindas, criação
+  de lead, aceite, entregas, campanha e adesão PDVet, WhatsApp PDVet, escalonamento). **Nenhum link do site sem `www`**: só `www.antere.com.br`
+  (calculadora na proposta TEF, CTA do site), e-mails @antere.com.br e as origens CORS `https://www.antere.com.br,https://antere.com.br`
+  (corretas). Código do antere-automacao (main 13538223): idem, além de endereços de teste `ZZ_`. Limite: a busca foi pelo texto `antere.com.br`.
+  Proposta: fechar o SIT-06 na ter 29/12.
+- **Ter 29/12, 0h03 (Brasília):** **SIT-06 fechado** pelo Rodrigo, com a leitura de 28/12 como prova (e965295). **PR #19 aberto** (014e227 em
+  `claude/redesenho-inicio`): D+31 com "menor taxa no crédito à vista" no lugar de "taxa menor" (calculadora e pergunta frequente de index e
+  maquininha-integrada). Tabela da calculadora conferida com a aba `c6pay_taxas` em 29/12: igual. **Não mesclar** antes da resposta do Rodrigo
+  sobre a tabela oficial do C6 (qua 30/12, 12h); se alguma taxa mudar, os valores fixos mudam no mesmo PR. Texto do n8n "a taxa mais baixa do
+  mercado" (RECEBIMENTO no Formulario_Site_Proposta e no Formulario_Site_Abandono): para a Operação, via Rodrigo.
+- **Ter 29/12, 0h06–0h13 (Brasília):**
+  - **AUT-156 no www** (pedido para antes das 12h; a gravação da Operação às 13h38 depende disto): `aut156_prod.sh` às 0h06, **ESTÁ NO AR**;
+    com 2 e com 3 lojas, "Recebemos seu pedido." / "Nossa equipe vai entrar em contato."; com 1 loja, a tela de hoje. Webhooks simulados no
+    navegador, nenhum envio real.
+  - **PR #19, commit 7f85624:** teste das taxas (parte 1). `testes/c6pay_taxas.json` (cópia da aba, 2026-12-29 00:05), teste "taxas do C6"
+    no `site.test.js` (toda TABELA_C6 contra a cópia; caso que prova a falha; falha real provada mudando uma taxa e desfazendo) e seção
+    "Taxas do C6" no README. 45 testes ok. Merge continua à espera da tabela do C6 (qua 30/12, 12h).
+  - Parte 2 (planilha ao vivo × site): proposta para a Operação avaliar em janeiro, entregue ao Rodrigo; nada gravado.
+  - "A taxa mais baixa do mercado" no n8n: com a Operação (Geração em ter 12/01, 22h38; rótulos do formulário e do abandono depois da prova).
+- **Ter 29/12, 1h04 (Brasília), PR #19, commit 88671ac:** aviso do adicional por parcela do D+1 junto do resultado da calculadora ("Não inclui o
+  adicional por parcela do D+1. O custo real do parcelado é maior."), só com venda parcelada em D+1; adicional na TABELA_C6 (0,99/0,69/0,69 no
+  D+1, 0 no D+31) e no teste contra a cópia (24 valores); mini simulação da inicial usa só o crédito à vista (teste). 47 testes ok; capturas
+  `previa_` dos 4 casos. Merge continua à espera da tabela do C6. JSON estático `c6pay_taxas.json`: aprovado pelo Rodrigo para janeiro, em PR
+  próprio. Correção completa do parcelado (número médio de parcelas): proposta para janeiro, à espera da regra do C6.
+- **Ter 29/12, ~1h10 (Brasília), decisões do Rodrigo:** aviso do D+1 do PR #19 aprovado (merge só depois da resposta sobre a tabela do C6, até
+  qua 30/12 12h). JSON estático das taxas: PR na qua 06/01 (lembrete às 10h12), merge até sex 08/01, com as linhas do "Adicional por
+  parcela"; a Operação liga a conferência em qua 27/01. Correção completa do parcelado: janeiro, depois das respostas do C6, com fórmula e
+  exemplo numérico antes do PR (aceitar 1 parcela ou explicar por que o campo começa em 2).
+- **Ter 29/12, 1h17 (Brasília): tabela do C6 confirmada pelo Rodrigo** (as taxas oficiais são as da aba `c6pay_taxas`; pendência retirada) e
+  **PR #19 mesclado** (main 95e3e70). Conferência em produção às 1h19: as 14 páginas iguais à main; calculadora com "menor taxa no crédito à
+  vista" e o aviso do adicional só no D+1 com parcelado (D+1 com parcelado R$ 198 e aviso; D+1 sem R$ 110; D+31 com R$ 380; D+31 sem R$ 308;
+  celular e computador, sem aviso no D+31); pergunta frequente da inicial com o texto novo; raiz `/calculadora` → 301 para o www. Capturas
+  `producao_`. Parcelado: 1 parcela = crédito à vista, sem o adicional (aprovado); a regra do adicional continua em aberto (fórmula em janeiro).
+- **Ter 29/12, 15h04–15h12 (Brasília), AUT-133 (optin_versao), PR #20 aberto (f3bfb0f, não mesclar):** a etapa 1 passa a mandar
+  `optin_versao: "site-v1-3010"`, a versão do texto da caixa de hoje, sem mudar a tela. A tabela `OPTIN_VERSOES` da Operação (5afd691e) só tem
+  `site-v2-2711` (texto embutido de 27/11, que nunca foi ao ar); com `site-v1-3010`, o n8n de hoje descarta o opt-in. Merge só depois de a
+  Operação incluir `site-v1-3010` com o texto da caixa e confirmar a R das 18h02. Proposta de 27/11: substituída em parte pela decisão de 15/12
+  (aceite pelos termos, PR #14); a caixa opcional continua. Não há registro de dependência da advogada para estes textos.
+- **Ter 29/12, 15h40 (Brasília), decisões do Rodrigo sobre o AUT-133:** caminho A aprovado (`site-v1-3010`, tela como está, caixa opcional
+  continua); o texto v2 de 27/11 não vai ao ar; a retirada da caixa fica para decisão em janeiro (nada preparado). **PR #20 passado para
+  rascunho** às 15h40; sai do rascunho só com a R da Operação confirmada e o teste contra o código dela passando (checagem às 19h12). Merge
+  do Rodrigo qua 30/12 10h10 se a versão entrar às 18h02 (senão, dia seguinte à confirmação, mesmo horário); conferência em produção às 10h20.
+  Sem espera pela advogada (o texto não muda).
+- **Ter 29/12, 19h00–19h06 (Brasília), revisão da pouca visita (pedido do Rodrigo por voz, repassado pela sessão Playbook; "mergear agora"):**
+  PR com título da inicial ("TEF, Pix e maquininha integrados ao seu PDV · Antere") e as páginas de TEF, Pix no caixa e maquininha integrada
+  no rodapé de todas as páginas do gerador e na inicial ("Por produto"). Menu sem mudança (formato a decidir). Branch da sessão (sem prévia no
+  Cloudflare): build de produção e capturas locais. 48 testes ok. Repositório do site público no GitHub: decisão do Rodrigo.
+- **Ter 29/12, 19h13 (Brasília), PR #20 fora do rascunho:** a Operação aplicou o opt-in às 18h02 (Formulario_Site_Proposta d44cadfb → 769c558b,
+  `site-v1-3010` no nó 02; backlog da Operação 9d90ad46) e `n8n/lib/optin_versao.js` tem `"site-v1-3010": "Quero receber a proposta e o
+  acompanhamento da Antere pelo WhatsApp"`; o teste do site contra essa lib passa (48 ok). Merge do Rodrigo qua 30/12 10h10. PR #20 e PR #21
+  conflitam só em `testes/site.test.js`: o que for mesclado por último recebe a main antes (checagem qua 30/12 9h38).
