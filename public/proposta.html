@@ -299,6 +299,8 @@ footer .legal a{text-decoration:underline}
 .pf-passo{display:grid;gap:1.1rem}
 .pf-passo h1,.pf-passo .pf-titulo{font-size:clamp(1.7rem,6vw,2.4rem)} /* 13/12 23h: um só título principal (h1, etapa 1); as outras telas usam h2 com o mesmo tamanho */
 .pf-titulo{font-weight:850;letter-spacing:-0.035em;line-height:1.02}
+/* 30/12 (Rodrigo): o título de cada etapa recebe o foco do script (tabindex="-1", para o leitor de tela anunciar a etapa); sem borda de foco, porque não é um controle e o teclado não chega nele */
+.pf .pf-titulo:focus,.pf .pf-titulo:focus-visible{outline:none}
 .pf-destaque{background:var(--indigo-tint);border-left:4px solid var(--indigo);border-radius:var(--radius);padding:.9rem 1rem;font-family:var(--font-display);font-weight:600;color:var(--ink);font-size:1.02rem}
 .pf form{display:grid;gap:1.05rem}
 .pf .campo{display:grid;gap:.35rem}
