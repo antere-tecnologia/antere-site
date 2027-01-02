@@ -1015,3 +1015,11 @@ com o Netlify desligado, trocar por Cloudflare. Também sobram no repositório `
   - **PR #20:** `main` trazida para o branch (bd8346c, merge de 59da867 e dd6f79f), conflito nos 3 arquivos resolvido com a versão do PR #20
     (conteúdo igual ao de 59da867). Testes: 50 ok, 1 falha (só a trava da data), com e sem a lib da Operação. Push a partir de 21h02; não
     mesclado, segue rascunho para dom 03/01 15h08–15h20 (reserva sáb 09/01). Lembrete de sáb 02/01 10h12 atualizado.
+- **Sáb 02/01, 10h12–10h17 (Brasília), conferência pedida pelo Rodrigo (só leitura e teste local):**
+  - **www:** 14 páginas iguais à `main` dd6f79f (sem o beacon); formulário sem a caixa do WhatsApp, sem janela de WhatsApp, aviso acima do
+    botão mantido, LGPD obrigatória, etapa 1 com `optin_whatsapp: false`, texto vazio, sem `optin_versao`, chega à etapa 2 (webhooks
+    simulados, n8n bloqueado). Capturas `producao_`.
+  - **PR #20:** bd8346c, `clean`, `main` contida (a `main` não mudou desde 30/12). Testes com a lib da Operação (e7fc989, frase da v3
+    exata): 50 ok, 1 falha, só a trava da data. Prévia: sem caixa, sem janela, aviso mantido, etapa 1 com `true`, a frase e `site-v3-2912`.
+    Capturas `previa_`. Backlog da Operação: opt-in segue para dom 03/01 (lista em `docs/lista_final_dom_0301.md`).
+  - Contêiner novo nesta sessão: `antere-automacao` clonado de novo (raso) e worktree do PR #20 recriada; nada se perdeu do que estava no remoto.
